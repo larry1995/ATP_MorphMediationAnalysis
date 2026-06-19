@@ -1,0 +1,39 @@
+drug_family,cond_idx,position_name,primary_dose,dmso_conc,fixed_or_extra_agent,is_top_dose_requested,n_cells,n_wells,plates
+COH-SR4,82,COH-SR4_0.09+DMSO_0.21,0.09,0.21,,FALSE,2895,3,1;2;3
+COH-SR4,195,COH-SR4_0.15+DMSO_0.15,0.15,0.15,,FALSE,2553,3,1;2;3
+COH-SR4,87,COH-SR4_0.3,0.3,,,FALSE,2651,3,1;2;3
+COH-SR4,28,COH-SR4_0.5+DMSO_9.5,0.5,9.5,,FALSE,2592,3,1;2;3
+COH-SR4,8,COH-SR4_1+DMSO_9,1,9,,FALSE,1980,3,1;2;3
+COH-SR4,166,COH-SR4_1.5+DMSO_8.5,1.5,8.5,,FALSE,1986,3,1;2;3
+COH-SR4,204,COH-SR4_3+DMSO_7,3,7,,FALSE,951,3,1;2;3
+COH-SR4,160,COH-SR4_5+DMSO_5,5,5,,FALSE,857,3,1;2;3
+COH-SR4,178,COH-SR4_10,10,,,TRUE,971,3,1;2;3
+DMSO_10,3,DMSO_10,10,10,,TRUE,59190,66,1;2;3
+Doxazosin,53,Doxazosin mesylate_0.09+DMSO_0.21,0.09,0.21,,FALSE,2754,3,1;2;3
+Doxazosin,151,Doxazosin mesylate_0.15+DMSO_0.15,0.15,0.15,,FALSE,2551,3,1;2;3
+Doxazosin,188,Doxazosin mesylate_0.3,0.3,,,FALSE,2735,3,1;2;3
+Doxazosin,130,Doxazosin mesylate_0.5+DMSO_9.5,0.5,9.5,,FALSE,2814,3,1;2;3
+Doxazosin,114,Doxazosin mesylate_1+DMSO_9,1,9,,FALSE,2397,3,1;2;3
+Doxazosin,50,Doxazosin mesylate_1.5+DMSO_8.5,1.5,8.5,,FALSE,2484,3,1;2;3
+Doxazosin,38,Doxazosin mesylate_3+DMSO_7,3,7,,FALSE,2251,3,1;2;3
+Doxazosin,196,Doxazosin mesylate_5+DMSO_5,5,5,,FALSE,2007,3,1;2;3
+Doxazosin,34,Doxazosin mesylate_10,10,,,TRUE,2016,3,1;2;3
+FCCP_Oligo,37,FCCP - 10_0.09+Oligomycin A - 2_2,0.09,,Oligomycin A - 2_2,FALSE,1293,3,1;2;3
+FCCP_Oligo,11,FCCP - 10_0.15+Oligomycin A - 2_2,0.15,,Oligomycin A - 2_2,FALSE,1247,3,1;2;3
+FCCP_Oligo,145,FCCP - 10_0.3+Oligomycin A - 2_2,0.3,,Oligomycin A - 2_2,FALSE,1116,3,1;2;3
+FCCP_Oligo,215,FCCP - 10_0.5+Oligomycin A - 2_2,0.5,,Oligomycin A - 2_2,FALSE,1422,3,1;2;3
+FCCP_Oligo,71,FCCP - 10_1+Oligomycin A - 2_2,1,,Oligomycin A - 2_2,FALSE,1621,3,1;2;3
+FCCP_Oligo,64,FCCP - 10_1.5+Oligomycin A - 2_2,1.5,,Oligomycin A - 2_2,FALSE,1249,3,1;2;3
+FCCP_Oligo,183,FCCP - 10_3+Oligomycin A - 2_2,3,,Oligomycin A - 2_2,FALSE,1367,3,1;2;3
+FCCP_Oligo,186,FCCP - 10_5+Oligomycin A - 2_2,5,,Oligomycin A - 2_2,FALSE,964,3,1;2;3
+FCCP_Oligo,201,FCCP - 10_10+Oligomycin A - 2_2,10,,Oligomycin A - 2_2,TRUE,846,3,1;2;3
+FCCP_Oligo_vehicle,1,DMSO_10+Oligomycin A - 2_2,0,10,Oligomycin A - 2_2,FALSE,1803,6,1;2;3
+MIC-100,90,MIC-100_0.09+DMSO_0.21+R162_0.09,0.09,0.21,R162_0.09,FALSE,3101,3,1;2;3
+MIC-100,83,MIC-100_0.15+DMSO_0.15,0.15,0.15,,FALSE,2460,3,1;2;3
+MIC-100,101,MIC-100_0.3,0.3,,,FALSE,2814,3,1;2;3
+MIC-100,61,MIC-100_0.5+DMSO_9.5,0.5,9.5,,FALSE,2541,3,1;2;3
+MIC-100,91,MIC-100_1+DMSO_9,1,9,,FALSE,2784,3,1;2;3
+MIC-100,181,MIC-100_1.5+DMSO_8.5,1.5,8.5,,FALSE,2498,3,1;2;3
+MIC-100,67,MIC-100_3+DMSO_7,3,7,,FALSE,2437,3,1;2;3
+MIC-100,98,MIC-100_5+DMSO_5,5,5,,FALSE,2250,3,1;2;3
+MIC-100,15,MIC-100_10,10,,,TRUE,1590,3,1;2;3

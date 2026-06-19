@@ -1,0 +1,37 @@
+# Large raw data: keep the small decoders + SVG, but not the 57 MB per-cell table
+MetaData/chronic-single-cell_objects.csv
+
+# Large intermediate data artifacts (regenerable from MetaData/ via scripts/)
+results/*.rds
+
+# Run logs
+*.log
+
+# Superseded flawed outputs (provenance only; see results/SUMMARY.md and analysis_plan.md s.0)
+results/mediation_bootstrap_results.csv
+results/mediation_results_dmso_vs_top.csv
+
+# R session files
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+Rplots.pdf
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Temp
+*.tmp
+*.temp
+tmp/
