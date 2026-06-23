@@ -1,5 +1,15 @@
 # Top-Dose Mediation Screen Summary
 
+> ⚠️ **SUPERSEDED (2026-06-18).** This document reports the deprecated `scripts/02`/`03`
+> pipeline (lmer 20,000-draw mediation + a well bootstrap with ±11 to ±40 SD intervals).
+> It is **retained for provenance only — do NOT cite these numbers.** The 3-well-per-condition
+> design yields **no calibrated mediation estimate**; the lmer CIs are fake precision and the
+> bootstrap intervals are degenerate 3-cluster artifacts. The current analysis is
+> `scripts/04_dose_resolved_coupling.R` → `results/SUMMARY.md` (v2), which demotes the
+> "ATP-variance → morph-variance" signal to a weak, non-identifiable coupling and flags the
+> FCCP+Oligomycin "ATP rise" as a likely measurement artifact. The companion output CSVs were
+> renamed `DEPRECATED_*` on 2026-06-18.
+
 Generated from:
 
 - `scripts/01_build_analysis_table.R`

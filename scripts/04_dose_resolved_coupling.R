@@ -54,25 +54,96 @@ setnames(obj, CLEAN)
 dt <- obj[cond_idx %in% NEEDED]
 dt[, plate := factor(plate_idx, levels = 1:3, labels = c("DST1","DST2","DST3"))]
 dt <- dt[is.finite(atp_median) & is.finite(atp_mean)]                    # drop the few NA-ATP cells
-# §8: residualize atp_var on atp_mean + cell_area so "heterogeneity" is not a mean/size artifact
-dt[, atp_var_resid := residuals(lm(atp_var ~ atp_mean + cell_area))]
+# §8: residualize atp_var on atp_mean + cell_area so "heterogeneity" is not a mean/size artifact.
+# For dose-landscape/coupling-by-dose outputs, fit the nuisance regression on each family's
+# matched baseline only. Contrast-level outputs below refit on that contrast's baseline.
+dt[, atp_var_resid := NA_real_]
+# SYMMETRIC morph-side correction (review P0/DA-1): the "not a residualization artifact"
+# defense only corrected the ATP side; morph_var_ecc itself co-depends on its median
+# (cor ~ -0.31), so residualize morph_var_ecc on morph_med_ecc + cell_area too. The fully
+# symmetric coupling atp_var_resid x morph_var_ecc_resid is the honest primary.
+dt[, morph_var_ecc_resid := NA_real_]
+FAMILY_BASELINE <- c(FCCP = 1L, COH = DMSO, MIC = DMSO, Doxa = DMSO)
+# baseline atp_mean 5-95% support band per family -> flag nuisance-extrapolated point
+# conditions where atp_var_resid is an out-of-support prediction (review P1/C3).
+atp_support <- list()
+for (f in names(FAM)) {
+  bdat <- dt[cond_idx == FAMILY_BASELINE[[f]]]
+  fit  <- lm(atp_var ~ atp_mean + cell_area, data = bdat)
+  mfit <- lm(morph_var_ecc ~ morph_med_ecc + cell_area, data = bdat)
+  ids <- as.integer(names(FAM[[f]]))
+  dt[cond_idx %in% ids,
+     atp_var_resid := atp_var - predict(fit, newdata = .SD),
+     .SDcols = c("atp_mean", "cell_area")]
+  dt[cond_idx %in% ids,
+     morph_var_ecc_resid := morph_var_ecc - predict(mfit, newdata = .SD),
+     .SDcols = c("morph_med_ecc", "cell_area")]
+  atp_support[[f]] <- as.numeric(quantile(bdat$atp_mean, c(.05, .95), na.rm = TRUE))
+}
+frac_outside_support <- function(f, x) mean(x < atp_support[[f]][1] | x > atp_support[[f]][2], na.rm = TRUE)
 
 cond_n <- dt[, .(n_cells = .N, n_wells = uniqueN(well_id)), by = cond_idx]
 setkey(cond_n, cond_idx)
 
+# matched per-well retention: point cells/well divided by baseline cells/well on the SAME plate,
+# averaged over plates. NOT a 3-vs-66-well pool ratio, which conflates well count with toxicity.
+ppw_by_cond <- dt[, .(cpw = .N / uniqueN(well_id)), by = .(cond_idx, plate)]
+survfrac_vs <- function(base_idx, point_idx) {
+  st <- merge(
+    ppw_by_cond[cond_idx == point_idx, .(plate, point_cpw = cpw)],
+    ppw_by_cond[cond_idx == base_idx,  .(plate, base_cpw = cpw)],
+    by = "plate"
+  )
+  mean(st$point_cpw / st$base_cpw)
+}
+
+make_contrast_dt <- function(base_idx, point_idx) {
+  d <- copy(dt[cond_idx %in% c(base_idx, point_idx)])
+  fit  <- lm(atp_var ~ atp_mean + cell_area, data = d[cond_idx == base_idx])
+  mfit <- lm(morph_var_ecc ~ morph_med_ecc + cell_area, data = d[cond_idx == base_idx])
+  d[, atp_var_resid := atp_var - predict(fit, newdata = .SD),
+    .SDcols = c("atp_mean", "cell_area")]
+  d[, morph_var_ecc_resid := morph_var_ecc - predict(mfit, newdata = .SD),
+    .SDcols = c("morph_med_ecc", "cell_area")]
+  d
+}
+
 # ============================ Analysis 1: heterogeneity landscape (plan §5) ============================
-LAND_METRICS <- c("morph_med_ecc","morph_var_ecc","atp_median","atp_var","atp_var_resid")
+LAND_METRICS <- c("morph_med_ecc","morph_var_ecc","morph_var_ecc_resid","atp_median","atp_var","atp_var_resid")
+NO_CV_METRICS <- c("atp_var_resid","morph_var_ecc_resid")  # CV of a signed residual is not meaningful.
 land <- rbindlist(lapply(names(FAM), function(f) {
   rbindlist(lapply(names(FAM[[f]]), function(ci) {
     ci <- as.integer(ci); d <- dt[cond_idx == ci]
     if (!nrow(d)) return(NULL)
-    surv <- d[, .N] / cond_n[.(DMSO), n_cells]      # survival proxy vs DMSO_10 pool
+    surv_base <- FAMILY_BASELINE[[f]]
+    surv <- survfrac_vs(surv_base, ci)
     sat  <- mean(d$atp_median >= SAT_CEIL)
+    frac_out <- frac_outside_support(f, d$atp_mean)   # atp_var_resid nuisance-extrapolation flag (review P1/C3)
     rbindlist(lapply(LAND_METRICS, function(m) {
-      x <- d[[m]]
+      x <- d[[m]]; no_cv <- m %in% NO_CV_METRICS
+      ppcv <- sapply(c("DST1","DST2","DST3"), function(pl){
+        xs <- d[plate==pl][[m]]
+        if (length(xs) < 3 || no_cv) NA_real_ else sd(xs)/abs(mean(xs)) })   # per-plate CV (review P2/EIC-6)
+      # MEAN-DECOUPLED dispersion (review #1): raw CV inflates mechanically as a bounded metric's
+      # mean falls. Report measures that do NOT scale with the mean to test whether the
+      # transition "heterogeneity peak" is a genuine spread increase vs a mean-collapse artifact:
+      #   cell_mad   = cross-cell MAD (robust SD; absolute spread, mean-independent)
+      #   qcd        = quartile coefficient of dispersion (Q3-Q1)/(Q3+Q1) (robust, ratio)
+      #   logit_sd   = cross-cell SD on the logit scale (only for the bounded [0,1] eccentricity) =
+      #                the boundary-aware spread; a rise here is NOT a bounded-mean artifact.
+      q  <- as.numeric(quantile(x, c(.25,.75), names = FALSE, na.rm = TRUE))
+      bounded <- m == "morph_med_ecc"
+      logit_sd <- if (bounded) { e <- 1e-4; sd(qlogis(pmin(pmax(x, e), 1 - e))) } else NA_real_
       data.table(family=f, cond_idx=ci, dose=dose_of[as.character(ci)], metric=m,
                  n_cells=nrow(d), n_wells=uniqueN(d$well_id),
-                 mean=mean(x), cell_sd=sd(x), cell_cv=sd(x)/abs(mean(x)),
+                 mean=mean(x), cell_sd=sd(x),
+                 cell_cv=if (no_cv) NA_real_ else sd(x)/abs(mean(x)),
+                 cell_mad=mad(x),
+                 qcd=if (no_cv || (q[2]+q[1])==0) NA_real_ else (q[2]-q[1])/(q[2]+q[1]),
+                 logit_sd=logit_sd,
+                 cv_DST1=ppcv[[1]], cv_DST2=ppcv[[2]], cv_DST3=ppcv[[3]],
+                 atp_mean_frac_outside_baseline=frac_out,
+                 survival_baseline_idx=surv_base,
                  survival_frac=surv, sat_frac=sat)
     }))
   }))
@@ -116,13 +187,21 @@ boot_pcor_ci <- function(d, xc, yc, cond, B = 800) {
 MIN_WELLS_CI <- 8L   # plan §2: bootstrap CI only when a condition has >= 8 distinct wells
 
 # ============================ Analysis 2 + 3: per-contrast treatment screen & coupling ============================
-PAIRS <- CJ(atp = c(ATP_PRIMARY, ATP_HET), morph = c(MORPH_PRIMARY, "morph_med_ecc"), sorted = FALSE)
+# morph_var_ecc_resid = symmetric (median+area)-corrected morph dispersion (review P0).
+# The pair atp_var_resid x morph_var_ecc_resid is the honest symmetric primary coupling.
+PAIRS <- CJ(atp = c(ATP_PRIMARY, ATP_HET), morph = c(MORPH_PRIMARY, "morph_var_ecc_resid", "morph_med_ecc"), sorted = FALSE)
 
 screen_rows <- list(); coup_rows <- list(); med_rows <- list()
 for (ctr in CONTRASTS) {
-  db <- dt[cond_idx == ctr$base]; dp <- dt[cond_idx == ctr$point]
+  dctr <- make_contrast_dt(ctr$base, ctr$point)
+  db <- dctr[cond_idx == ctr$base]; dp <- dctr[cond_idx == ctr$point]
   nb_w <- uniqueN(db$well_id); np_w <- uniqueN(dp$well_id)
-  surv_pt <- dp[, .N] / cond_n[.(DMSO), n_cells]
+  surv_pt <- survfrac_vs(ctr$base, ctr$point)
+  # review (Codex): propagate the atp_var_resid extrapolation flag to the contrast-level outputs,
+  # not just coupling_by_dose. Frac of POINT cells whose atp_mean is outside the CONTRAST-baseline
+  # 5-95% atp_mean support band -> where atp_var_resid is an out-of-support nuisance prediction.
+  base_atp_q  <- as.numeric(quantile(db$atp_mean, c(.05, .95), na.rm = TRUE))
+  frac_out_pt <- mean(dp$atp_mean < base_atp_q[1] | dp$atp_mean > base_atp_q[2], na.rm = TRUE)
 
   # ---- Analysis 2: per-plate treatment effect, standardized by CELL-LEVEL baseline SD (frozen) ----
   for (m in unique(c(ATP_PRIMARY, ATP_HET, MORPH_PRIMARY, "morph_med_ecc"))) {
@@ -135,7 +214,9 @@ for (ctr in CONTRASTS) {
       base_cell_sd=bsd, raw_diff=raw_diff,
       DST1=perplate[["DST1"]], DST2=perplate[["DST2"]], DST3=perplate[["DST3"]],
       mean_std_diff=mean(perplate), range_std=diff(range(perplate)),
-      sign_consistent = all(sign(perplate)==sign(perplate[1])))
+      sign_consistent = all(sign(perplate)==sign(perplate[1])),
+      point_atp_frac_outside_baseline = frac_out_pt,
+      resid_extrapolated = (m == ATP_HET) & frac_out_pt > 0.5)
   }
 
   # ---- Analysis 3: cell-level coupling within base and within point condition ----
@@ -147,6 +228,7 @@ for (ctr in CONTRASTS) {
       pr  <- pcor_plate(d, xa, ym)
       ppr <- perplate_r(d, xa, ym)
       ci  <- if (cc$nw >= MIN_WELLS_CI) boot_pcor_ci(d, xa, ym, cc$idx) else c(NA_real_, NA_real_)
+      uses_resid <- xa == ATP_HET || ym == "morph_var_ecc_resid"
       coup_rows[[length(coup_rows)+1]] <- data.table(
         drug=ctr$drug, contrast=sprintf("%d->%d", ctr$base, ctr$point), role=cc$role, cond_idx=cc$idx,
         atp=xa, morph=ym, n_cells=nrow(d), n_wells=cc$nw,
@@ -154,12 +236,14 @@ for (ctr in CONTRASTS) {
         pr_plate_mean=mean(ppr, na.rm=TRUE), pr_plate_range=diff(range(ppr, na.rm=TRUE)),
         b_morph_on_atp=slope_plate(d, xa, ym), b_atp_on_morph=slope_plate(d, ym, xa),
         ci_lo=ci[1], ci_hi=ci[2],
-        ci_valid = cc$nw >= MIN_WELLS_CI)
+        ci_valid = cc$nw >= MIN_WELLS_CI,
+        atp_frac_outside_baseline = if (cc$role == "point") frac_out_pt else 0,
+        resid_extrapolated = uses_resid & cc$role == "point" & frac_out_pt > 0.5)
     }
 
     # ---- Analysis 4: between-well mediation NOMINATION, both directions (point + 3-plate range) ----
     # standardize by cell-level baseline mean/sd (frozen), apply to well means
-    well <- dt[cond_idx %in% c(ctr$base, ctr$point),
+    well <- dctr[cond_idx %in% c(ctr$base, ctr$point),
                .(M_atp=mean(get(xa)), M_mor=mean(get(ym))), by=.(well_id, plate, cond_idx)]
     well[, Tx := as.integer(cond_idx == ctr$point)]
     zA <- function(v) (v - mean(db[[xa]]))/sd(db[[xa]]); zM <- function(v) (v - mean(db[[ym]]))/sd(db[[ym]])
@@ -174,12 +258,15 @@ for (ctr in CONTRASTS) {
       bo <- coef(lm(reformulate(c(med,"Tx","plate"), out), data=well))
       b <- bo[[med]]; direct <- bo[["Tx"]]; indirect <- a*b; total <- direct + indirect
       prop <- NA_real_   # plan §2: no calibrated total at 3 wells -> prop_mediated is not reportable
+      b_resid_df <- (nb_w + np_w) - 5L               # well-level model params: intercept+med+Tx+2 plate dummies
       med_rows[[length(med_rows)+1]] <- data.table(
         drug=ctr$drug, contrast=sprintf("%d->%d", ctr$base, ctr$point), direction=dir,
-        atp=xa, morph=ym, n_base_wells=nb_w, n_point_wells=np_w, surv_point=surv_pt,
+        atp=xa, morph=ym, n_base_wells=nb_w, n_point_wells=np_w, b_resid_df=b_resid_df,
+        survival_baseline_idx=ctr$base, surv_point=surv_pt,
         a=a, a_DST1=a_pp[1], a_DST2=a_pp[2], a_DST3=a_pp[3], a_range=diff(range(a_pp,na.rm=TRUE)),
         b_between=b, direct=direct, indirect=indirect, total=total, prop_mediated=prop,
-        note="point+3-plate nomination; no CI (3-well arm)")
+        note=if (b_resid_df <= 2L) "DEGENERATE: 3-well baseline, b residual df<=1 -> read as co-movement vector only"
+             else "a-path 3-well (nomination); b estimable; no CI")
     }
   }
 }
@@ -193,14 +280,19 @@ cbd <- rbindlist(lapply(names(FAM), function(f) {
   rbindlist(lapply(names(FAM[[f]]), function(ci) {
     ci <- as.integer(ci); d <- dt[cond_idx == ci]; if (nrow(d) < 20) return(NULL)
     nw <- uniqueN(d$well_id)
+    frac_out <- frac_outside_support(f, d$atp_mean)   # review P1/C3
     rbindlist(lapply(seq_len(nrow(PAIRS)), function(k) {
       xa <- PAIRS$atp[k]; ym <- PAIRS$morph[k]; ppr <- perplate_r(d, xa, ym)
       ci2 <- if (nw >= MIN_WELLS_CI) boot_pcor_ci(d, xa, ym, ci) else c(NA_real_, NA_real_)
+      uses_atp_resid <- xa == "atp_var_resid"
       data.table(family = f, cond_idx = ci, dose = dose_of[as.character(ci)], atp = xa, morph = ym,
                  n_cells = nrow(d), n_wells = nw, partial_r = pcor_plate(d, xa, ym),
                  pr_DST1 = ppr[1], pr_DST2 = ppr[2], pr_DST3 = ppr[3],
                  pr_plate_mean = mean(ppr, na.rm = TRUE), pr_plate_range = diff(range(ppr, na.rm = TRUE)),
-                 ci_lo = ci2[1], ci_hi = ci2[2], ci_valid = nw >= MIN_WELLS_CI)
+                 ci_lo = ci2[1], ci_hi = ci2[2], ci_valid = nw >= MIN_WELLS_CI,
+                 atp_mean_frac_outside_baseline = frac_out,
+                 atp_resid_extrapolated = uses_atp_resid & frac_out > 0.5,
+                 resid_extrapolated = uses_atp_resid & frac_out > 0.5)
     }))
   }))
 }))

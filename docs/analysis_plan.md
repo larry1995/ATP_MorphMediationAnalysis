@@ -112,6 +112,15 @@ stated limitation; per-well cell count is the only density/survival proxy.
 
 ## 9. Implementation contract  *(P1/P2)*
 
+> **As-built note (2026-06-18, script 04).** The shipped implementation differs from the
+> contract below in two bounded ways, neither affecting the emitted numbers: (a) the bootstrap
+> CI uses **pooled plate-mean-centering** (`pcor_plate`) over wells resampled with replacement,
+> not a fresh surrogate `boot_well` id + group-mean-center — equivalent here because a CI is
+> emitted for **only** the 66-well DMSO condition (duplicate-well collapse is not a concern at
+> that well count); (b) conditions with `< 20` cells or absent from the grid (e.g. MIC-100 0.09 µM)
+> are dropped via `return(NULL)` rather than emitted as fixed-shape `status` rows. Treat §9 below
+> as the design target; the as-built deviations are documented and bounded.
+
 - **Output schema (long):** `drug, contrast, baseline_idx, point_idx, level{cell|well},
   estimand{a, b_pooled, b_base, b_point, partial_r, direct, indirect, total, prop, TxM},
   adjustment{none, area_ecc}, point, ci_lo, ci_hi, boot_B, n_cells, n_base_wells,

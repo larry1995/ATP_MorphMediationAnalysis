@@ -15,24 +15,27 @@ d1 <- land[metric == "morph_med_ecc" & dose > 0]
 d1[, family := factor(FAMLAB[family], levels = FAMLAB)]
 m1 <- melt(d1, id.vars = c("family","dose"), measure.vars = c("mean","cell_cv"))
 m1[, panel := factor(ifelse(variable == "mean", "median eccentricity (cell mean)",
-                            "cell-to-cell CV (heterogeneity)"),
-                     levels = c("median eccentricity (cell mean)", "cell-to-cell CV (heterogeneity)"))]
+                            "cross-cell CV of median ecc (shape spread)"),
+                     levels = c("median eccentricity (cell mean)", "cross-cell CV of median ecc (shape spread)"))]
 p1 <- ggplot(m1, aes(dose, value)) +
   geom_line(color = "#2b6cb0") + geom_point(color = "#2b6cb0", size = 1.6) +
   scale_x_log10() + facet_grid(panel ~ family, scales = "free_y") +
   labs(x = "dose (µM, log scale)", y = NULL,
        title = "Mitochondrial eccentricity dose-response and its cell-to-cell heterogeneity",
-       subtitle = "Heterogeneity (CV, bottom) peaks at the steep transition of the mean dose-response (top)") +
+       subtitle = "Bottom = cross-cell CV of median eccentricity (a shape/level-spread metric, NOT the pre-registered morph_var_ecc); its peak co-occurs with the mean collapse — partly a bounded-metric / survivor effect") +
   theme_bw(base_size = 11) + theme(panel.grid.minor = element_blank())
 ggsave(file.path(FIG, "fig1_doseresponse_cv.png"), p1, width = 11, height = 5.2, dpi = 150)
 
 # ---------- fig2: coupling across dose ----------
 cbd <- fread(file.path(OUT, "coupling_by_dose.csv"))
-d2 <- cbd[family %in% c("COH","FCCP") & dose > 0 & morph == "morph_var_ecc" &
-          atp %in% c("atp_var_resid","atp_median")]
+d2 <- cbd[family %in% c("COH","FCCP") & dose > 0 &
+          ((atp == "atp_var_resid" & morph %in% c("morph_var_ecc","morph_var_ecc_resid")) |
+           (atp == "atp_median" & morph == "morph_var_ecc"))]
 d2[, family := factor(FAMLAB[family], levels = FAMLAB[c("COH","FCCP")])]
-d2[, pair := ifelse(atp == "atp_var_resid", "ATP dispersion × morph dispersion",
-                                            "ATP level × morph dispersion")]
+d2[, pair := fcase(
+     atp == "atp_var_resid" & morph == "morph_var_ecc",       "ATP disp × morph disp (ATP-side corrected)",
+     atp == "atp_var_resid" & morph == "morph_var_ecc_resid", "ATP disp × morph disp (symmetric)",
+     default = "ATP level × morph disp")]
 pp <- melt(d2, id.vars = c("family","dose","pair"),
            measure.vars = c("pr_DST1","pr_DST2","pr_DST3"),
            value.name = "r_plate", variable.name = "plate")

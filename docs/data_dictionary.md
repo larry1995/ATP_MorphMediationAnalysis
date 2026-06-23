@@ -183,6 +183,12 @@ Control `DMSO_10` = `cond_idx` **3** (59,190 cells, 66 wells).
 
 ## 8. Mediation framing (see `scripts/02_mediation_dmso_vs_topdose.R`)
 
+> ⚠️ **SUPERSEDED (2026-06-18).** Script 02's `lmer`/`mediate` framing below is deprecated
+> (fake precision at 3 wells). The current implementation is `scripts/04_dose_resolved_coupling.R`,
+> which leads with the symmetric cell-level **coupling** (not mediation), reports both causal
+> orderings only as nominations, and emits no calibrated mediation estimate. See `results/SUMMARY.md`
+> (v2) and `docs/analysis_plan.md` (v2). The text below is retained for provenance only.
+
 For each drug, binary `T` = {`DMSO_10`, drug `_10`}, two causal orderings are compared:
 
 ```

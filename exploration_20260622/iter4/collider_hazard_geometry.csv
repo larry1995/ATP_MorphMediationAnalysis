@@ -1,0 +1,5 @@
+hazA,hazM,edge,survival_keep,resid_r,note
+-1,-1,0,0.35,-0.205799639658794,same-sign hazard -> negative resid_r
+-1,1,0,0.35,0.43326022792516,opposite-sign hazard -> POSITIVE resid_r
+1,-1,0,0.35,0.430706402237225,opposite-sign hazard -> POSITIVE resid_r
+1,1,0,0.35,-0.208530364340317,same-sign hazard -> negative resid_r

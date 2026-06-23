@@ -10,6 +10,8 @@ results/*.rds
 # Superseded flawed outputs (provenance only; see results/SUMMARY.md and analysis_plan.md s.0)
 results/mediation_bootstrap_results.csv
 results/mediation_results_dmso_vs_top.csv
+results/DEPRECATED_mediation_bootstrap_results.csv
+results/DEPRECATED_mediation_results_dmso_vs_top.csv
 
 # R session files
 .Rhistory

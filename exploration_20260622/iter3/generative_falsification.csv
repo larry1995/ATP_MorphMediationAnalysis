@@ -1,0 +1,5 @@
+generator,mean_gap,frac_atp_first,frac_morph_first,recovers_truth
+G1_chain_A_to_M,0.351740227350802,0.9875,0.0125,TRUE
+G2_chain_M_to_A,-0.350670909099084,0.01,0.99,TRUE
+G3_cc_equal,0.00160623789506653,0.4925,0.5075,
+G4_cc_unequal,0.314579244651181,0.9475,0.0525,

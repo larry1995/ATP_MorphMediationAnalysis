@@ -1,59 +1,132 @@
 # ATP × Morphology — Dose-Resolved Coupling Screen (v2 results)
 
-**Analysis:** `scripts/04_dose_resolved_coupling.R` (implements `docs/analysis_plan.md` v2).
-**Seed:** 20260618. **Supersedes** the v1 outputs from scripts 02/03 (kept for provenance but
-**not valid** — lmer fake precision / degenerate 3-well bootstrap / wrong FCCP control).
+**Analysis:** `scripts/04_dose_resolved_coupling.R` (+ `05_figures.R`); plan `docs/analysis_plan.md` v2.
+**Seed:** 20260618. **Supersedes** scripts 02/03 (lmer fake precision / degenerate 3-well bootstrap).
+**Numbers below were recomputed from raw and reproduce the regenerated CSVs.** Note the control
+coupling is **sensitive to whether the morphology side is mean-corrected** — 0.117 with ATP-side-only
+residualization, **0.067 once `morph_var_ecc` is symmetrically mean(+area)-corrected** (Robust result 2);
+the earlier "robust to residualization choice" claim held only for the ATP side.
 
-## Honest posture (read first)
-Every drug/transition condition has **3 wells (1/plate)**, so **no calibrated treatment
-p-value is obtainable** — this is a candidate-**nominating** screen. Bootstrap CIs are emitted
-**only** for the 66-well DMSO_10 control; every 3-well quantity is reported as **3 per-plate
-values + range**. Direction (ATP→Morph vs Morph→ATP) is **not identifiable** from a
-cross-sectional snapshot; ATP and morphology are treated as a **coupling** that may equally
-reflect a common mitochondrial-state driver (Δψm). `prop_mediated` is not reportable here.
+## Bottom line (honest)
+The central aim — *use cell-to-cell heterogeneity to resolve ATP↔morphology ordering at the
+dose-response transition* — is **inconclusive**. The cell-level coupling is **weak** (control
+r ≈ **0.07–0.12** — 0.117 with ATP-side-only correction, **0.067 once the morphology side is
+mean-corrected symmetrically**; ≤1.4% shared variance) and, at exactly the 3-well transition doses
+where the aim needed it, **un-pinnable** (per-plate r ranges up to 0.30, larger than the estimate).
+Direction is not identifiable from a cross-sectional snapshot regardless. **And at ≤0.5% shared variance the
+data cannot distinguish a weak shared-mitochondrial-state coupling from ATP and morphology *independently*
+tracking dose — so a shared upstream mito-state is the leading hypothesis to test, not a result this screen
+establishes.**
 
-## Key findings
+What the screen **does** support, plate-robustly:
+1. a reproducible **dose-response landscape** (below), and
+2. **heterogeneity couples to heterogeneity** (not level-to-morphology) in the well-powered control,
+   though weakly.
 
-**1. Cell-to-cell heterogeneity peaks at the dose-response transition (your hypothesis — confirmed).**
-- **COH-SR4** eccentricity: mean 0.844→0.694 (steepest 1→1.5 µM); cell-to-cell **CV 0.040 → 0.066**
-  (peaks at the transition, ~doubling). Two regimes are cleanly separated: **≤1 µM = morphology**
-  (ecc −2.2 SD, ATP ~flat) and **>1 µM = ATP** (atp_median +4.5 SD, plate-consistent). This is the
-  "different mechanism below/above 1 µM" you predicted.
-- **FCCP+Oligo** eccentricity: CV minimal (0.049) on the 1–1.5 µM plateau, rises to 0.059 (3 µM)
-  and 0.063 (10 µM). Heterogeneity elevated at the transition/top, as read from your SVG.
+## Robust results
 
-**2. The meaningful cell-level coupling is heterogeneity↔heterogeneity, and it is weak.**
-- In well-powered control: partial r(atp_var_resid, morph_var_ecc | plate) = **0.116** [boot CI tight],
-  vs only **0.020** for ATP *level* × morph heterogeneity. So dispersion couples to dispersion,
-  level barely couples to morphology.
-- At the **3-well transition points** the coupling cannot be pinned down (per-plate r ranges up to
-  0.30, i.e. larger than the estimate). Coupling-at-the-transition is a **nomination only**.
+**1. Cross-cell spread of *median* eccentricity rises at the COH-SR4 transition — a real, mean-decoupled increase, but on a non-registered metric (descriptive, plate-robust).**
+The rising quantity is the cross-cell spread of `morph_med_ecc` (each cell's median eccentricity). The
+**raw CV** rises ~0.042 at 1 µM → ~0.063–0.066 at 1.5–3 µM on **all three plates** (`cv_DST1/2/3`), but
+raw CV inflates as the bounded mean falls — so the key test is whether the spread also rises under
+**mean-independent** measures. It does: across 1→3 µM the **logit-scale SD rises +27% and the MAD +42%**
+(`logit_sd` / `cell_mad` columns) — a **genuine spread increase, not a CV/mean-collapse artifact** (raw CV
+overstates the magnitude ~2×). Two honest caveats: (i) this is **not** the pre-registered fragmentation
+primary `morph_var_ecc` (whose CV is highest at the lowest dose, ~0.36 at 0.09 µM, drops to ~0.25 around
+1–1.5 µM, and is only ~0.29 at 3 µM — no transition peak); and (ii) the survivor-clean core is the
+**1→1.5 µM** step (logit-SD +15%, MAD +24%, at flat survival 0.74→0.74), while the 1.5→3 µM increment
+coincides with ~65% cell loss (collider-exposed; eccentricity is bounded so raw CV inflates further).
+FCCP spread is elevated only at 3 & 10 µM. (Real morphology observation; it does **not** by itself
+resolve the ordering aim.)
 
-**3. Treatment effects (per-plate, baseline-cell-SD standardized) — plate-consistent leads:**
+**2. The strongest cell-level coupling is heterogeneity↔heterogeneity — but it is weak and shrinks ~2× under symmetric correction.**
+Control (66-well DMSO) partial r(`atp_var_resid`, `morph_var_ecc` │ plate) = **0.117** [boot CI
+0.107–0.125] → **r² ≈ 1.4%**. *But this residualized only the ATP side.* `morph_var_ecc` itself
+co-depends on its own median (cor ≈ −0.31), and applying the **same** mean(+area) correction to the
+morphology side (`morph_var_ecc_resid`) drops the **fully-symmetric** coupling to **r = 0.067**
+[0.058–0.075], **r² ≈ 0.44%** — i.e. roughly two-thirds of the apparent shared variance was
+morphology mean-variance leakage, not ATP↔morph coupling. The ATP-side-only result is **not** the
+artifact source via *area* (`cor(cell_area, morph_var_ecc) ≈ −0.008`; area-only correction leaves
+r ≈ 0.117); the unaddressed confound is `morph_var_ecc`'s own **mean**. The ATP-*level* × morph
+pairing is smaller still (r = 0.020, r² 0.04%). **Honest read: the ATP↔morphology coupling is at most
+r ≈ 0.07 (≤0.5% shared variance)** in the well-powered control — a weak common-driver signal, not a
+strong mediator path. The largest single control coupling is `atp_var_resid × morph_med_ecc` =
+**−0.170** (r² 2.9%) — but that is the **maximum of a 64-row exploratory grid** (post-hoc extremum,
+not pre-registered) and pairs dispersion with a *level*, not the registered dispersion↔dispersion.
+
+**3. Treatment effects (per-plate, baseline-cell-SD standardized; plate-consistent):**
 | Contrast | ATP (median) | morphology | read |
 |---|---|---|---|
-| MIC-100 (DMSO→10) | **−7.6 SD** | ecc −0.4 | massive ATP depletion |
-| COH-SR4 ≤1 µM (DMSO→1) | ~0 | **ecc −2.2 SD** | morphology regime |
-| COH-SR4 >1 µM (1→3) | **+4.5 SD** | ecc −1.9 | ATP-surge regime |
-| FCCP 0.09→10 | +2.0 SD | ecc −0.7 | uncoupler effect (on oligo bkgd) |
-| FCCP 0.09→0.3 | ~0 (inconsistent) | ~0 | subtle low transition |
-| Doxazosin (DMSO→10) | ~0 | ecc −0.5 | near-null (screen control) |
+| MIC-100 (DMSO→10) | **−7.6 SD (≈49% drop)** | ecc −0.4 | strong, correctly-signed ATP depletion |
+| COH-SR4 ≤1 µM (DMSO→1) | −0.66 SD (modest ↓) | **ecc −2.2 SD** | morphology-dominant |
+| COH-SR4 >1 µM (1→3) | **+4.5 SD** | ecc continues to −4 SD | ATP rises only here |
+| FCCP 0.09→10 | +2.0 SD (see caveat) | ecc −0.7 (var inconsistent) | **wrong sign for an uncoupler** — see below |
+| Doxazosin (DMSO→10) | ~0 (−0.25 SD) | ecc −0.5 | near-null (screen control) |
 
-**4. Mediation direction is not identifiable.** Both orderings give same-order indirect estimates
-for the co-moving drugs; with a cross-sectional snapshot and a plausible common Δψm driver, we
-**refuse to nominate an arrow** and report the symmetric coupling (finding 2) instead.
+(`−7.6 SD` for MIC vs `−2.2 SD` for COH are **not** cross-comparable — each is standardized by its
+own metric's control SD; MIC's raw effect is a ~49% ATP drop.)
 
-## Limitations (stated, not fixable here)
-- **3-well treatment replication** caps all treatment inference (sign-test floor p = 0.25).
-- **Direction non-identifiable**; **common-cause** (mito-state) not excludable.
-- **Survivor/collider:** top doses are survivors (survival proxy falls to ~1–3% of control); the
-  within-cell coupling at low-survival points (FCCP/COH/MIC tops) is collider-exposed. cell_area/ecc
-  "adjustment" is a possible-collider sensitivity, **not** a confounding bound.
-- **FRET ATeam** is uncalibrated/saturating (ceiling ~2.96); ATP is a monotone proxy, not absolute.
-- **Unmeasured imaging confounders** (field XY, focus, local density, cell-cycle) absent from columns.
+## Corrections / things NOT to over-read
+
+- **FCCP+Oligomycin "ATP rise" is almost certainly not real ATP.** An uncoupler on a fixed
+  ATP-synthase block should *collapse* mitochondrial ATP; a **rise** is the wrong sign. The top
+  FCCP point retains ~95% of the Oligomycin-vehicle cells/well and ~67% of the FCCP 0.09 µM
+  baseline, so the old DMSO-relative "~32% survival" read was not the right FCCP contrast. A
+  **pH-sensitive ATeam ratiometric artifact**, Oligomycin-background selection, and/or survivor
+  composition remain more plausible than a treatment-driven ATP increase. MIC-100 depletes in the
+  expected direction, confirming the sensor can read depletion. *Among the three, survivor-composition
+  is the **least** likely (top-dose FCCP retains ~95% of the Oligo-vehicle); the rising near-ceiling
+  fraction points to the **pH/saturation ratiometric** explanation.*
+- **The COH-SR4 ">1 µM ATP surge" (+4.5 SD) gets the same scrutiny as FCCP and may also be artifactual.**
+  It co-occurs with exactly the signature used to discredit the FCCP rise: heavy survivor selection
+  (retention 0.74→0.35 across 1→3 µM) and 2.2× per-cell ATP-SD inflation (0.135→0.302). And if COH-SR4
+  acts as a partial uncoupler, the *expected* ATP direction is **down**, not up. So treat the surge as a
+  **candidate ratiometric/survivor artifact**, not a confirmed ATP increase, unless an orthogonal
+  readout supports it — flagging the FCCP rise while endorsing the COH rise would be an inconsistent
+  measurement standard. (The atp_var_resid-based reads at COH 3–10 µM are also nuisance-extrapolated;
+  see Limitations.)
+- **COH-SR4 is dose-ordered, not two clean mechanisms.** Eccentricity declines first (−2.2 SD by
+  1 µM, with a *modest* ATP decrease — not "flat"), and the median-ATP surge appears only >1.5 µM;
+  but eccentricity keeps dropping *through* the ATP-surge zone (to ~−4 SD at 3–10 µM), so the two
+  transitions **overlap at 1–1.5 µM**. "Morphology precedes ATP" is a **nomination**, not an
+  established two-mechanism claim.
+- **Direction is non-identifiable.** The two orderings give **wildly different, often opposite-sign**
+  indirect estimates (e.g. MIC-100 +1.01 vs −0.09) — itself a signature of non-identification. And
+  partial r is symmetric (= √(b_morph·b_atp)), so the slope asymmetry (0.038 vs 0.358) is just the
+  **variance ratio**, carrying **no** directional information.
+- **`mediation_nominations.csv` is degenerate for the 3-well-baseline contrasts** (COH-SR4 >1 µM,
+  FCCP 0.09→X): the well-level model has residual df ≈ 1, so `b_between` there is noise — read those
+  rows **only** as a co-movement (ΔATP, Δmorph) direction (`b_resid_df`/`note` columns flag them).
+  `prop_mediated` is uniformly NA (no calibrated total at 3 wells).
+
+## Limitations
+- **3-well treatment replication** caps all treatment inference (sign-test floor p = 0.25); nominating screen only.
+- **Survivor/collider:** retention is now computed against the matched plate/baseline wells, not a
+  3-vs-66-well pool. COH-SR4 high doses are low-retention relative to DMSO (~32–36%; COH 1→3 µM
+  contrast ~48%); MIC-100 top dose retains ~59%; FCCP top dose retains ~95% relative to
+  DMSO+Oligomycin vehicle and ~67% relative to FCCP 0.09 µM. Low-retention contrasts are
+  collider-exposed. `cell_area`/`cell_ecc` adjustment is a possible-collider sensitivity, not a
+  confounding bound.
+- **ATeam** is uncalibrated, **ratiometric and pH-sensitive**, and saturating (ceiling ~2.96, though
+  <0.5% of cells are near it here) — treat as a monotone, condition-relative proxy, not absolute ATP.
+- **Unmeasured imaging confounders** (field XY, focus, local density, per-cell mito-object count,
+  cell-cycle) are absent from the columns. In particular `morph_var_ecc` and `atp_var` both co-depend
+  on the (unmeasured) segmented-object count — an additional shared-confounder route into the coupling.
+- **`atp_var_resid` is extrapolated outside the well-powered control.** The nuisance fit
+  (`atp_var ~ atp_mean + cell_area`) is trained on each family's baseline and predicted onto point
+  conditions whose ATP is far outside baseline support — MIC 0.5→10 µM and COH 3→10 µM have **50–99.9%**
+  of cells beyond the baseline `atp_mean` 5–95% band (`atp_mean_frac_outside_baseline` /
+  `resid_extrapolated` columns). The **headline r (0.067/0.117) is a within-DMSO quantity only**;
+  `atp_var_resid` coupling/treatment/dose reads at those point conditions are not interpretable as
+  "ATP heterogeneity with mean/size removed."
+- **No direct membrane-potential (ΔΨm) channel.** For an uncoupler-on-ATP-synthase-block design, ΔΨm
+  (TMRM/JC-1) is the diagnostic readout; without it, "uncoupling," "mito-state," and the common-cause
+  DAG `T → ΔΨm → {ATP, Morph}` are **unfalsifiable** here, and pH-sensitive ATeam cannot substitute.
+  A TMRM or PercevalHR co-channel is the recommended follow-up.
+- **The DMSO bootstrap CI [0.107–0.125] is a precision interval on a cell-level estimate** (numerically
+  ≈ a cell bootstrap); it is **not** treatment/well-level uncertainty — well is the experimental unit and
+  every drug arm has only 3 wells.
 
 ## Outputs
-- `heterogeneity_landscape.csv` — per-dose mean (trend) + cell-to-cell SD/CV + survival + saturation.
-- `treatment_effect_screen.csv` — per-plate standardized drug-vs-baseline diffs + consistency.
-- `coupling_results.csv` — per-condition partial_r + per-plate values + directional slopes (CI only for DMSO).
-- `mediation_nominations.csv` — between-well a/b/indirect/direct, both directions (point + 3-plate range).
+`heterogeneity_landscape.csv` · `treatment_effect_screen.csv` · `coupling_results.csv` ·
+`coupling_by_dose.csv` · `mediation_nominations.csv` · `figures/` (fig1 dose-response+CV, fig2 coupling-by-dose, fig3 screen).
