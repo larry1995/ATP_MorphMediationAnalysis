@@ -23,6 +23,27 @@ What the screen **does** support, plate-robustly:
 2. **heterogeneity couples to heterogeneity** (not level-to-morphology) in the well-powered control,
    though weakly.
 
+*Two later analyses (scripts 07–08, 2026-06) add positive evidence the v2 bottom line could not — see the **Update** section directly below: a cross-drug exclusion-restriction test rejects **simple** ATP→morphology, and an added-compound register shows the coupling is **heterogeneous across compounds**, not universal.*
+
+## Update (2026-06): direction tests + added-compound coupling (scripts 07–08)
+
+Both analyses keep the honest posture (single cross-sectional snapshot, no ΔΨm channel).
+
+**A. Cross-drug exclusion-restriction IV — `scripts/07_crossdrug_iv_overid.R` (committed).**
+The symmetric partial r cannot orient ATP↔morph and there is no time axis; the one remaining lever on existing data is a cross-drug exclusion restriction — use ETC/energetic-only drugs (MIC-100, Dihydrorotenone, Pyridaben, R162) as ATP-only instruments. If ATP were upstream, an ATP-depleting drug must move morphology and the morph-per-ATP ratio must be constant across instruments.
+- **Result: rejects *simple* ATP→morphology**, carried by the assumption-light **MIC-100 negative control** — the strongest, cleanest ATP depleter (ATP **−4.34 SD** within the survivor-clean dose≤3 µM IV window; cf. the v2 table's −7.6 SD over the full 10 µM window under a different standardization) leaves morphology essentially flat (**−0.02 SD**, never |≥|0.3), while the Complex-I drugs move morphology on a near-flat ATP axis.
+- Supporting (weaker): through-origin structural slope null (**0.071, p=0.28**; with-intercept −0.072); the *proper* **slope-homogeneity over-identification is only marginal (F=2.56, p=0.087)** — not the conflated intercept+slope test (intercept-heterogeneity p=9×10⁻⁵) that an earlier draft wrongly headlined. 26 instrument×dose points, 4 instruments, survivor-clean (surv≥0.6, dose≤3 µM).
+- **Scope:** the exclusion restriction (ETC block touches morphology *only* via ATP) is unverified — Complex-I block also lowers ΔΨm, which fragments mitochondria independently of ATP — so this **rejects simple ATP→morph and nominates a ΔΨm-parallel route**; it does not prove an arrow, and the reverse (morph→ATP) is structurally untestable (no fission/fusion-selective drug, no ATP-clamp). Outputs: `crossdrug_iv_{instrument_doses,instrument_ratios,summary}.csv`, `figures/fig_crossdrug_iv_overid.png`.
+
+**B. "3-point" local-linear dose-coupling of 4 added compounds — `scripts/08_threepoint_doseresponse_coupling.R`.**
+A **descriptive** dose-coupling register (these compounds are *not* ATP-only ETC inhibitors, so they are kept OUT of the IV/direction panel). Per compound: well-level (3 wells/concentration, plate FE) standardized slopes vs DMSO of ATP (`bA`) and morphology (`bM`) on **log10-dose**, survivor-clean (surv≥0.6); a slope ratio `bM/bA` (Fieller CI) is reported only when the ATP first stage is strong (|t|>3.2) and not wrong-sign. Estimable survivor-clean windows have 3 concentrations × 3 plates = 9 wells (AMPK, Chelerythrine); Visomitin/CIL56 collapse to 0.5 µM only (3 wells, underpowered).
+- **AMPK activator 2 (3/5/10 µM) — the one reportable ratio: `bM/bA = 3.41`, Fieller [2.08, 6.09]** (`bA`=−0.93, t=−6.9; `bM`=−3.16, t=−10.5). ATP depletes *and* morphology moves, proportionally → **coupled**.
+- **Chelerythrine** (1/1.5/3 µM): morphology moves (`bM`=−2.14) but ATP first stage weak (t=−2.35) → no ratio.
+- **Visomitin / CIL56**: responsive window (0.5–3 µM) is almost entirely in the death cliff (only 0.5 µM survivor-clean) and ATP shows **wrong-sign rises** (suspected pH/ratiometric artifact) → no ratio.
+- **Integrated read: ATP↔morphology coupling is *heterogeneous*, not universal.** AMPK activator 2 couples tightly; the strongest ETC depleter (MIC-100, in A) leaves morphology flat. Morphology is therefore **not a simple universal function of ATP** — consistent with a compound-specific / ΔΨm-parallel picture. Still descriptive co-response, not direction. Outputs: `threepoint_doseresponse_{slopes,sensitivity,wellpoints,qc}.csv`, `figures/fig_threepoint_doseresponse.png`.
+
+*Robustness:* the compound→cond_idx→dose map is guarded by a `stopifnot` cross-check against the `categories.csv` PositionName labels (`[check] all 15 ... match`), added after a dose-label swap was found and corrected — so a future mapping drift fails loudly rather than silently flipping a result.
+
 ## Robust results
 
 **1. Cross-cell spread of *median* eccentricity rises at the COH-SR4 transition — a real, mean-decoupled increase, but on a non-registered metric (descriptive, plate-robust).**
@@ -128,5 +149,7 @@ own metric's control SD; MIC's raw effect is a ~49% ATP drop.)
   every drug arm has only 3 wells.
 
 ## Outputs
-`heterogeneity_landscape.csv` · `treatment_effect_screen.csv` · `coupling_results.csv` ·
+**Script 04 (v2):** `heterogeneity_landscape.csv` · `treatment_effect_screen.csv` · `coupling_results.csv` ·
 `coupling_by_dose.csv` · `mediation_nominations.csv` · `figures/` (fig1 dose-response+CV, fig2 coupling-by-dose, fig3 screen).
+**Script 07 (cross-drug IV):** `crossdrug_iv_{instrument_doses,instrument_ratios,summary}.csv` · `figures/fig_crossdrug_iv_overid.png`.
+**Script 08 (3-point added-compound coupling):** `threepoint_doseresponse_{slopes,sensitivity,wellpoints,qc}.csv` · `figures/fig_threepoint_doseresponse.png`.
