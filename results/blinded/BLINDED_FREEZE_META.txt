@@ -1,0 +1,9 @@
+# Blinded analysis FREEZE metadata
+pipeline_seed: 20260624
+R_version: R version 4.5.2 (2025-10-31)
+git_HEAD: 0000e76b325eb1fa19333e6c0cd7e444f10ec25d
+frozen_artifacts: 52 (scripts=17 result_csv=25 result_rds=1 figures=7 report=1 phase00-03_hash=1)
+expected_dims: cells=538455 wells=720 plates=3 conditions=218
+integrity: verify with `sha256sum -c results/blinded/BLINDED_FREEZE.sha256` from the repo root.
+note: the blinded scripts may be git-untracked; the checksum manifest pins the prespecification until a commit is made.
+figures: PNG bytes may vary across renderers (Cairo); the manifest pins THIS render of the figures.

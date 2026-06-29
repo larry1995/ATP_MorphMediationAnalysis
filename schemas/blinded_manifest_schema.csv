@@ -1,0 +1,22 @@
+column,required,public,description
+blind_compound_id,true,true,Anonymous dose-axis compound identifier; missing for controls and fixed-point combinations with no parent-series assignment.
+blind_condition_id,true,true,Anonymous condition identifier.
+chemical_arity,true,true,Number of non-vehicle chemical active agents represented by the raw condition.
+analysis_role,true,true,Blinded analytical role used by downstream code.
+titrated_agent_count,true,true,Number of agents assigned to a dose axis for analysis.
+constant_background_count,true,true,Number of active constant-background agents represented analytically.
+is_combination,true,true,Whether chemical_arity is greater than one.
+eligible_for_dose_axis,true,true,Explicit dose-axis eligibility flag.
+eligible_for_transition_analysis,true,true,Explicit transition-analysis eligibility flag.
+eligible_for_local_slope,true,true,Explicit local-slope eligibility flag.
+eligible_for_slope_ratio,true,true,Explicit slope-ratio eligibility flag.
+analysis_status,true,true,Explicit public analysis status.
+background_id,true,true,Anonymous background/vehicle family identifier.
+solvent_regime,true,true,Anonymous solvent/background regime identifier.
+matched_baseline_condition_id,true,true,Anonymous matched-baseline condition identifier.
+local_reference_condition_id,true,true,Anonymous local-reference condition identifier.
+dose_uM,true,true,Numeric dose for eligible dose-axis rows; missing for controls and non-classifiable fixed points.
+dose_rank,true,true,Dense dose rank within the internal parent series; missing when not dose-axis eligible.
+within_regime_dose_rank,true,true,Dense dose rank within anonymous solvent_regime; missing when not dose-axis eligible.
+plate_id,true,true,Anonymous stable plate identifier.
+well_id,true,true,Anonymous stable surrogate well identifier.

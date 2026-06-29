@@ -1,0 +1,45 @@
+MORPH-ANCHOR STRUCTURE-FUNCTION PROOF-OF-PRINCIPLE — RUN LOG
+run_timestamp        : 2026-06-26 15:44:02 PDT
+finished_timestamp   : 2026-06-26 15:44:17 PDT
+elapsed_seconds      : 14.3
+random_seed          : 20260625
+RNGkind              : L'Ecuyer-CMRG, Inversion, Rejection
+R_version            : R version 4.5.2 (2025-10-31)
+package_versions     : data.table 1.18.0; ggplot2 4.0.1  (full set -> sessionInfo.txt)
+repo_root_basename   : ATP_MorphMediationAnalysis  (resolved via ATPMM_ROOT / --root= / project-relative; absolute path withheld for portability)
+git_branch           : main
+git_commit           : 0000e76b325eb1fa19333e6c0cd7e444f10ec25d
+git_working_tree_total_dirty_files : 192
+git_working_tree_status (analysis subtree only; firewall-scrubbed):
+  A  schemas/blinded_manifest_schema.csv
+  ?? results/morph_anchor/
+  ?? scripts/morph_anchor/
+
+locked_thresholds:
+  RETENTION_MIN=0.60 MIN_CELLS_PER_WELL=50 M_ANCHOR_GATE_T=3.2
+  ATEAM_SAT_CEIL=2.90 ATEAM_SAT_FLOOR=0.30 DEADBAND_EPS=0.25
+  EFFECT_FLOOR=1.0 STABLE_EPS=1.0 SEP_MIN=0.5 DESC_CHANGE_MIN=1.0 ATTEN_BA_MIN_T=2.0
+
+input_file_md5 (PUBLIC inputs only; project-relative paths; private decode-key + predeclared-panel hashes are recorded ONLY in the configured private morph-anchor manifest):
+  b4e2e204d075f40b8153efb395e78278  results/blinded/03_well_level_metrics.csv
+  4e8c4a509d48cd7cce8c047bc02c02fe  results/blinded/03_well_survival_flags.csv
+  244ecedd7720936582a3e7fcc62b73e2  results/blinded/01_blinded_condition_manifest.csv
+  0f5a353ec123e87aa4922bf2efac1424  results/blinded/02_cell_table.rds
+  [2 private input(s) (predeclared panel + decode key): md5/bytes withheld from this public log -> configured private manifest]
+
+output_file_hashes   : md5 of all public outputs (CSVs + figures) recorded in output_hashes.csv; deterministic
+                       data CSVs are tagged reproducible=TRUE; logs/figures tagged nonreproducible_artifact.
+
+execution_log:
+  [15:44:03] morph_anchor start | ROOT=<ROOT>
+  [15:44:03] Part A: resolved 7 predeclared anchors from config (trusted mapping step)
+  [15:44:04] Part A: wrote anchor_panel_qc.csv | primary-eligible morphology anchors: 3
+  [15:44:04] Part B: wrote morph_anchor_dose_landscape.csv (189 anchor x dose x plate rows)
+  [15:44:05] Part C: wrote morph_anchor_transition_windows.csv (35 windows; 3 selected)
+  [15:44:07] Part D: wrote morph_anchor_local_slope_ratios.csv (35 windows; 0 ratio_reportable)
+  [15:44:08] Part E: wrote morph_anchor_mediation_like_attenuation.csv (35 windows)
+  [15:44:09] Part F: wrote pseudoscreen (105 plate-rows) + recovery summary (35 windows)
+  [15:44:11] Part G (SECONDARY; SELECTED windows only = 3 of 35 candidate windows): wrote within-well association (27 wells) + summary (3 windows)
+  [15:44:12] Part H: wrote classification (35 windows; max level = 1)
+  [15:44:17] Figures: wrote 7 figures to <ROOT>/results/morph_anchor/figures
+  [15:44:17] Part I: summary + reproducibility artifacts written; run complete (this line is synthesized in write_repro, after the buffer snapshot).

@@ -1,0 +1,17 @@
+check,pass,detail
+manifest_n_wells,TRUE,720
+all_conditions_present,TRUE,""
+manifest_schema_allowlist,TRUE,""
+surrogate_well_id_format,TRUE,720 surrogates
+anonymous_plate_ids,TRUE,""
+anonymous_background_ids,TRUE,""
+anonymous_solvent_regimes,TRUE,""
+roundtrip_dose_consistent,TRUE,""
+baseline_ids_valid,TRUE,""
+localref_ids_valid,TRUE,""
+fixed_point_special_excluded,TRUE,""
+matched_background_vehicle_special,TRUE,""
+two_vehicle_controls_represented,TRUE,""
+standalone_eight_dose_series_internal,TRUE,""
+taxonomy_206_10_2,TRUE,single=206 multi=10 vehicle=2
+no_public_raw_label_leaks,TRUE,recursive scan

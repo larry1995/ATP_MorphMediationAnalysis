@@ -1,0 +1,14 @@
+BLINDED NAMED-WINDOW SINGLE-CELL RUN
+root=configured_project_root
+public_output=results/blinded_named_window_single_cell
+private_output=configured_private_companion_outside_public_tree
+cell_rows=538455
+unique_composite_cell_keys=538455
+wells=720
+plates=3
+conditions=218
+requested_windows=10
+included_windows=10
+reportable_central_ratios_pregate=1 (pre-gate fit_pair count from script 01; superseded by reportable_final below)
+morph_anchor_not_used_for_primary_inclusion=TRUE
+FINALIZED by 02_finalize_named_window_deliverable.R seed=20260624 at 2026-06-29T13:47:26; frozen=52/52 OK; named_windows=10; carry_forward=1; endpoint_families=5 (incl heterogeneity_to_level); reportable_final=0 (post multi_regime+retention gates; AUTHORITATIVE)

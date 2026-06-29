@@ -1,0 +1,17 @@
+artifact,check,observed,pass
+01_blinded_condition_manifest.csv,no_forbidden_tokens,none,TRUE
+04_categorical_dose_landscape.csv,no_forbidden_tokens,none,TRUE
+03_well_survival_flags.csv,no_forbidden_tokens,none,TRUE
+manifest,manifest_rows_eq_720_wells,720,TRUE
+manifest,manifest_wells_match_cell_table,0,TRUE
+private_selector,config_windows_consistent_with_private_selector,all analysis_ids + Compound_NN match,TRUE
+private_selector,NW001->Compound_018 uniquely-best key match (real name verified privately),match,TRUE
+private_selector,NW002->Compound_018 uniquely-best key match (real name verified privately),match,TRUE
+private_selector,NW003->Compound_015 uniquely-best key match (real name verified privately),match,TRUE
+private_selector,NW004->Compound_015 uniquely-best key match (real name verified privately),match,TRUE
+private_selector,NW005->Compound_009 uniquely-best key match (real name verified privately),match,TRUE
+private_selector,NW006->Compound_011 uniquely-best key match (real name verified privately),match,TRUE
+private_selector,NW007->Compound_014 uniquely-best key match (real name verified privately),match,TRUE
+private_selector,NW008->Compound_022 uniquely-best key match (real name verified privately),match,TRUE
+private_selector,NW009->Compound_022 uniquely-best key match (real name verified privately),match,TRUE
+private_selector,NW010->Compound_012 uniquely-best key match (real name verified privately),match,TRUE

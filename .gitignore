@@ -3,6 +3,30 @@ MetaData/chronic-single-cell_objects.csv
 
 # Large intermediate data artifacts (regenerable from MetaData/ via scripts/)
 results/*.rds
+results/blinded/*.rds
+results/legacy/*.rds
+results/blinded/logs/
+
+# Private blinding keys and audit quarantines
+.atpmm_private/
+# Defensive: a bare private/ tree is NOT an established quarantine root here. Name-bearing decode maps must live under
+# .atpmm_private/ only; never let a stray private/ path enter a ship path.
+/private/
+# Any nested private/ dir under a results deliverable carries unblinded (real-name) presentation copies -> never tracked.
+results/blinded_named_window_single_cell/private/
+**/private/
+# Downloadable UNBLINDED presentation bundle (real compound names) -> internal only, never tracked / never shipped.
+/presentation_slides_unblinded/
+/presentation_slides_unblinded.zip
+
+# Morphology-anchor proof-of-principle: predeclared panel + private decode map carry
+# real compound identities (post-unblinded trusted-mapping inputs) -> keep out of public artifacts.
+config/morphology_anchor_panel.csv
+# Named-window request spec: lists REAL compound names in NW001..NW010 order with dose ranges. Tracking it next to the
+# NW-ordered blinded scripts/blinded_named_window/_config.R would reconstruct a real-name<->Compound_NN decode map.
+docs/Blinded_NamedWindow_SingleCell_CodingAgentPrompt.md
+# Legacy/private quarantine path; current default private root is .atpmm_private/morph_anchor/.
+results/morph_anchor/private/
 
 # Run logs
 *.log

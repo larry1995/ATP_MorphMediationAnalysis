@@ -1,0 +1,36 @@
+anchor_id,window_id,full_three_plate_class,n_single_plate_pseudoscreens,n_single_plate_nominate_coupled,n_single_plate_same_class_as_full,recovery_fraction,conclusion_for_no_replicate_screen,claim_allowed
+A01,A01_SR01_w1,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A01,A01_SR02_w1,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A01,A01_SR02_w2,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A01,A01_SR02_w3,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A01,A01_SR02_w4,M_only,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A02,A02_SR01_w1,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A02,A02_SR02_w1,M_only,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A02,A02_SR02_w2,nonproportional,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A02,A02_SR02_w3,coordinated_same_direction,3,2,2,0.666666666666667,moderate_no_replicate_screen_candidate,Descriptive co-response nomination recoverable from a 3-concentration unreplicated single-plate screen (>=2 of 3 plates same-class).
+A02,A02_SR02_w4,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A03,A03_SR01_w1,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A03,A03_SR02_w1,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A03,A03_SR02_w2,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A03,A03_SR02_w3,indeterminate,3,0,2,0.666666666666667,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A03,A03_SR02_w4,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A04,A04_SR01_w1,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A04,A04_SR02_w1,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A04,A04_SR02_w2,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A04,A04_SR02_w3,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A04,A04_SR02_w4,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A05,A05_SR01_w1,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A05,A05_SR02_w1,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A05,A05_SR02_w2,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A05,A05_SR02_w3,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A05,A05_SR02_w4,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A06,A06_SR01_w1,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A06,A06_SR02_w1,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A06,A06_SR02_w2,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A06,A06_SR02_w3,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A06,A06_SR02_w4,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A07,A07_SR01_w1,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A07,A07_SR02_w1,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A07,A07_SR02_w2,indeterminate,3,0,2,0.666666666666667,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A07,A07_SR02_w3,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).
+A07,A07_SR02_w4,indeterminate,3,0,3,1,non_coupling_full_class_no_candidate,No coupling co-response at full-data level; nothing to recover (class stability only).

@@ -1,5 +1,0 @@
-scenario,uniqueA,uniqueM,power_Rmorph_atp,power_Ratp_morph,reps
-S0,0,0,0.075,0.0875,80
-S1,0,0.8,1,1,80
-S2,0.8,0,1,1,80
-S3,0,0,0.075,0.0625,80

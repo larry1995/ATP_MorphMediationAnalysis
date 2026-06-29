@@ -1,0 +1,37 @@
+# BLINDED NAMED-WINDOW SINGLE-CELL ANALYSIS — Phase 0-3 reconciliation log
+generated_by: scripts/blinded_named_window/00_reconcile_inventory.R | seed=20260624
+R_version: R version 4.5.2 (2025-10-31)
+git_HEAD: 0000e76b325eb1fa19333e6c0cd7e444f10ec25d
+git_status_results_blinded (A=staged-add by prior commit; absence of M/D = not modified): 31 entries
+frozen_bundle_verify: 52/52 OK, 0 FAILED (manifest lists 52 artifacts)
+frozen_bundle_status: INTACT 52/52 — results/blinded/ treated READ-ONLY; no frozen artifact is modified here.
+
+## Spec<->repo reconciliation (recorded per project-owner instruction):
+Spec Phase 1/3 (literal) = raw load of chronic-single-cell*.csv + full rebuild of the blinding pipeline.
+This deliverable Phase 1/3 = STRICT verification and reuse of the frozen canonical blinded cell table
+  (results/blinded/02_cell_table.rds), because this named-window analysis is downstream of the already-
+  validated frozen blinded pipeline. A from-raw rebuild is a SEPARATE provenance audit in its own output
+  directory with a new freeze version, NOT a dependency of this analysis. No new anonymous mapping is created;
+  the existing frozen blinded IDs (Compound_NN/Condition_NN/Plate_NN/W####/BG_NN) are preserved verbatim so
+  these results stay comparable to the frozen discovery output.
+
+## Private-path firewall (decode map kept out of ship paths):
+The spec's private/ output path is NOT gitignored in this repo, so name-bearing files there would be git-trackable.
+Remapped: real-name selector spec + private outputs live under .atpmm_private/ (the repo's gitignored quarantine
+  root); a defensive /private/ rule was also added to .gitignore. The tracked _config.R holds BLINDED window
+  definitions only (no real names); the real<->blind map lives solely in .atpmm_private/blinded_named_window/.
+  PRIV outputs: configured private companion outside the public output tree
+
+## Input hashes (reused frozen artifacts, read-only):
+  5438258016763854548e9cfb8054b1ffc37cfe47f40f64ffb34e12a00f0013a9  results/blinded/02_cell_table.rds
+  f37718d8bc0370a5ae3d1d3ba29a57c0bf654aca4327ad9bc64f3e87cc74eab9  results/blinded/01_blinded_condition_manifest.csv
+  48d8ca5ee2e9947954b28523a901305c41caec3a3e0bf03174e57105c722c039  results/blinded/04_categorical_dose_landscape.csv
+  26ba2f7ed4c42f87e936634f274795d4782b11aff17d7688852a3e2c5972b85e  results/blinded/03_well_survival_flags.csv
+phase1_validation: 19/19 checks PASS (cell table hash + schema + invariants + leak scan).
+phase2: requested-window inventory built — 10 windows, all included_in_named_window_screen=TRUE; public file deny-scanned clean.
+phase3: per-feature QC written; recomputed missingness matches frozen 02_cell_table_qc.csv for all 7 features.
+
+FREEZE PROTECTION AND INPUT RECONCILIATION COMPLETE (Phases 0-3 passed; frozen bundle preserved 52/52).
+STATUS: Phases 4-13 of the new named-window/single-cell deliverable are PENDING (named-window screen, single-cell
+  endpoints, figures, SUMMARY, firewall pass, hash outputs). This log does NOT imply the full analysis is complete.
+Outputs under results/blinded_named_window_single_cell/ and its gitignored private companion only.

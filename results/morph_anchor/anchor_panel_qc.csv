@@ -1,0 +1,8 @@
+anchor_id,compound_identity_status,public_anchor_label,anchor_class,include_in_primary_anchor_panel,n_conditions_found,n_dose_axis_conditions,n_wells,n_plates,eligible_for_primary_analysis,exclusion_reason,matched_baseline_available,local_reference_available,locked_at,evidence_source
+A01,private_decode_key,Anchor_001,morphology_anchor,TRUE,9,9,27,3,TRUE,"",TRUE,TRUE,2026-06-25,external_literature_mechanism
+A02,private_decode_key,Anchor_002,morphology_anchor,TRUE,9,9,27,3,TRUE,"",TRUE,TRUE,2026-06-25,external_literature_mechanism
+A03,private_decode_key,Anchor_003,morphology_anchor,TRUE,9,9,27,3,TRUE,"",TRUE,TRUE,2026-06-25,external_literature_mechanism
+A04,private_decode_key,Anchor_004,function_anchor,FALSE,9,9,27,3,FALSE,"",TRUE,TRUE,2026-06-25,external_literature_mechanism
+A05,private_decode_key,Anchor_005,function_anchor,FALSE,9,9,27,3,FALSE,"",TRUE,TRUE,2026-06-25,external_literature_mechanism
+A06,private_decode_key,Anchor_006,neutral_or_negative_control,FALSE,9,9,27,3,FALSE,"",TRUE,TRUE,2026-06-25,external_literature_mechanism
+A07,private_decode_key,Anchor_007,neutral_or_negative_control,FALSE,9,9,27,3,FALSE,"",TRUE,TRUE,2026-06-25,external_literature_mechanism

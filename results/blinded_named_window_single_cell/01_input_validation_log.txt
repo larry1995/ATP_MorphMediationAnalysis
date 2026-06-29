@@ -1,0 +1,4 @@
+# Phase 1 — verification of frozen canonical blinded cell table (results/blinded/02_cell_table.rds)
+cell_table sha256 expected=5438258016763854548e9cfb8054b1ffc37cfe47f40f64ffb34e12a00f0013a9 observed=5438258016763854548e9cfb8054b1ffc37cfe47f40f64ffb34e12a00f0013a9 match=TRUE
+feature NA counts (recomputed): A_level=19 A_within_cell_variance=0 A_within_cell_MAD=19 M_level=0 M_within_cell_variance=0 M_within_cell_MAD=0 cell_area=0
+checks total=19 pass=19 fail=0

@@ -1,0 +1,8 @@
+feature,n_na,n_inf,min,max,n_negative_beyond_tol,n_near_zero_neg,n_ecc_out_of_unit,ceiling_frac,floor_frac,frozen_n_na,matches_frozen_n_na
+A_level,19,0,0.2999,2.9995,,,,0.000117005549406058,1.85723094295329e-06,19,TRUE
+A_within_cell_variance,0,0,-4.561e-14,0.8217,0,25,,,,0,TRUE
+A_within_cell_MAD,19,0,0,0.8704,,,,,,19,TRUE
+M_level,0,0,0.2969,0.9961,,,0,,,0,TRUE
+M_within_cell_variance,0,0,0,0.2628,0,0,,,,0,TRUE
+M_within_cell_MAD,0,0,0,0.3084,,,,,,0,TRUE
+cell_area,0,0,1000,151800,,,,,,0,TRUE
