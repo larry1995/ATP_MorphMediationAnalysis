@@ -1,0 +1,11 @@
+blind_window_id,current_level,closest_possible_level_under_reasonable_relaxation,first_gate_to_relax_that_changes_result,number_of_gates_needing_relaxation,extreme_relaxation_required,conclusion
+Window_001,2,2,multiple_gates_required[denominator;fieller_unbounded;leave_one_plate],,,not close under tested sensitivity grid
+Window_002,3,4,one_slope,1,FALSE,near-threshold sensitivity candidate
+Window_003,3,3,multiple_gates_required[multi_regime_structural],,,not close under tested sensitivity grid
+Window_004,2,2,multiple_gates_required[one_slope;leave_one_plate;retention],,,not close under tested sensitivity grid
+Window_005,2,2,multiple_gates_required[denominator;fieller_unbounded;leave_one_plate;retention;multi_regime_structural],,,not close under tested sensitivity grid
+Window_006,2,4,retention,1,FALSE,near-threshold sensitivity candidate
+Window_007,2,2,multiple_gates_required,2,TRUE,no robust proportional coupling
+Window_008,2,2,multiple_gates_required[denominator;one_slope;leave_one_plate;retention],,,not close under tested sensitivity grid
+Window_009,2,2,multiple_gates_required,2,TRUE,no robust proportional coupling
+Window_010,2,2,multiple_gates_required,2,TRUE,no robust proportional coupling

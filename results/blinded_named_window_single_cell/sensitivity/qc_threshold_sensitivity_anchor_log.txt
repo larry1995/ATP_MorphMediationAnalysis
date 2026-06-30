@@ -1,0 +1,93 @@
+QC-threshold sensitivity anchor log  (primary RETENTION_MIN=0.60, DENOM_GATE_T=3.20, ALPHA=0.050)
+primary configuration must reproduce local_slope_ratios_by_endpoint_family.csv (level_to_level, median pair)
+
+[NW001 / Window_001]
+  denom: recomputed=FALSE published=FALSE
+  oneslope: recomputed=TRUE published=TRUE
+  plate: recomputed=TRUE published=TRUE
+  retention: recomputed=TRUE published=TRUE
+  saturation: recomputed=TRUE published=TRUE
+  fieller_type: recomputed=unbounded_or_disjoint published=unbounded_or_disjoint
+  ratio_reportable: recomputed=FALSE published=FALSE
+
+[NW002 / Window_002]
+  denom: recomputed=TRUE published=TRUE
+  oneslope: recomputed=FALSE published=FALSE
+  plate: recomputed=TRUE published=TRUE
+  retention: recomputed=TRUE published=TRUE
+  saturation: recomputed=TRUE published=TRUE
+  fieller_type: recomputed=bounded published=bounded
+  ratio_reportable: recomputed=FALSE published=FALSE
+
+[NW003 / Window_003]
+  denom: recomputed=TRUE published=TRUE
+  oneslope: recomputed=TRUE published=TRUE
+  plate: recomputed=TRUE published=TRUE
+  retention: recomputed=TRUE published=TRUE
+  saturation: recomputed=TRUE published=TRUE
+  fieller_type: recomputed=bounded published=bounded
+  ratio_reportable: recomputed=FALSE published=FALSE
+
+[NW004 / Window_004]
+  denom: recomputed=TRUE published=TRUE
+  oneslope: recomputed=FALSE published=FALSE
+  plate: recomputed=TRUE published=TRUE
+  retention: recomputed=FALSE published=FALSE
+  saturation: recomputed=TRUE published=TRUE
+  fieller_type: recomputed=bounded published=bounded
+  ratio_reportable: recomputed=FALSE published=FALSE
+
+[NW005 / Window_005]
+  denom: recomputed=FALSE published=FALSE
+  oneslope: recomputed=TRUE published=TRUE
+  plate: recomputed=TRUE published=TRUE
+  retention: recomputed=FALSE published=FALSE
+  saturation: recomputed=TRUE published=TRUE
+  fieller_type: recomputed=unbounded_or_disjoint published=unbounded_or_disjoint
+  ratio_reportable: recomputed=FALSE published=FALSE
+
+[NW006 / Window_006]
+  denom: recomputed=TRUE published=TRUE
+  oneslope: recomputed=TRUE published=TRUE
+  plate: recomputed=TRUE published=TRUE
+  retention: recomputed=FALSE published=FALSE
+  saturation: recomputed=TRUE published=TRUE
+  fieller_type: recomputed=bounded published=bounded
+  ratio_reportable: recomputed=FALSE published=FALSE
+
+[NW007 / Window_007]
+  denom: recomputed=TRUE published=TRUE
+  oneslope: recomputed=FALSE published=FALSE
+  plate: recomputed=TRUE published=TRUE
+  retention: recomputed=FALSE published=FALSE
+  saturation: recomputed=TRUE published=TRUE
+  fieller_type: recomputed=bounded published=bounded
+  ratio_reportable: recomputed=FALSE published=FALSE
+
+[NW008 / Window_008]
+  denom: recomputed=FALSE published=FALSE
+  oneslope: recomputed=FALSE published=FALSE
+  plate: recomputed=TRUE published=TRUE
+  retention: recomputed=FALSE published=FALSE
+  saturation: recomputed=TRUE published=TRUE
+  fieller_type: recomputed=bounded published=bounded
+  ratio_reportable: recomputed=FALSE published=FALSE
+
+[NW009 / Window_009]
+  denom: recomputed=TRUE published=TRUE
+  oneslope: recomputed=TRUE published=TRUE
+  plate: recomputed=TRUE published=TRUE
+  retention: recomputed=FALSE published=FALSE
+  saturation: recomputed=FALSE published=FALSE
+  fieller_type: recomputed=bounded published=bounded
+  ratio_reportable: recomputed=FALSE published=FALSE
+
+[NW010 / Window_010]
+  denom: recomputed=TRUE published=TRUE
+  oneslope: recomputed=FALSE published=FALSE
+  plate: recomputed=TRUE published=TRUE
+  retention: recomputed=FALSE published=FALSE
+  saturation: recomputed=TRUE published=TRUE
+  fieller_type: recomputed=bounded published=bounded
+  ratio_reportable: recomputed=FALSE published=FALSE
+
