@@ -18,6 +18,8 @@ results/blinded_named_window_single_cell/private/
 # Downloadable UNBLINDED presentation bundle (real compound names) -> internal only, never tracked / never shipped.
 /presentation_slides_unblinded/
 /presentation_slides_unblinded.zip
+# Handoff bundle: a binary build artifact of the blinded deliverable (regenerable) -> never tracked.
+/blinded_named_window_single_cell_PUBLIC_HANDOFF.zip
 
 # Morphology-anchor proof-of-principle: predeclared panel + private decode map carry
 # real compound identities (post-unblinded trusted-mapping inputs) -> keep out of public artifacts.
