@@ -61,6 +61,27 @@ Compound_017 sits CLOSE to the common through-origin line; reproducing the V1 ob
 - Strict evidence level **L1** (full window); reaches proportional local coupling (Level 4) under strict gates: **no** (first ladder level reaching L4: never).
 - Character: **weak responder near vehicle (small shift on both axes)**. Descriptive co-response only; not proportional coupling, mediation, or direction.
 
+## What changed: through-origin R2 (previous UNCENTERED vs current CENTERED)
+The reported through-origin R2 was changed from R's UNCENTERED no-intercept R2 (inflated by distance from the
+origin - NOT a goodness-of-fit) to the honest MEAN-CENTERED R2 (variance explained vs the mean; negative = the
+through-origin line fits worse than a flat mean). Slopes are UNCHANGED; the old value is retained in the model
+CSV as `through_origin_r2_uncentered`. Rows ordered by current centered R2.
+
+| Compound | Previous R2 (uncentered) | Current R2 (centered) | Pearson r | Free-slope p |
+|---|---|---|---|---|
+| Compound_011 | 0.81 | 0.74 | 0.87 | 0.003 |
+| Compound_017 | 0.52 | 0.37 | 0.65 | 0.083 |
+| Compound_016 | 0.14 | 0.04 | 0.54 | 0.133 |
+| Compound_002 | 0.90 | -0.02 | 0.30 | 0.440 |
+| Compound_009 | 0.78 | -0.02 | 0.13 | 0.747 |
+| Compound_015 | 0.54 | -0.32 | -0.63 | 0.072 |
+| Compound_018 | 0.76 | -4.03 | -0.91 | 0.001 |
+| Common line (all 7) | 0.13 | -0.37 | -0.56 | 0.000 |
+
+- Pearson r = raw linear correlation (independent of the through-origin constraint); free-slope p = slope significance when an intercept is allowed.
+- Biggest inflation: Compound_018 (uncentered 0.76 -> centered -4.03). Strongest correlation that is NOT proportional: Compound_018 (Pearson r=-0.91 but centered R2=-4.03 - a real linear relationship that does not pass through the origin).
+- Takeaway: the centered values confirm NO strong shared proportional line, consistent with the strict-gate result (no window reaches Level 4).
+
 ## Reading guide
 - 'ATeam-dominant' = large standardized reporter shift with limited eccentricity change (near-vertical/horizontal trajectory).
 - 'morphology-dominant' = large eccentricity shift with smaller reporter shift.

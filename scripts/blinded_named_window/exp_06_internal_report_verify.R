@@ -84,8 +84,11 @@ mic_full_first <- ladder[window_label == "Compound_017_full", first_level_reachi
 mic_high_first <- ladder[window_label == "Compound_017_high", first_level_reaching_L4]
 
 # mode-aware compound labeler: public = blinded id; internal = "Real (Compound_0NN)"
+# internal mode returns just the real display name (NOT "Real (Compound_NN)"): the update_v2 copy is
+# content-unblinded by exp_07, which would turn "Real (Compound_NN)" into a duplicated "Real (Real)".
+# The blind<->real cross-reference is available in the manifest tables (compound_display + blind id).
 clab <- function(bid, mode) if (mode == "internal")
-  sprintf("%s (%s)", EXP_COMPOUNDS$real_display[match(bid, EXP_COMPOUNDS$blind_compound_id)], bid) else bid
+  EXP_COMPOUNDS$real_display[match(bid, EXP_COMPOUNDS$blind_compound_id)] else bid
 mic_av <- avail[blind_compound_id == "Compound_017"]; ua_av <- avail[blind_compound_id == "Compound_016"]
 # per-compound window description, generated from EXP_WINDOWS so the report can never go stale on
 # the window count/structure (full shown as "full"; low/high shown with their dose bounds).
@@ -163,6 +166,14 @@ mic_verdict <- function(mode) {
 }
 interp_doc <- function(mode) {
   m17 <- clab("Compound_017", mode)
+  # R2 presentation-change table (previous UNCENTERED vs current CENTERED); ordered by current centered R2.
+  clr2 <- models[dataset == "all_consolidated_full"]
+  r2ord <- cmet[order(-full_r2)]
+  r2rows <- vapply(seq_len(nrow(r2ord)), function(i) sprintf("| %s | %.2f | %.2f | %.2f | %.3f |",
+    clab(r2ord$blind_compound_id[i], mode), r2ord$full_r2u[i], r2ord$full_r2[i], r2ord$pearson[i], r2ord$free_p[i]), character(1))
+  r2common <- sprintf("| Common line (all %d) | %.2f | %.2f | %.2f | %.3f |", nrow(EXP_COMPOUNDS),
+    clr2$through_origin_r2_uncentered, clr2$through_origin_r2, clr2$pearson, clr2$free_slope_p)
+  infl <- cmet[order(full_r2 - full_r2u)][1]; fnp <- cmet[full_r2 < 0][order(-abs(pearson))][1]
   c(sprintf("# Expanded per-compound effect-space interpretation (focus compound: %s)", m17), "",
     "Interpretation of every compound shown in the expanded graphs (figS01-figS08), read directly from the",
     "effect-space / model / gate / ladder / distance CSVs (data-driven, never hand-typed). Descriptive co-response",
@@ -188,6 +199,18 @@ interp_doc <- function(mode) {
     "",
     "## All compounds shown in the graphs (ordered by ATeam leverage)",
     unlist(lapply(cmet$blind_compound_id, comp_block, mode = mode)),
+    "## What changed: through-origin R2 (previous UNCENTERED vs current CENTERED)",
+    "The reported through-origin R2 was changed from R's UNCENTERED no-intercept R2 (inflated by distance from the",
+    "origin - NOT a goodness-of-fit) to the honest MEAN-CENTERED R2 (variance explained vs the mean; negative = the",
+    "through-origin line fits worse than a flat mean). Slopes are UNCHANGED; the old value is retained in the model",
+    "CSV as `through_origin_r2_uncentered`. Rows ordered by current centered R2.", "",
+    "| Compound | Previous R2 (uncentered) | Current R2 (centered) | Pearson r | Free-slope p |",
+    "|---|---|---|---|---|",
+    r2rows, r2common, "",
+    "- Pearson r = raw linear correlation (independent of the through-origin constraint); free-slope p = slope significance when an intercept is allowed.",
+    sprintf("- Biggest inflation: %s (uncentered %.2f -> centered %.2f). Strongest correlation that is NOT proportional: %s (Pearson r=%.2f but centered R2=%.2f - a real linear relationship that does not pass through the origin).",
+            clab(infl$blind_compound_id, mode), infl$full_r2u, infl$full_r2, clab(fnp$blind_compound_id, mode), fnp$pearson, fnp$full_r2),
+    "- Takeaway: the centered values confirm NO strong shared proportional line, consistent with the strict-gate result (no window reaches Level 4).", "",
     "## Reading guide",
     "- 'ATeam-dominant' = large standardized reporter shift with limited eccentricity change (near-vertical/horizontal trajectory).",
     "- 'morphology-dominant' = large eccentricity shift with smaller reporter shift.",
