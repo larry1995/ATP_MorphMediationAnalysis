@@ -1,0 +1,493 @@
+analysis_id,blind_window_id,blind_compound_id,dose_uM,plate_id,well_id,feature,feature_channel,n_cells,cell_count_ok,flag_low_retention,across_cell_median,across_cell_spread,across_cell_q90_minus_q10,across_cell_spread_method
+NW001,Window_001,Compound_018,0.3,Plate_01,W0020,A_within_cell_MAD,ATeam reporter signal,381,TRUE,FALSE,0.06892,0.01626,0.07693,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.3,Plate_02,W0373,A_within_cell_MAD,ATeam reporter signal,392,TRUE,FALSE,0.07743,0.01988,0.075107,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.3,Plate_03,W0633,A_within_cell_MAD,ATeam reporter signal,343,TRUE,FALSE,0.07563,0.02053,0.093732,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.5,Plate_01,W0110,A_within_cell_MAD,ATeam reporter signal,454,TRUE,FALSE,0.06592,0.01648,0.070029,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.5,Plate_02,W0429,A_within_cell_MAD,ATeam reporter signal,568,TRUE,FALSE,0.06784,0.01638,0.068268,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.5,Plate_03,W0267,A_within_cell_MAD,ATeam reporter signal,400,TRUE,FALSE,0.076035,0.0181,0.077473,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,1,Plate_01,W0681,A_within_cell_MAD,ATeam reporter signal,540,TRUE,FALSE,0.06596,0.017335,0.078411,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,1,Plate_02,W0204,A_within_cell_MAD,ATeam reporter signal,620,TRUE,FALSE,0.06867,0.01763,0.073291,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,1,Plate_03,W0051,A_within_cell_MAD,ATeam reporter signal,461,TRUE,FALSE,0.06412,0.01568,0.07606,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.3,Plate_01,W0020,A_within_cell_variance,ATeam reporter signal,381,TRUE,FALSE,0.02596,0.01321,0.071387,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.3,Plate_02,W0373,A_within_cell_variance,ATeam reporter signal,392,TRUE,FALSE,0.025435,0.010645,0.054893,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.3,Plate_03,W0633,A_within_cell_variance,ATeam reporter signal,343,TRUE,FALSE,0.03048,0.01812,0.095924,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.5,Plate_01,W0110,A_within_cell_variance,ATeam reporter signal,454,TRUE,FALSE,0.02257,0.012702,0.080059,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.5,Plate_02,W0429,A_within_cell_variance,ATeam reporter signal,568,TRUE,FALSE,0.022735,0.010945,0.065972,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.5,Plate_03,W0267,A_within_cell_variance,ATeam reporter signal,400,TRUE,FALSE,0.024725,0.01109,0.056164,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,1,Plate_01,W0681,A_within_cell_variance,ATeam reporter signal,540,TRUE,FALSE,0.024685,0.01247,0.064396,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,1,Plate_02,W0204,A_within_cell_variance,ATeam reporter signal,620,TRUE,FALSE,0.022715,0.0103,0.058054,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,1,Plate_03,W0051,A_within_cell_variance,ATeam reporter signal,461,TRUE,FALSE,0.02241,0.01192,0.072381,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.3,Plate_01,W0020,M_within_cell_MAD,morphology,381,TRUE,FALSE,0.1097,0.01296,0.04924,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.3,Plate_02,W0373,M_within_cell_MAD,morphology,392,TRUE,FALSE,0.11085,0.01175,0.046372,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.3,Plate_03,W0633,M_within_cell_MAD,morphology,343,TRUE,FALSE,0.112,0.012,0.047096,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.5,Plate_01,W0110,M_within_cell_MAD,morphology,454,TRUE,FALSE,0.1067,0.0127,0.05366,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.5,Plate_02,W0429,M_within_cell_MAD,morphology,568,TRUE,FALSE,0.1086,0.01156,0.048206,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.5,Plate_03,W0267,M_within_cell_MAD,morphology,400,TRUE,FALSE,0.1137,0.0126,0.049015,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,1,Plate_01,W0681,M_within_cell_MAD,morphology,540,TRUE,FALSE,0.10835,0.01193,0.048058,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,1,Plate_02,W0204,M_within_cell_MAD,morphology,620,TRUE,FALSE,0.1053,0.01242,0.052075,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,1,Plate_03,W0051,M_within_cell_MAD,morphology,461,TRUE,FALSE,0.1068,0.01319,0.05123,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.3,Plate_01,W0020,M_within_cell_variance,morphology,381,TRUE,FALSE,0.0314,0.00609,0.02306,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.3,Plate_02,W0373,M_within_cell_variance,morphology,392,TRUE,FALSE,0.031935,0.00575,0.021005,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.3,Plate_03,W0633,M_within_cell_variance,morphology,343,TRUE,FALSE,0.03097,0.00565,0.021414,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.5,Plate_01,W0110,M_within_cell_variance,morphology,454,TRUE,FALSE,0.030885,0.00547,0.022956,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.5,Plate_02,W0429,M_within_cell_variance,morphology,568,TRUE,FALSE,0.03203,0.00506,0.022163,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,0.5,Plate_03,W0267,M_within_cell_variance,morphology,400,TRUE,FALSE,0.032615,0.005805,0.021146,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,1,Plate_01,W0681,M_within_cell_variance,morphology,540,TRUE,FALSE,0.03205,0.00522,0.022227,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,1,Plate_02,W0204,M_within_cell_variance,morphology,620,TRUE,FALSE,0.031695,0.00558,0.022702,MAD_constant1_across_cells
+NW001,Window_001,Compound_018,1,Plate_03,W0051,M_within_cell_variance,morphology,461,TRUE,FALSE,0.03057,0.00541,0.02157,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,1.5,Plate_01,W0592,A_within_cell_MAD,ATeam reporter signal,523,TRUE,FALSE,0.06369,0.01804,0.07903,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,1.5,Plate_02,W0643,A_within_cell_MAD,ATeam reporter signal,403,TRUE,FALSE,0.0667,0.01601,0.070642,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,1.5,Plate_03,W0105,A_within_cell_MAD,ATeam reporter signal,323,TRUE,FALSE,0.07053,0.017775,0.078646,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,3,Plate_01,W0456,A_within_cell_MAD,ATeam reporter signal,507,TRUE,FALSE,0.0756,0.02291,0.101226,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,3,Plate_02,W0286,A_within_cell_MAD,ATeam reporter signal,454,TRUE,FALSE,0.081235,0.025405,0.119673,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,3,Plate_03,W0517,A_within_cell_MAD,ATeam reporter signal,406,TRUE,FALSE,0.099555,0.028565,0.12362,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,5,Plate_01,W0412,A_within_cell_MAD,ATeam reporter signal,364,TRUE,FALSE,0.10885,0.03006,0.124591,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,5,Plate_02,W0342,A_within_cell_MAD,ATeam reporter signal,342,TRUE,FALSE,0.11495,0.0331,0.129158,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,5,Plate_03,W0370,A_within_cell_MAD,ATeam reporter signal,258,TRUE,FALSE,0.1106,0.0235,0.10311,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,10,Plate_01,W0064,A_within_cell_MAD,ATeam reporter signal,225,TRUE,FALSE,0.1011,0.0337,0.13942,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,10,Plate_02,W0498,A_within_cell_MAD,ATeam reporter signal,286,TRUE,FALSE,0.09778,0.02981,0.142375,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,10,Plate_03,W0296,A_within_cell_MAD,ATeam reporter signal,335,TRUE,FALSE,0.09862,0.03157,0.140763,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,1.5,Plate_01,W0592,A_within_cell_variance,ATeam reporter signal,523,TRUE,FALSE,0.02377,0.01389,0.072221,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,1.5,Plate_02,W0643,A_within_cell_variance,ATeam reporter signal,403,TRUE,FALSE,0.0241,0.01274,0.063846,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,1.5,Plate_03,W0105,A_within_cell_variance,ATeam reporter signal,323,TRUE,FALSE,0.02848,0.01365,0.066816,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,3,Plate_01,W0456,A_within_cell_variance,ATeam reporter signal,507,TRUE,FALSE,0.03208,0.01697,0.090308,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,3,Plate_02,W0286,A_within_cell_variance,ATeam reporter signal,454,TRUE,FALSE,0.03753,0.02321,0.114531,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,3,Plate_03,W0517,A_within_cell_variance,ATeam reporter signal,406,TRUE,FALSE,0.04969,0.024655,0.115605,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,5,Plate_01,W0412,A_within_cell_variance,ATeam reporter signal,364,TRUE,FALSE,0.052595,0.025755,0.125593,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,5,Plate_02,W0342,A_within_cell_variance,ATeam reporter signal,342,TRUE,FALSE,0.052995,0.028995,0.138376,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,5,Plate_03,W0370,A_within_cell_variance,ATeam reporter signal,258,TRUE,FALSE,0.05018,0.022925,0.121728,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,10,Plate_01,W0064,A_within_cell_variance,ATeam reporter signal,225,TRUE,FALSE,0.04343,0.02746,0.15753,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,10,Plate_02,W0498,A_within_cell_variance,ATeam reporter signal,286,TRUE,FALSE,0.053025,0.03229,0.142475,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,10,Plate_03,W0296,A_within_cell_variance,ATeam reporter signal,335,TRUE,FALSE,0.05743,0.03758,0.15024,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,1.5,Plate_01,W0592,M_within_cell_MAD,morphology,523,TRUE,FALSE,0.1061,0.0128,0.053254,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,1.5,Plate_02,W0643,M_within_cell_MAD,morphology,403,TRUE,FALSE,0.108,0.0128,0.050538,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,1.5,Plate_03,W0105,M_within_cell_MAD,morphology,323,TRUE,FALSE,0.1069,0.0119,0.047556,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,3,Plate_01,W0456,M_within_cell_MAD,morphology,507,TRUE,FALSE,0.1129,0.0124,0.051642,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,3,Plate_02,W0286,M_within_cell_MAD,morphology,454,TRUE,FALSE,0.11385,0.01325,0.050011,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,3,Plate_03,W0517,M_within_cell_MAD,morphology,406,TRUE,FALSE,0.1166,0.01365,0.055725,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,5,Plate_01,W0412,M_within_cell_MAD,morphology,364,TRUE,FALSE,0.1156,0.01085,0.048482,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,5,Plate_02,W0342,M_within_cell_MAD,morphology,342,TRUE,FALSE,0.11795,0.0131,0.052108,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,5,Plate_03,W0370,M_within_cell_MAD,morphology,258,TRUE,FALSE,0.1157,0.01145,0.047045,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,10,Plate_01,W0064,M_within_cell_MAD,morphology,225,TRUE,FALSE,0.1127,0.0119,0.052516,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,10,Plate_02,W0498,M_within_cell_MAD,morphology,286,TRUE,FALSE,0.116,0.01205,0.047505,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,10,Plate_03,W0296,M_within_cell_MAD,morphology,335,TRUE,FALSE,0.1154,0.0124,0.050798,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,1.5,Plate_01,W0592,M_within_cell_variance,morphology,523,TRUE,FALSE,0.03063,0.00542,0.02127,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,1.5,Plate_02,W0643,M_within_cell_variance,morphology,403,TRUE,FALSE,0.03221,0.00569,0.022018,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,1.5,Plate_03,W0105,M_within_cell_variance,morphology,323,TRUE,FALSE,0.03038,0.00528,0.020988,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,3,Plate_01,W0456,M_within_cell_variance,morphology,507,TRUE,FALSE,0.03342,0.0058,0.022708,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,3,Plate_02,W0286,M_within_cell_variance,morphology,454,TRUE,FALSE,0.03304,0.00586,0.022629,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,3,Plate_03,W0517,M_within_cell_variance,morphology,406,TRUE,FALSE,0.03541,0.006455,0.02497,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,5,Plate_01,W0412,M_within_cell_variance,morphology,364,TRUE,FALSE,0.03385,0.00557,0.023064,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,5,Plate_02,W0342,M_within_cell_variance,morphology,342,TRUE,FALSE,0.03512,0.00543,0.020648,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,5,Plate_03,W0370,M_within_cell_variance,morphology,258,TRUE,FALSE,0.03433,0.00608,0.02163,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,10,Plate_01,W0064,M_within_cell_variance,morphology,225,TRUE,FALSE,0.03253,0.00664,0.027086,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,10,Plate_02,W0498,M_within_cell_variance,morphology,286,TRUE,FALSE,0.034645,0.005755,0.023475,MAD_constant1_across_cells
+NW002,Window_002,Compound_018,10,Plate_03,W0296,M_within_cell_variance,morphology,335,TRUE,FALSE,0.03439,0.00601,0.026646,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.15,Plate_01,W0052,A_within_cell_MAD,ATeam reporter signal,884,TRUE,FALSE,0.059235,0.016835,0.071184,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.15,Plate_02,W0174,A_within_cell_MAD,ATeam reporter signal,1039,TRUE,FALSE,0.056,0.01621,0.071608,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.15,Plate_03,W0665,A_within_cell_MAD,ATeam reporter signal,630,TRUE,FALSE,0.054915,0.01565,0.06643,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.3,Plate_01,W0533,A_within_cell_MAD,ATeam reporter signal,1128,TRUE,FALSE,0.05444,0.01601,0.069793,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.3,Plate_02,W0414,A_within_cell_MAD,ATeam reporter signal,936,TRUE,FALSE,0.057275,0.01581,0.065785,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.3,Plate_03,W0518,A_within_cell_MAD,ATeam reporter signal,587,TRUE,FALSE,0.06258,0.01523,0.060856,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.5,Plate_01,W0439,A_within_cell_MAD,ATeam reporter signal,861,TRUE,FALSE,0.05527,0.01615,0.0771,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.5,Plate_02,W0629,A_within_cell_MAD,ATeam reporter signal,916,TRUE,FALSE,0.055625,0.0151,0.06811,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.5,Plate_03,W0320,A_within_cell_MAD,ATeam reporter signal,815,TRUE,FALSE,0.0645,0.01701,0.071146,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,1,Plate_01,W0363,A_within_cell_MAD,ATeam reporter signal,753,TRUE,FALSE,0.06686,0.0179,0.074494,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,1,Plate_02,W0246,A_within_cell_MAD,ATeam reporter signal,577,TRUE,FALSE,0.06138,0.01455,0.064054,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,1,Plate_03,W0521,A_within_cell_MAD,ATeam reporter signal,650,TRUE,FALSE,0.058855,0.01449,0.061458,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.15,Plate_01,W0052,A_within_cell_variance,ATeam reporter signal,884,TRUE,FALSE,0.015565,0.007461,0.050628,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.15,Plate_02,W0174,A_within_cell_variance,ATeam reporter signal,1039,TRUE,FALSE,0.01389,0.007049,0.045305,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.15,Plate_03,W0665,A_within_cell_variance,ATeam reporter signal,630,TRUE,FALSE,0.019615,0.011931,0.063688,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.3,Plate_01,W0533,A_within_cell_variance,ATeam reporter signal,1128,TRUE,FALSE,0.013625,0.00752,0.04566,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.3,Plate_02,W0414,A_within_cell_variance,ATeam reporter signal,936,TRUE,FALSE,0.014805,0.007591,0.043614,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.3,Plate_03,W0518,A_within_cell_variance,ATeam reporter signal,587,TRUE,FALSE,0.01677,0.00758,0.042445,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.5,Plate_01,W0439,A_within_cell_variance,ATeam reporter signal,861,TRUE,FALSE,0.01508,0.008623,0.057424,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.5,Plate_02,W0629,A_within_cell_variance,ATeam reporter signal,916,TRUE,FALSE,0.01395,0.006883,0.039983,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.5,Plate_03,W0320,A_within_cell_variance,ATeam reporter signal,815,TRUE,FALSE,0.01661,0.007607,0.041857,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,1,Plate_01,W0363,A_within_cell_variance,ATeam reporter signal,753,TRUE,FALSE,0.02034,0.010722,0.054287,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,1,Plate_02,W0246,A_within_cell_variance,ATeam reporter signal,577,TRUE,FALSE,0.01893,0.010016,0.058922,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,1,Plate_03,W0521,A_within_cell_variance,ATeam reporter signal,650,TRUE,FALSE,0.015605,0.00764,0.049378,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.15,Plate_01,W0052,M_within_cell_MAD,morphology,884,TRUE,FALSE,0.08592,0.01171,0.046081,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.15,Plate_02,W0174,M_within_cell_MAD,morphology,1039,TRUE,FALSE,0.08662,0.01244,0.045208,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.15,Plate_03,W0665,M_within_cell_MAD,morphology,630,TRUE,FALSE,0.092205,0.01172,0.046461,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.3,Plate_01,W0533,M_within_cell_MAD,morphology,1128,TRUE,FALSE,0.09266,0.01324,0.049432,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.3,Plate_02,W0414,M_within_cell_MAD,morphology,936,TRUE,FALSE,0.09468,0.011875,0.046565,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.3,Plate_03,W0518,M_within_cell_MAD,morphology,587,TRUE,FALSE,0.08757,0.01049,0.040252,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.5,Plate_01,W0439,M_within_cell_MAD,morphology,861,TRUE,FALSE,0.1003,0.0119,0.04874,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.5,Plate_02,W0629,M_within_cell_MAD,morphology,916,TRUE,FALSE,0.098645,0.01109,0.0466,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.5,Plate_03,W0320,M_within_cell_MAD,morphology,815,TRUE,FALSE,0.09607,0.01164,0.046482,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,1,Plate_01,W0363,M_within_cell_MAD,morphology,753,TRUE,FALSE,0.1062,0.0112,0.042498,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,1,Plate_02,W0246,M_within_cell_MAD,morphology,577,TRUE,FALSE,0.1091,0.0101,0.040008,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,1,Plate_03,W0521,M_within_cell_MAD,morphology,650,TRUE,FALSE,0.1075,0.0108,0.041867,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.15,Plate_01,W0052,M_within_cell_variance,morphology,884,TRUE,FALSE,0.02414,0.00469,0.019688,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.15,Plate_02,W0174,M_within_cell_variance,morphology,1039,TRUE,FALSE,0.02466,0.00516,0.020692,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.15,Plate_03,W0665,M_within_cell_variance,morphology,630,TRUE,FALSE,0.02584,0.00478,0.02006,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.3,Plate_01,W0533,M_within_cell_variance,morphology,1128,TRUE,FALSE,0.02634,0.00554,0.022075,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.3,Plate_02,W0414,M_within_cell_variance,morphology,936,TRUE,FALSE,0.02677,0.00518,0.020625,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.3,Plate_03,W0518,M_within_cell_variance,morphology,587,TRUE,FALSE,0.0254,0.00499,0.019166,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.5,Plate_01,W0439,M_within_cell_variance,morphology,861,TRUE,FALSE,0.02877,0.00553,0.02185,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.5,Plate_02,W0629,M_within_cell_variance,morphology,916,TRUE,FALSE,0.02823,0.005735,0.021175,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,0.5,Plate_03,W0320,M_within_cell_variance,morphology,815,TRUE,FALSE,0.02868,0.00476,0.019814,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,1,Plate_01,W0363,M_within_cell_variance,morphology,753,TRUE,FALSE,0.03165,0.00504,0.019766,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,1,Plate_02,W0246,M_within_cell_variance,morphology,577,TRUE,FALSE,0.03149,0.0047,0.01924,MAD_constant1_across_cells
+NW003,Window_003,Compound_015,1,Plate_03,W0521,M_within_cell_variance,morphology,650,TRUE,FALSE,0.03094,0.004815,0.019687,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1,Plate_01,W0363,A_within_cell_MAD,ATeam reporter signal,753,TRUE,FALSE,0.06686,0.0179,0.074494,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1,Plate_02,W0246,A_within_cell_MAD,ATeam reporter signal,577,TRUE,FALSE,0.06138,0.01455,0.064054,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1,Plate_03,W0521,A_within_cell_MAD,ATeam reporter signal,650,TRUE,FALSE,0.058855,0.01449,0.061458,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1.5,Plate_01,W0331,A_within_cell_MAD,ATeam reporter signal,672,TRUE,FALSE,0.082735,0.02226,0.091542,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1.5,Plate_02,W0076,A_within_cell_MAD,ATeam reporter signal,665,TRUE,FALSE,0.08662,0.02338,0.109918,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1.5,Plate_03,W0376,A_within_cell_MAD,ATeam reporter signal,649,TRUE,FALSE,0.08261,0.02161,0.09822,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,3,Plate_01,W0666,A_within_cell_MAD,ATeam reporter signal,333,TRUE,TRUE,0.1047,0.03554,0.170904,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,3,Plate_02,W0065,A_within_cell_MAD,ATeam reporter signal,315,TRUE,TRUE,0.1409,0.05152,0.219784,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,3,Plate_03,W0513,A_within_cell_MAD,ATeam reporter signal,303,TRUE,TRUE,0.1238,0.0471,0.204724,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1,Plate_01,W0363,A_within_cell_variance,ATeam reporter signal,753,TRUE,FALSE,0.02034,0.010722,0.054287,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1,Plate_02,W0246,A_within_cell_variance,ATeam reporter signal,577,TRUE,FALSE,0.01893,0.010016,0.058922,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1,Plate_03,W0521,A_within_cell_variance,ATeam reporter signal,650,TRUE,FALSE,0.015605,0.00764,0.049378,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1.5,Plate_01,W0331,A_within_cell_variance,ATeam reporter signal,672,TRUE,FALSE,0.02978,0.01475,0.087616,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1.5,Plate_02,W0076,A_within_cell_variance,ATeam reporter signal,665,TRUE,FALSE,0.02948,0.015,0.087222,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1.5,Plate_03,W0376,A_within_cell_variance,ATeam reporter signal,649,TRUE,FALSE,0.02896,0.01474,0.085664,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,3,Plate_01,W0666,A_within_cell_variance,ATeam reporter signal,333,TRUE,TRUE,0.0514,0.03338,0.1934,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,3,Plate_02,W0065,A_within_cell_variance,ATeam reporter signal,315,TRUE,TRUE,0.07839,0.03962,0.189236,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,3,Plate_03,W0513,A_within_cell_variance,ATeam reporter signal,303,TRUE,TRUE,0.07453,0.04523,0.253704,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1,Plate_01,W0363,M_within_cell_MAD,morphology,753,TRUE,FALSE,0.1062,0.0112,0.042498,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1,Plate_02,W0246,M_within_cell_MAD,morphology,577,TRUE,FALSE,0.1091,0.0101,0.040008,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1,Plate_03,W0521,M_within_cell_MAD,morphology,650,TRUE,FALSE,0.1075,0.0108,0.041867,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1.5,Plate_01,W0331,M_within_cell_MAD,morphology,672,TRUE,FALSE,0.12345,0.01125,0.048052,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1.5,Plate_02,W0076,M_within_cell_MAD,morphology,665,TRUE,FALSE,0.1237,0.0119,0.04636,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1.5,Plate_03,W0376,M_within_cell_MAD,morphology,649,TRUE,FALSE,0.1241,0.0129,0.04894,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,3,Plate_01,W0666,M_within_cell_MAD,morphology,333,TRUE,TRUE,0.1193,0.0122,0.044908,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,3,Plate_02,W0065,M_within_cell_MAD,morphology,315,TRUE,TRUE,0.119,0.0127,0.051446,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,3,Plate_03,W0513,M_within_cell_MAD,morphology,303,TRUE,TRUE,0.1194,0.0116,0.05176,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1,Plate_01,W0363,M_within_cell_variance,morphology,753,TRUE,FALSE,0.03165,0.00504,0.019766,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1,Plate_02,W0246,M_within_cell_variance,morphology,577,TRUE,FALSE,0.03149,0.0047,0.01924,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1,Plate_03,W0521,M_within_cell_variance,morphology,650,TRUE,FALSE,0.03094,0.004815,0.019687,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1.5,Plate_01,W0331,M_within_cell_variance,morphology,672,TRUE,FALSE,0.03626,0.00546,0.022162,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1.5,Plate_02,W0076,M_within_cell_variance,morphology,665,TRUE,FALSE,0.03604,0.00545,0.021668,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,1.5,Plate_03,W0376,M_within_cell_variance,morphology,649,TRUE,FALSE,0.03495,0.00594,0.023164,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,3,Plate_01,W0666,M_within_cell_variance,morphology,333,TRUE,TRUE,0.03469,0.00605,0.023366,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,3,Plate_02,W0065,M_within_cell_variance,morphology,315,TRUE,TRUE,0.0351,0.00626,0.023808,MAD_constant1_across_cells
+NW004,Window_004,Compound_015,3,Plate_03,W0513,M_within_cell_variance,morphology,303,TRUE,TRUE,0.03529,0.00555,0.023198,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.09,Plate_01,W0428,A_within_cell_MAD,ATeam reporter signal,673,TRUE,FALSE,0.05168,0.01302,0.054396,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.09,Plate_02,W0388,A_within_cell_MAD,ATeam reporter signal,581,TRUE,TRUE,0.05517,0.01664,0.07398,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.09,Plate_03,W0258,A_within_cell_MAD,ATeam reporter signal,571,TRUE,FALSE,0.05803,0.01531,0.07004,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.15,Plate_01,W0635,A_within_cell_MAD,ATeam reporter signal,516,TRUE,TRUE,0.05334,0.01469,0.064355,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.15,Plate_02,W0001,A_within_cell_MAD,ATeam reporter signal,562,TRUE,TRUE,0.051855,0.014375,0.065823,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.15,Plate_03,W0044,A_within_cell_MAD,ATeam reporter signal,781,TRUE,FALSE,0.05183,0.01405,0.06302,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.3,Plate_01,W0300,A_within_cell_MAD,ATeam reporter signal,746,TRUE,FALSE,0.05374,0.01477,0.063865,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.3,Plate_02,W0125,A_within_cell_MAD,ATeam reporter signal,769,TRUE,FALSE,0.05089,0.0132,0.055874,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.3,Plate_03,W0038,A_within_cell_MAD,ATeam reporter signal,716,TRUE,FALSE,0.053625,0.01411,0.06049,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.5,Plate_01,W0686,A_within_cell_MAD,ATeam reporter signal,589,TRUE,FALSE,0.05791,0.01487,0.067514,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.5,Plate_02,W0586,A_within_cell_MAD,ATeam reporter signal,601,TRUE,FALSE,0.05743,0.01534,0.06486,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.5,Plate_03,W0152,A_within_cell_MAD,ATeam reporter signal,727,TRUE,FALSE,0.05627,0.01488,0.06346,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1,Plate_01,W0094,A_within_cell_MAD,ATeam reporter signal,559,TRUE,TRUE,0.05153,0.01521,0.069876,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1,Plate_02,W0677,A_within_cell_MAD,ATeam reporter signal,752,TRUE,FALSE,0.0569,0.015045,0.066652,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1,Plate_03,W0719,A_within_cell_MAD,ATeam reporter signal,497,TRUE,TRUE,0.05638,0.01516,0.066642,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1.5,Plate_01,W0161,A_within_cell_MAD,ATeam reporter signal,629,TRUE,FALSE,0.05392,0.01439,0.062664,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1.5,Plate_02,W0512,A_within_cell_MAD,ATeam reporter signal,691,TRUE,FALSE,0.05631,0.01555,0.06597,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1.5,Plate_03,W0359,A_within_cell_MAD,ATeam reporter signal,621,TRUE,FALSE,0.05634,0.01435,0.06224,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,3,Plate_01,W0128,A_within_cell_MAD,ATeam reporter signal,641,TRUE,FALSE,0.05321,0.01376,0.06235,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,3,Plate_02,W0598,A_within_cell_MAD,ATeam reporter signal,625,TRUE,FALSE,0.05571,0.01434,0.061472,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,3,Plate_03,W0137,A_within_cell_MAD,ATeam reporter signal,559,TRUE,FALSE,0.05613,0.0139,0.057966,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,5,Plate_01,W0219,A_within_cell_MAD,ATeam reporter signal,732,TRUE,FALSE,0.05237,0.0132,0.054962,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,5,Plate_02,W0584,A_within_cell_MAD,ATeam reporter signal,413,TRUE,TRUE,0.05401,0.0141,0.06301,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,5,Plate_03,W0382,A_within_cell_MAD,ATeam reporter signal,556,TRUE,FALSE,0.06311,0.015995,0.068775,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,10,Plate_01,W0502,A_within_cell_MAD,ATeam reporter signal,602,TRUE,FALSE,0.05548,0.014285,0.060761,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,10,Plate_02,W0602,A_within_cell_MAD,ATeam reporter signal,594,TRUE,FALSE,0.05704,0.015135,0.064596,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,10,Plate_03,W0649,A_within_cell_MAD,ATeam reporter signal,366,TRUE,TRUE,0.05709,0.01519,0.06707,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.09,Plate_01,W0428,A_within_cell_variance,ATeam reporter signal,673,TRUE,FALSE,0.01267,0.00672,0.039197,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.09,Plate_02,W0388,A_within_cell_variance,ATeam reporter signal,581,TRUE,TRUE,0.01649,0.010609,0.06836,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.09,Plate_03,W0258,A_within_cell_variance,ATeam reporter signal,571,TRUE,FALSE,0.01827,0.010391,0.055367,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.15,Plate_01,W0635,A_within_cell_variance,ATeam reporter signal,516,TRUE,TRUE,0.01639,0.01036,0.063872,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.15,Plate_02,W0001,A_within_cell_variance,ATeam reporter signal,562,TRUE,TRUE,0.01522,0.009706,0.068014,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.15,Plate_03,W0044,A_within_cell_variance,ATeam reporter signal,781,TRUE,FALSE,0.01497,0.00838,0.046807,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.3,Plate_01,W0300,A_within_cell_variance,ATeam reporter signal,746,TRUE,FALSE,0.01531,0.008904,0.054651,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.3,Plate_02,W0125,A_within_cell_variance,ATeam reporter signal,769,TRUE,FALSE,0.01373,0.007744,0.050218,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.3,Plate_03,W0038,A_within_cell_variance,ATeam reporter signal,716,TRUE,FALSE,0.01471,0.007868,0.045063,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.5,Plate_01,W0686,A_within_cell_variance,ATeam reporter signal,589,TRUE,FALSE,0.01706,0.009862,0.059175,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.5,Plate_02,W0586,A_within_cell_variance,ATeam reporter signal,601,TRUE,FALSE,0.01716,0.008721,0.056735,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.5,Plate_03,W0152,A_within_cell_variance,ATeam reporter signal,727,TRUE,FALSE,0.01501,0.007619,0.043835,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1,Plate_01,W0094,A_within_cell_variance,ATeam reporter signal,559,TRUE,TRUE,0.01628,0.010162,0.069748,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1,Plate_02,W0677,A_within_cell_variance,ATeam reporter signal,752,TRUE,FALSE,0.015495,0.00806,0.054854,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1,Plate_03,W0719,A_within_cell_variance,ATeam reporter signal,497,TRUE,TRUE,0.01638,0.00975,0.068356,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1.5,Plate_01,W0161,A_within_cell_variance,ATeam reporter signal,629,TRUE,FALSE,0.01503,0.00784,0.044858,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1.5,Plate_02,W0512,A_within_cell_variance,ATeam reporter signal,691,TRUE,FALSE,0.01692,0.009432,0.054938,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1.5,Plate_03,W0359,A_within_cell_variance,ATeam reporter signal,621,TRUE,FALSE,0.01586,0.00857,0.056267,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,3,Plate_01,W0128,A_within_cell_variance,ATeam reporter signal,641,TRUE,FALSE,0.01485,0.007876,0.052232,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,3,Plate_02,W0598,A_within_cell_variance,ATeam reporter signal,625,TRUE,FALSE,0.01621,0.00797,0.047126,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,3,Plate_03,W0137,A_within_cell_variance,ATeam reporter signal,559,TRUE,FALSE,0.01773,0.009151,0.048616,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,5,Plate_01,W0219,A_within_cell_variance,ATeam reporter signal,732,TRUE,FALSE,0.01428,0.007527,0.047256,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,5,Plate_02,W0584,A_within_cell_variance,ATeam reporter signal,413,TRUE,TRUE,0.0165,0.00948,0.050032,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,5,Plate_03,W0382,A_within_cell_variance,ATeam reporter signal,556,TRUE,FALSE,0.0204,0.01012,0.05786,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,10,Plate_01,W0502,A_within_cell_variance,ATeam reporter signal,602,TRUE,FALSE,0.01625,0.009373,0.055775,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,10,Plate_02,W0602,A_within_cell_variance,ATeam reporter signal,594,TRUE,FALSE,0.01734,0.010135,0.065194,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,10,Plate_03,W0649,A_within_cell_variance,ATeam reporter signal,366,TRUE,TRUE,0.01886,0.011428,0.0551,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.09,Plate_01,W0428,M_within_cell_MAD,morphology,673,TRUE,FALSE,0.07955,0.01103,0.042944,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.09,Plate_02,W0388,M_within_cell_MAD,morphology,581,TRUE,TRUE,0.08517,0.01138,0.04452,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.09,Plate_03,W0258,M_within_cell_MAD,morphology,571,TRUE,FALSE,0.08642,0.01167,0.04466,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.15,Plate_01,W0635,M_within_cell_MAD,morphology,516,TRUE,TRUE,0.088935,0.011915,0.04431,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.15,Plate_02,W0001,M_within_cell_MAD,morphology,562,TRUE,TRUE,0.08935,0.01222,0.048061,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.15,Plate_03,W0044,M_within_cell_MAD,morphology,781,TRUE,FALSE,0.08519,0.01164,0.04565,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.3,Plate_01,W0300,M_within_cell_MAD,morphology,746,TRUE,FALSE,0.09208,0.01232,0.049735,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.3,Plate_02,W0125,M_within_cell_MAD,morphology,769,TRUE,FALSE,0.08936,0.01302,0.047962,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.3,Plate_03,W0038,M_within_cell_MAD,morphology,716,TRUE,FALSE,0.09127,0.013625,0.048055,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.5,Plate_01,W0686,M_within_cell_MAD,morphology,589,TRUE,FALSE,0.09462,0.01198,0.045282,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.5,Plate_02,W0586,M_within_cell_MAD,morphology,601,TRUE,FALSE,0.08653,0.01246,0.04954,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.5,Plate_03,W0152,M_within_cell_MAD,morphology,727,TRUE,FALSE,0.08927,0.01363,0.05107,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1,Plate_01,W0094,M_within_cell_MAD,morphology,559,TRUE,TRUE,0.09624,0.01296,0.048678,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1,Plate_02,W0677,M_within_cell_MAD,morphology,752,TRUE,FALSE,0.09488,0.01336,0.051181,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1,Plate_03,W0719,M_within_cell_MAD,morphology,497,TRUE,TRUE,0.09662,0.0147,0.052248,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1.5,Plate_01,W0161,M_within_cell_MAD,morphology,629,TRUE,FALSE,0.09474,0.01196,0.05158,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1.5,Plate_02,W0512,M_within_cell_MAD,morphology,691,TRUE,FALSE,0.09812,0.0125,0.04915,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1.5,Plate_03,W0359,M_within_cell_MAD,morphology,621,TRUE,FALSE,0.09242,0.01238,0.04925,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,3,Plate_01,W0128,M_within_cell_MAD,morphology,641,TRUE,FALSE,0.09548,0.01302,0.0522,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,3,Plate_02,W0598,M_within_cell_MAD,morphology,625,TRUE,FALSE,0.09565,0.01117,0.047404,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,3,Plate_03,W0137,M_within_cell_MAD,morphology,559,TRUE,FALSE,0.09215,0.01395,0.049222,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,5,Plate_01,W0219,M_within_cell_MAD,morphology,732,TRUE,FALSE,0.09493,0.012885,0.049539,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,5,Plate_02,W0584,M_within_cell_MAD,morphology,413,TRUE,TRUE,0.09607,0.01293,0.051748,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,5,Plate_03,W0382,M_within_cell_MAD,morphology,556,TRUE,FALSE,0.093895,0.01511,0.050805,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,10,Plate_01,W0502,M_within_cell_MAD,morphology,602,TRUE,FALSE,0.097595,0.012855,0.049624,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,10,Plate_02,W0602,M_within_cell_MAD,morphology,594,TRUE,FALSE,0.098,0.012755,0.051885,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,10,Plate_03,W0649,M_within_cell_MAD,morphology,366,TRUE,TRUE,0.09712,0.013095,0.049425,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.09,Plate_01,W0428,M_within_cell_variance,morphology,673,TRUE,FALSE,0.02276,0.00465,0.020008,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.09,Plate_02,W0388,M_within_cell_variance,morphology,581,TRUE,TRUE,0.02317,0.00458,0.01887,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.09,Plate_03,W0258,M_within_cell_variance,morphology,571,TRUE,FALSE,0.0236,0.00474,0.01889,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.15,Plate_01,W0635,M_within_cell_variance,morphology,516,TRUE,TRUE,0.02412,0.004725,0.019075,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.15,Plate_02,W0001,M_within_cell_variance,morphology,562,TRUE,TRUE,0.024405,0.00462,0.019322,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.15,Plate_03,W0044,M_within_cell_variance,morphology,781,TRUE,FALSE,0.02339,0.00455,0.01921,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.3,Plate_01,W0300,M_within_cell_variance,morphology,746,TRUE,FALSE,0.0257,0.00498,0.0201,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.3,Plate_02,W0125,M_within_cell_variance,morphology,769,TRUE,FALSE,0.02523,0.00469,0.02005,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.3,Plate_03,W0038,M_within_cell_variance,morphology,716,TRUE,FALSE,0.02573,0.00511,0.02094,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.5,Plate_01,W0686,M_within_cell_variance,morphology,589,TRUE,FALSE,0.026,0.00535,0.019808,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.5,Plate_02,W0586,M_within_cell_variance,morphology,601,TRUE,FALSE,0.02412,0.00521,0.02109,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,0.5,Plate_03,W0152,M_within_cell_variance,morphology,727,TRUE,FALSE,0.02538,0.00507,0.019732,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1,Plate_01,W0094,M_within_cell_variance,morphology,559,TRUE,TRUE,0.0266,0.00529,0.021382,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1,Plate_02,W0677,M_within_cell_variance,morphology,752,TRUE,FALSE,0.02572,0.00523,0.020225,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1,Plate_03,W0719,M_within_cell_variance,morphology,497,TRUE,TRUE,0.02655,0.00584,0.02127,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1.5,Plate_01,W0161,M_within_cell_variance,morphology,629,TRUE,FALSE,0.02654,0.00524,0.020794,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1.5,Plate_02,W0512,M_within_cell_variance,morphology,691,TRUE,FALSE,0.02732,0.00527,0.0212,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,1.5,Plate_03,W0359,M_within_cell_variance,morphology,621,TRUE,FALSE,0.02658,0.0056,0.01985,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,3,Plate_01,W0128,M_within_cell_variance,morphology,641,TRUE,FALSE,0.02647,0.00486,0.01984,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,3,Plate_02,W0598,M_within_cell_variance,morphology,625,TRUE,FALSE,0.02659,0.00515,0.021246,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,3,Plate_03,W0137,M_within_cell_variance,morphology,559,TRUE,FALSE,0.02648,0.00564,0.021128,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,5,Plate_01,W0219,M_within_cell_variance,morphology,732,TRUE,FALSE,0.0267,0.00536,0.020023,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,5,Plate_02,W0584,M_within_cell_variance,morphology,413,TRUE,TRUE,0.02676,0.0046,0.018756,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,5,Plate_03,W0382,M_within_cell_variance,morphology,556,TRUE,FALSE,0.02665,0.00518,0.02062,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,10,Plate_01,W0502,M_within_cell_variance,morphology,602,TRUE,FALSE,0.02772,0.005545,0.022018,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,10,Plate_02,W0602,M_within_cell_variance,morphology,594,TRUE,FALSE,0.027565,0.005885,0.020943,MAD_constant1_across_cells
+NW005,Window_005,Compound_009,10,Plate_03,W0649,M_within_cell_variance,morphology,366,TRUE,TRUE,0.028475,0.0057,0.023195,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,3,Plate_01,W0479,A_within_cell_MAD,ATeam reporter signal,758,TRUE,FALSE,0.053655,0.0151,0.07189,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,3,Plate_02,W0144,A_within_cell_MAD,ATeam reporter signal,419,TRUE,TRUE,0.06039,0.01569,0.070192,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,3,Plate_03,W0004,A_within_cell_MAD,ATeam reporter signal,603,TRUE,FALSE,0.05937,0.01529,0.078404,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,5,Plate_01,W0075,A_within_cell_MAD,ATeam reporter signal,547,TRUE,TRUE,0.05918,0.01883,0.085954,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,5,Plate_02,W0318,A_within_cell_MAD,ATeam reporter signal,510,TRUE,TRUE,0.05657,0.017015,0.082185,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,5,Plate_03,W0560,A_within_cell_MAD,ATeam reporter signal,624,TRUE,FALSE,0.06148,0.01826,0.080467,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,10,Plate_01,W0692,A_within_cell_MAD,ATeam reporter signal,649,TRUE,FALSE,0.07065,0.02306,0.11914,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,10,Plate_02,W0108,A_within_cell_MAD,ATeam reporter signal,642,TRUE,FALSE,0.072315,0.021535,0.116907,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,10,Plate_03,W0160,A_within_cell_MAD,ATeam reporter signal,433,TRUE,TRUE,0.0733,0.02274,0.115646,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,3,Plate_01,W0479,A_within_cell_variance,ATeam reporter signal,758,TRUE,FALSE,0.01709,0.010842,0.068727,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,3,Plate_02,W0144,A_within_cell_variance,ATeam reporter signal,419,TRUE,TRUE,0.02187,0.0135,0.066448,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,3,Plate_03,W0004,A_within_cell_variance,ATeam reporter signal,603,TRUE,FALSE,0.01778,0.009812,0.057412,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,5,Plate_01,W0075,A_within_cell_variance,ATeam reporter signal,547,TRUE,TRUE,0.02359,0.015142,0.081583,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,5,Plate_02,W0318,A_within_cell_variance,ATeam reporter signal,510,TRUE,TRUE,0.02077,0.013501,0.086519,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,5,Plate_03,W0560,A_within_cell_variance,ATeam reporter signal,624,TRUE,FALSE,0.021245,0.013093,0.073869,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,10,Plate_01,W0692,A_within_cell_variance,ATeam reporter signal,649,TRUE,FALSE,0.03112,0.02021,0.096751,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,10,Plate_02,W0108,A_within_cell_variance,ATeam reporter signal,642,TRUE,FALSE,0.030935,0.01846,0.089147,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,10,Plate_03,W0160,A_within_cell_variance,ATeam reporter signal,433,TRUE,TRUE,0.03667,0.02201,0.086892,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,3,Plate_01,W0479,M_within_cell_MAD,morphology,758,TRUE,FALSE,0.087435,0.01099,0.045598,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,3,Plate_02,W0144,M_within_cell_MAD,morphology,419,TRUE,TRUE,0.09163,0.01186,0.045276,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,3,Plate_03,W0004,M_within_cell_MAD,morphology,603,TRUE,FALSE,0.08276,0.01138,0.04245,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,5,Plate_01,W0075,M_within_cell_MAD,morphology,547,TRUE,TRUE,0.09692,0.01188,0.05117,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,5,Plate_02,W0318,M_within_cell_MAD,morphology,510,TRUE,TRUE,0.09787,0.01289,0.048738,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,5,Plate_03,W0560,M_within_cell_MAD,morphology,624,TRUE,FALSE,0.09526,0.013345,0.052707,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,10,Plate_01,W0692,M_within_cell_MAD,morphology,649,TRUE,FALSE,0.111,0.014,0.05614,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,10,Plate_02,W0108,M_within_cell_MAD,morphology,642,TRUE,FALSE,0.1096,0.014735,0.053349,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,10,Plate_03,W0160,M_within_cell_MAD,morphology,433,TRUE,TRUE,0.1119,0.0149,0.053984,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,3,Plate_01,W0479,M_within_cell_variance,morphology,758,TRUE,FALSE,0.02437,0.004915,0.020457,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,3,Plate_02,W0144,M_within_cell_variance,morphology,419,TRUE,TRUE,0.02568,0.00474,0.01905,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,3,Plate_03,W0004,M_within_cell_variance,morphology,603,TRUE,FALSE,0.02434,0.005,0.019652,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,5,Plate_01,W0075,M_within_cell_variance,morphology,547,TRUE,TRUE,0.0275,0.00577,0.022344,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,5,Plate_02,W0318,M_within_cell_variance,morphology,510,TRUE,TRUE,0.02821,0.005245,0.020715,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,5,Plate_03,W0560,M_within_cell_variance,morphology,624,TRUE,FALSE,0.02729,0.005355,0.021764,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,10,Plate_01,W0692,M_within_cell_variance,morphology,649,TRUE,FALSE,0.03123,0.00547,0.021894,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,10,Plate_02,W0108,M_within_cell_variance,morphology,642,TRUE,FALSE,0.03175,0.005675,0.023164,MAD_constant1_across_cells
+NW006,Window_006,Compound_011,10,Plate_03,W0160,M_within_cell_variance,morphology,433,TRUE,TRUE,0.03302,0.00611,0.023258,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,0.5,Plate_01,W0474,A_within_cell_MAD,ATeam reporter signal,651,TRUE,FALSE,0.05977,0.01785,0.08505,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,0.5,Plate_02,W0143,A_within_cell_MAD,ATeam reporter signal,866,TRUE,FALSE,0.05513,0.015175,0.065345,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,0.5,Plate_03,W0233,A_within_cell_MAD,ATeam reporter signal,514,TRUE,FALSE,0.05665,0.01543,0.079691,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1,Plate_01,W0323,A_within_cell_MAD,ATeam reporter signal,595,TRUE,FALSE,0.07603,0.02393,0.101308,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1,Plate_02,W0693,A_within_cell_MAD,ATeam reporter signal,391,TRUE,TRUE,0.07774,0.02394,0.10754,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1,Plate_03,W0480,A_within_cell_MAD,ATeam reporter signal,525,TRUE,FALSE,0.08226,0.02642,0.112692,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1.5,Plate_01,W0687,A_within_cell_MAD,ATeam reporter signal,608,TRUE,FALSE,0.09276,0.03529,0.164026,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1.5,Plate_02,W0171,A_within_cell_MAD,ATeam reporter signal,561,TRUE,FALSE,0.1096,0.04184,0.17247,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1.5,Plate_03,W0607,A_within_cell_MAD,ATeam reporter signal,300,TRUE,TRUE,0.11525,0.039105,0.15285,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,3,Plate_01,W0212,A_within_cell_MAD,ATeam reporter signal,140,TRUE,TRUE,0.1289,0.051835,0.249898,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,3,Plate_02,W0519,A_within_cell_MAD,ATeam reporter signal,225,TRUE,TRUE,0.149,0.0552,0.25042,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,3,Plate_03,W0422,A_within_cell_MAD,ATeam reporter signal,154,TRUE,TRUE,0.134,0.054295,0.232793,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,0.5,Plate_01,W0474,A_within_cell_variance,ATeam reporter signal,651,TRUE,FALSE,0.01804,0.010976,0.075106,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,0.5,Plate_02,W0143,A_within_cell_variance,ATeam reporter signal,866,TRUE,FALSE,0.014625,0.00805,0.054078,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,0.5,Plate_03,W0233,A_within_cell_variance,ATeam reporter signal,514,TRUE,FALSE,0.01892,0.011472,0.066924,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1,Plate_01,W0323,A_within_cell_variance,ATeam reporter signal,595,TRUE,FALSE,0.02925,0.01519,0.078372,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1,Plate_02,W0693,A_within_cell_variance,ATeam reporter signal,391,TRUE,TRUE,0.03449,0.02032,0.09962,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1,Plate_03,W0480,A_within_cell_variance,ATeam reporter signal,525,TRUE,FALSE,0.03988,0.02086,0.090302,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1.5,Plate_01,W0687,A_within_cell_variance,ATeam reporter signal,608,TRUE,FALSE,0.046955,0.02643,0.1132,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1.5,Plate_02,W0171,A_within_cell_variance,ATeam reporter signal,561,TRUE,FALSE,0.05474,0.03026,0.13188,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1.5,Plate_03,W0607,A_within_cell_variance,ATeam reporter signal,300,TRUE,TRUE,0.05506,0.025365,0.11962,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,3,Plate_01,W0212,A_within_cell_variance,ATeam reporter signal,140,TRUE,TRUE,0.09068,0.06232,0.231079,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,3,Plate_02,W0519,A_within_cell_variance,ATeam reporter signal,225,TRUE,TRUE,0.09041,0.05184,0.222708,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,3,Plate_03,W0422,A_within_cell_variance,ATeam reporter signal,154,TRUE,TRUE,0.075945,0.04815,0.207706,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,0.5,Plate_01,W0474,M_within_cell_MAD,morphology,651,TRUE,FALSE,0.09479,0.01212,0.04917,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,0.5,Plate_02,W0143,M_within_cell_MAD,morphology,866,TRUE,FALSE,0.09739,0.01291,0.049,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,0.5,Plate_03,W0233,M_within_cell_MAD,morphology,514,TRUE,FALSE,0.09481,0.01149,0.047728,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1,Plate_01,W0323,M_within_cell_MAD,morphology,595,TRUE,FALSE,0.1049,0.01249,0.048906,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1,Plate_02,W0693,M_within_cell_MAD,morphology,391,TRUE,TRUE,0.11,0.012,0.04718,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1,Plate_03,W0480,M_within_cell_MAD,morphology,525,TRUE,FALSE,0.1102,0.0123,0.048626,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1.5,Plate_01,W0687,M_within_cell_MAD,morphology,608,TRUE,FALSE,0.10975,0.01235,0.050506,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1.5,Plate_02,W0171,M_within_cell_MAD,morphology,561,TRUE,FALSE,0.114,0.0127,0.05342,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1.5,Plate_03,W0607,M_within_cell_MAD,morphology,300,TRUE,TRUE,0.1123,0.01225,0.045161,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,3,Plate_01,W0212,M_within_cell_MAD,morphology,140,TRUE,TRUE,0.1162,0.014,0.05755,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,3,Plate_02,W0519,M_within_cell_MAD,morphology,225,TRUE,TRUE,0.1161,0.0121,0.051156,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,3,Plate_03,W0422,M_within_cell_MAD,morphology,154,TRUE,TRUE,0.11225,0.01215,0.04891,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,0.5,Plate_01,W0474,M_within_cell_variance,morphology,651,TRUE,FALSE,0.02627,0.00528,0.0223,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,0.5,Plate_02,W0143,M_within_cell_variance,morphology,866,TRUE,FALSE,0.02652,0.005315,0.02242,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,0.5,Plate_03,W0233,M_within_cell_variance,morphology,514,TRUE,FALSE,0.026945,0.005285,0.020737,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1,Plate_01,W0323,M_within_cell_variance,morphology,595,TRUE,FALSE,0.02901,0.00585,0.021464,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1,Plate_02,W0693,M_within_cell_variance,morphology,391,TRUE,TRUE,0.03082,0.00554,0.02171,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1,Plate_03,W0480,M_within_cell_variance,morphology,525,TRUE,FALSE,0.03023,0.00569,0.022272,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1.5,Plate_01,W0687,M_within_cell_variance,morphology,608,TRUE,FALSE,0.031165,0.0057,0.02131,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1.5,Plate_02,W0171,M_within_cell_variance,morphology,561,TRUE,FALSE,0.03184,0.00619,0.02445,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,1.5,Plate_03,W0607,M_within_cell_variance,morphology,300,TRUE,TRUE,0.0323,0.005315,0.022475,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,3,Plate_01,W0212,M_within_cell_variance,morphology,140,TRUE,TRUE,0.031935,0.006005,0.024656,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,3,Plate_02,W0519,M_within_cell_variance,morphology,225,TRUE,TRUE,0.0342,0.00604,0.02515,MAD_constant1_across_cells
+NW007,Window_007,Compound_014,3,Plate_03,W0422,M_within_cell_variance,morphology,154,TRUE,TRUE,0.03141,0.005875,0.025969,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1,Plate_01,W0494,A_within_cell_MAD,ATeam reporter signal,973,TRUE,FALSE,0.05814,0.01703,0.076314,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1,Plate_02,W0644,A_within_cell_MAD,ATeam reporter signal,1045,TRUE,FALSE,0.0559,0.01538,0.067304,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1,Plate_03,W0656,A_within_cell_MAD,ATeam reporter signal,918,TRUE,FALSE,0.05607,0.0146,0.069174,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1.5,Plate_01,W0710,A_within_cell_MAD,ATeam reporter signal,884,TRUE,FALSE,0.064285,0.01909,0.085001,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1.5,Plate_02,W0569,A_within_cell_MAD,ATeam reporter signal,676,TRUE,FALSE,0.0597,0.015645,0.06768,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1.5,Plate_03,W0570,A_within_cell_MAD,ATeam reporter signal,784,TRUE,FALSE,0.054385,0.016625,0.077083,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,3,Plate_01,W0156,A_within_cell_MAD,ATeam reporter signal,584,TRUE,FALSE,0.07221,0.02424,0.123516,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,3,Plate_02,W0247,A_within_cell_MAD,ATeam reporter signal,881,TRUE,FALSE,0.05683,0.01747,0.07184,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,3,Plate_03,W0504,A_within_cell_MAD,ATeam reporter signal,322,TRUE,TRUE,0.09733,0.03138,0.120947,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,5,Plate_01,W0289,A_within_cell_MAD,ATeam reporter signal,100,TRUE,TRUE,0.095625,0.04323,0.197818,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,5,Plate_02,W0324,A_within_cell_MAD,ATeam reporter signal,121,TRUE,TRUE,0.1183,0.04515,0.17093,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,5,Plate_03,W0049,A_within_cell_MAD,ATeam reporter signal,91,TRUE,TRUE,0.1026,0.0522,0.19596,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1,Plate_01,W0494,A_within_cell_variance,ATeam reporter signal,973,TRUE,FALSE,0.01687,0.00962,0.059699,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1,Plate_02,W0644,A_within_cell_variance,ATeam reporter signal,1045,TRUE,FALSE,0.0137,0.007007,0.041256,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1,Plate_03,W0656,A_within_cell_variance,ATeam reporter signal,918,TRUE,FALSE,0.01446,0.007505,0.04635,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1.5,Plate_01,W0710,A_within_cell_variance,ATeam reporter signal,884,TRUE,FALSE,0.019105,0.010451,0.060759,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1.5,Plate_02,W0569,A_within_cell_variance,ATeam reporter signal,676,TRUE,FALSE,0.018325,0.009612,0.058779,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1.5,Plate_03,W0570,A_within_cell_variance,ATeam reporter signal,784,TRUE,FALSE,0.016525,0.010246,0.066783,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,3,Plate_01,W0156,A_within_cell_variance,ATeam reporter signal,584,TRUE,FALSE,0.044135,0.02266,0.09137,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,3,Plate_02,W0247,A_within_cell_variance,ATeam reporter signal,881,TRUE,FALSE,0.01657,0.009889,0.062038,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,3,Plate_03,W0504,A_within_cell_variance,ATeam reporter signal,322,TRUE,TRUE,0.05308,0.02279,0.08359,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,5,Plate_01,W0289,A_within_cell_variance,ATeam reporter signal,100,TRUE,TRUE,0.056925,0.03517,0.119036,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,5,Plate_02,W0324,A_within_cell_variance,ATeam reporter signal,121,TRUE,TRUE,0.06202,0.0295,0.12266,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,5,Plate_03,W0049,A_within_cell_variance,ATeam reporter signal,91,TRUE,TRUE,0.04762,0.03366,0.128433,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1,Plate_01,W0494,M_within_cell_MAD,morphology,973,TRUE,FALSE,0.09124,0.01098,0.044648,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1,Plate_02,W0644,M_within_cell_MAD,morphology,1045,TRUE,FALSE,0.0859,0.0124,0.04703,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1,Plate_03,W0656,M_within_cell_MAD,morphology,918,TRUE,FALSE,0.0865,0.011885,0.046432,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1.5,Plate_01,W0710,M_within_cell_MAD,morphology,884,TRUE,FALSE,0.091535,0.01186,0.047755,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1.5,Plate_02,W0569,M_within_cell_MAD,morphology,676,TRUE,FALSE,0.090265,0.01189,0.04357,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1.5,Plate_03,W0570,M_within_cell_MAD,morphology,784,TRUE,FALSE,0.093995,0.011705,0.047672,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,3,Plate_01,W0156,M_within_cell_MAD,morphology,584,TRUE,FALSE,0.10275,0.011645,0.047695,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,3,Plate_02,W0247,M_within_cell_MAD,morphology,881,TRUE,FALSE,0.09483,0.01158,0.04532,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,3,Plate_03,W0504,M_within_cell_MAD,morphology,322,TRUE,TRUE,0.1057,0.01353,0.047072,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,5,Plate_01,W0289,M_within_cell_MAD,morphology,100,TRUE,TRUE,0.11185,0.013605,0.069048,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,5,Plate_02,W0324,M_within_cell_MAD,morphology,121,TRUE,TRUE,0.1114,0.01169,0.04652,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,5,Plate_03,W0049,M_within_cell_MAD,morphology,91,TRUE,TRUE,0.1081,0.01631,0.07591,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1,Plate_01,W0494,M_within_cell_variance,morphology,973,TRUE,FALSE,0.02555,0.00523,0.019812,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1,Plate_02,W0644,M_within_cell_variance,morphology,1045,TRUE,FALSE,0.0241,0.00516,0.020436,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1,Plate_03,W0656,M_within_cell_variance,morphology,918,TRUE,FALSE,0.024285,0.00466,0.019475,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1.5,Plate_01,W0710,M_within_cell_variance,morphology,884,TRUE,FALSE,0.02579,0.00533,0.020428,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1.5,Plate_02,W0569,M_within_cell_variance,morphology,676,TRUE,FALSE,0.02568,0.004935,0.01895,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,1.5,Plate_03,W0570,M_within_cell_variance,morphology,784,TRUE,FALSE,0.0259,0.00534,0.020165,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,3,Plate_01,W0156,M_within_cell_variance,morphology,584,TRUE,FALSE,0.029505,0.005815,0.020743,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,3,Plate_02,W0247,M_within_cell_variance,morphology,881,TRUE,FALSE,0.02748,0.00573,0.02251,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,3,Plate_03,W0504,M_within_cell_variance,morphology,322,TRUE,TRUE,0.030685,0.0051,0.020789,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,5,Plate_01,W0289,M_within_cell_variance,morphology,100,TRUE,TRUE,0.03234,0.006725,0.030313,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,5,Plate_02,W0324,M_within_cell_variance,morphology,121,TRUE,TRUE,0.0312,0.0057,0.02178,MAD_constant1_across_cells
+NW008,Window_008,Compound_022,5,Plate_03,W0049,M_within_cell_variance,morphology,91,TRUE,TRUE,0.03139,0.0094,0.03308,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,3,Plate_01,W0156,A_within_cell_MAD,ATeam reporter signal,584,TRUE,FALSE,0.07221,0.02424,0.123516,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,3,Plate_02,W0247,A_within_cell_MAD,ATeam reporter signal,881,TRUE,FALSE,0.05683,0.01747,0.07184,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,3,Plate_03,W0504,A_within_cell_MAD,ATeam reporter signal,322,TRUE,TRUE,0.09733,0.03138,0.120947,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,5,Plate_01,W0289,A_within_cell_MAD,ATeam reporter signal,100,TRUE,TRUE,0.095625,0.04323,0.197818,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,5,Plate_02,W0324,A_within_cell_MAD,ATeam reporter signal,121,TRUE,TRUE,0.1183,0.04515,0.17093,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,5,Plate_03,W0049,A_within_cell_MAD,ATeam reporter signal,91,TRUE,TRUE,0.1026,0.0522,0.19596,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,10,Plate_01,W0716,A_within_cell_MAD,ATeam reporter signal,150,TRUE,TRUE,0.052995,0.03455,0.14828,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,10,Plate_02,W0406,A_within_cell_MAD,ATeam reporter signal,142,TRUE,TRUE,0.044245,0.035885,0.17256,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,10,Plate_03,W0421,A_within_cell_MAD,ATeam reporter signal,92,TRUE,TRUE,0.06919,0.050375,0.20315,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,3,Plate_01,W0156,A_within_cell_variance,ATeam reporter signal,584,TRUE,FALSE,0.044135,0.02266,0.09137,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,3,Plate_02,W0247,A_within_cell_variance,ATeam reporter signal,881,TRUE,FALSE,0.01657,0.009889,0.062038,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,3,Plate_03,W0504,A_within_cell_variance,ATeam reporter signal,322,TRUE,TRUE,0.05308,0.02279,0.08359,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,5,Plate_01,W0289,A_within_cell_variance,ATeam reporter signal,100,TRUE,TRUE,0.056925,0.03517,0.119036,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,5,Plate_02,W0324,A_within_cell_variance,ATeam reporter signal,121,TRUE,TRUE,0.06202,0.0295,0.12266,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,5,Plate_03,W0049,A_within_cell_variance,ATeam reporter signal,91,TRUE,TRUE,0.04762,0.03366,0.128433,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,10,Plate_01,W0716,A_within_cell_variance,ATeam reporter signal,150,TRUE,TRUE,0.024175,0.020127,0.191018,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,10,Plate_02,W0406,A_within_cell_variance,ATeam reporter signal,142,TRUE,TRUE,0.017655,0.01386,0.159017,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,10,Plate_03,W0421,A_within_cell_variance,ATeam reporter signal,92,TRUE,TRUE,0.02546,0.019772,0.141911,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,3,Plate_01,W0156,M_within_cell_MAD,morphology,584,TRUE,FALSE,0.10275,0.011645,0.047695,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,3,Plate_02,W0247,M_within_cell_MAD,morphology,881,TRUE,FALSE,0.09483,0.01158,0.04532,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,3,Plate_03,W0504,M_within_cell_MAD,morphology,322,TRUE,TRUE,0.1057,0.01353,0.047072,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,5,Plate_01,W0289,M_within_cell_MAD,morphology,100,TRUE,TRUE,0.11185,0.013605,0.069048,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,5,Plate_02,W0324,M_within_cell_MAD,morphology,121,TRUE,TRUE,0.1114,0.01169,0.04652,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,5,Plate_03,W0049,M_within_cell_MAD,morphology,91,TRUE,TRUE,0.1081,0.01631,0.07591,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,10,Plate_01,W0716,M_within_cell_MAD,morphology,150,TRUE,TRUE,0.10575,0.030005,0.11125,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,10,Plate_02,W0406,M_within_cell_MAD,morphology,142,TRUE,TRUE,0.1061,0.029,0.103028,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,10,Plate_03,W0421,M_within_cell_MAD,morphology,92,TRUE,TRUE,0.10525,0.02561,0.099679,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,3,Plate_01,W0156,M_within_cell_variance,morphology,584,TRUE,FALSE,0.029505,0.005815,0.020743,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,3,Plate_02,W0247,M_within_cell_variance,morphology,881,TRUE,FALSE,0.02748,0.00573,0.02251,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,3,Plate_03,W0504,M_within_cell_variance,morphology,322,TRUE,TRUE,0.030685,0.0051,0.020789,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,5,Plate_01,W0289,M_within_cell_variance,morphology,100,TRUE,TRUE,0.03234,0.006725,0.030313,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,5,Plate_02,W0324,M_within_cell_variance,morphology,121,TRUE,TRUE,0.0312,0.0057,0.02178,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,5,Plate_03,W0049,M_within_cell_variance,morphology,91,TRUE,TRUE,0.03139,0.0094,0.03308,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,10,Plate_01,W0716,M_within_cell_variance,morphology,150,TRUE,TRUE,0.02977,0.011775,0.048126,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,10,Plate_02,W0406,M_within_cell_variance,morphology,142,TRUE,TRUE,0.029645,0.012675,0.062058,MAD_constant1_across_cells
+NW009,Window_009,Compound_022,10,Plate_03,W0421,M_within_cell_variance,morphology,92,TRUE,TRUE,0.027055,0.009755,0.047539,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,0.5,Plate_01,W0133,A_within_cell_MAD,ATeam reporter signal,919,TRUE,FALSE,0.05801,0.01508,0.068712,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,0.5,Plate_02,W0278,A_within_cell_MAD,ATeam reporter signal,883,TRUE,FALSE,0.05564,0.01609,0.066326,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,0.5,Plate_03,W0709,A_within_cell_MAD,ATeam reporter signal,866,TRUE,FALSE,0.057775,0.016935,0.07408,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1,Plate_01,W0452,A_within_cell_MAD,ATeam reporter signal,342,TRUE,TRUE,0.062805,0.02096,0.104571,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1,Plate_02,W0353,A_within_cell_MAD,ATeam reporter signal,353,TRUE,TRUE,0.06057,0.02138,0.11144,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1,Plate_03,W0093,A_within_cell_MAD,ATeam reporter signal,298,TRUE,TRUE,0.06388,0.018835,0.088233,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1.5,Plate_01,W0124,A_within_cell_MAD,ATeam reporter signal,135,TRUE,TRUE,0.05246,0.02126,0.096728,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1.5,Plate_02,W0316,A_within_cell_MAD,ATeam reporter signal,94,TRUE,TRUE,0.05043,0.018165,0.084348,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1.5,Plate_03,W0238,A_within_cell_MAD,ATeam reporter signal,105,TRUE,TRUE,0.05485,0.0243,0.10742,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,3,Plate_01,W0069,A_within_cell_MAD,ATeam reporter signal,93,TRUE,TRUE,0.06944,0.03629,0.122832,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,3,Plate_02,W0585,A_within_cell_MAD,ATeam reporter signal,85,TRUE,TRUE,0.06348,0.03173,0.11852,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,3,Plate_03,W0432,A_within_cell_MAD,ATeam reporter signal,92,TRUE,TRUE,0.056825,0.02826,0.10855,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,0.5,Plate_01,W0133,A_within_cell_variance,ATeam reporter signal,919,TRUE,FALSE,0.0156,0.00749,0.046814,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,0.5,Plate_02,W0278,A_within_cell_variance,ATeam reporter signal,883,TRUE,FALSE,0.0152,0.007948,0.048052,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,0.5,Plate_03,W0709,A_within_cell_variance,ATeam reporter signal,866,TRUE,FALSE,0.015015,0.00731,0.044438,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1,Plate_01,W0452,A_within_cell_variance,ATeam reporter signal,342,TRUE,TRUE,0.02709,0.015635,0.068274,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1,Plate_02,W0353,A_within_cell_variance,ATeam reporter signal,353,TRUE,TRUE,0.02245,0.01547,0.078124,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1,Plate_03,W0093,A_within_cell_variance,ATeam reporter signal,298,TRUE,TRUE,0.025305,0.015521,0.06877,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1.5,Plate_01,W0124,A_within_cell_variance,ATeam reporter signal,135,TRUE,TRUE,0.01518,0.009267,0.05373,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1.5,Plate_02,W0316,A_within_cell_variance,ATeam reporter signal,94,TRUE,TRUE,0.01243,0.008732,0.040983,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1.5,Plate_03,W0238,A_within_cell_variance,ATeam reporter signal,105,TRUE,TRUE,0.01502,0.009626,0.054127,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,3,Plate_01,W0069,A_within_cell_variance,ATeam reporter signal,93,TRUE,TRUE,0.01507,0.0096,0.047964,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,3,Plate_02,W0585,A_within_cell_variance,ATeam reporter signal,85,TRUE,TRUE,0.01562,0.01,0.054187,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,3,Plate_03,W0432,A_within_cell_variance,ATeam reporter signal,92,TRUE,TRUE,0.01331,0.007546,0.035988,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,0.5,Plate_01,W0133,M_within_cell_MAD,morphology,919,TRUE,FALSE,0.08938,0.01162,0.044248,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,0.5,Plate_02,W0278,M_within_cell_MAD,morphology,883,TRUE,FALSE,0.0891,0.0113,0.045984,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,0.5,Plate_03,W0709,M_within_cell_MAD,morphology,866,TRUE,FALSE,0.087865,0.012125,0.04663,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1,Plate_01,W0452,M_within_cell_MAD,morphology,342,TRUE,TRUE,0.1052,0.0144,0.055915,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1,Plate_02,W0353,M_within_cell_MAD,morphology,353,TRUE,TRUE,0.1051,0.0148,0.058806,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1,Plate_03,W0093,M_within_cell_MAD,morphology,298,TRUE,TRUE,0.09994,0.013975,0.05617,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1.5,Plate_01,W0124,M_within_cell_MAD,morphology,135,TRUE,TRUE,0.1028,0.0226,0.081256,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1.5,Plate_02,W0316,M_within_cell_MAD,morphology,94,TRUE,TRUE,0.10185,0.020335,0.077339,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1.5,Plate_03,W0238,M_within_cell_MAD,morphology,105,TRUE,TRUE,0.1115,0.01878,0.07713,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,3,Plate_01,W0069,M_within_cell_MAD,morphology,93,TRUE,TRUE,0.1139,0.0277,0.09063,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,3,Plate_02,W0585,M_within_cell_MAD,morphology,85,TRUE,TRUE,0.1131,0.0251,0.098986,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,3,Plate_03,W0432,M_within_cell_MAD,morphology,92,TRUE,TRUE,0.114,0.02817,0.09892,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,0.5,Plate_01,W0133,M_within_cell_variance,morphology,919,TRUE,FALSE,0.02462,0.00527,0.020646,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,0.5,Plate_02,W0278,M_within_cell_variance,morphology,883,TRUE,FALSE,0.02518,0.00487,0.018612,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,0.5,Plate_03,W0709,M_within_cell_variance,morphology,866,TRUE,FALSE,0.023925,0.00507,0.020245,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1,Plate_01,W0452,M_within_cell_variance,morphology,342,TRUE,TRUE,0.02854,0.00615,0.024263,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1,Plate_02,W0353,M_within_cell_variance,morphology,353,TRUE,TRUE,0.02751,0.00579,0.02663,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1,Plate_03,W0093,M_within_cell_variance,morphology,298,TRUE,TRUE,0.027695,0.00569,0.023772,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1.5,Plate_01,W0124,M_within_cell_variance,morphology,135,TRUE,TRUE,0.02826,0.00877,0.033166,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1.5,Plate_02,W0316,M_within_cell_variance,morphology,94,TRUE,TRUE,0.027965,0.008485,0.033113,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,1.5,Plate_03,W0238,M_within_cell_variance,morphology,105,TRUE,TRUE,0.02988,0.00841,0.031936,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,3,Plate_01,W0069,M_within_cell_variance,morphology,93,TRUE,TRUE,0.03409,0.00866,0.040942,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,3,Plate_02,W0585,M_within_cell_variance,morphology,85,TRUE,TRUE,0.03541,0.0116,0.047556,MAD_constant1_across_cells
+NW010,Window_010,Compound_012,3,Plate_03,W0432,M_within_cell_variance,morphology,92,TRUE,TRUE,0.03408,0.012155,0.04762,MAD_constant1_across_cells

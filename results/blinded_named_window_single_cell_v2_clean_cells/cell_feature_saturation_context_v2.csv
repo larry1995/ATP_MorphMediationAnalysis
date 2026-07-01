@@ -1,0 +1,7 @@
+metric,value
+A_level_cell_ceiling_frac_ge_2.9,5.68282143966163e-05
+A_level_cell_floor_frac_le_0.30,0
+entropy_cell_frac_le_1e-6,0
+entropy_cell_frac_ge_1-1e-6,1.21770296571557e-05
+entropy_min,0.9149
+entropy_max,1

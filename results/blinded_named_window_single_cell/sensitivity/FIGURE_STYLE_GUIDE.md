@@ -68,5 +68,5 @@ ggplot2::ggsave("figure.png", p, width = 9, height = 5.6, dpi = 300)
 
 - No proprietary font files are committed; figures use the default device font.
 - Public sensitivity figures stay **blinded** (Window_NNN / Compound_NNN). Real
-  compound names appear **only** in the private presentation copies under
-  `results/blinded_named_window_single_cell/private/presentation_figures/`.
+  compound names appear **only** in the internal unblinded copies under the
+  gitignored repo-root `internal_unblinded_review_package/` (outside the public deliverable root).

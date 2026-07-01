@@ -1,0 +1,13 @@
+feature,raw_column,n,missing_frac,n_nonfinite,min,p1,median,mean,p99,max,n_negative,n_near_zero_neg
+A_level,Winsorized mean P1-P99 of pixel values in ATeam Subcellular,492731,3.65310889714672e-05,18,0.4531,1.1106,1.5675,1.57312096352238,2.0207,2.9936,,
+A_within_cell_variance,Variance of pixel values in ATeam Subcellular,492731,0,0,-4.799e-14,0.002717,0.01603,0.0263437937908138,0.1497,0.8176,0,26
+M_ecc_level,Winsorized mean P1-P99 of eccentricity in Morph Subcellular,492731,0,0,0.2969,0.6721,0.7974,0.792440941000262,0.8625,0.9725,,
+M_ecc_within_cell_variance,Variance of eccentricity in Morph Subcellular,492731,2.23245543714522e-05,11,1.978e-05,0.01057,0.0248,0.0260180027430183,0.05276,0.1728,0,0
+M_fiber_length_level,Winsorized mean P1-P99 of fiber length in Morph Subcellular,492731,0,0,3.3236,6.19156,11.069,11.2130502702286,17.941,70.213,,
+M_fiber_length_within_cell_variance,Variance of fiber length in Morph Subcellular,492731,2.23245543714522e-05,11,0.01226,19.21738,104.87,125.886033451169,464.59,8514.4,0,0
+M_ln_area_level,Winsorized mean P1-P99 of ln(area) in Morph Subcellular,492731,0,0,2.6815,3.1763,3.5299,3.53069758752747,3.8973,5.948,,
+M_ln_area_within_cell_variance,Variance of ln(area) in Morph Subcellular,492731,2.23245543714522e-05,11,0.0002313,0.2789,0.5202,0.530487139946217,0.8947,7.0836,0,0
+M_thickness_entropy_level,Winsorized mean P1-P99 of Segments measuring Normalized share entropy (of pixel intensities) of pixel values in Intramitochondrial Thickness Intracellular,492731,0,0,0.9149,0.9749,0.984,0.984060838469672,0.993,1,,
+M_thickness_entropy_variance,Variance of Segments measuring Normalized share entropy (of pixel intensities) of pixel values in Intramitochondrial Thickness Intracellular,492731,4.05900988571858e-05,20,0,9.3151e-05,0.0003459,0.000365635305689993,0.0008597,0.007362,0,0
+cell_ecc,Each of eccentricity in Cells,492731,0,0,0.03707,0.3145,0.7712,0.742890378015591,0.9604,0.9974,,
+cell_area,Each of area in Cells,492731,0,0,1012,4192,15840,17485.0541532804,45616,151800,,

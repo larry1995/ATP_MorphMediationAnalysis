@@ -1,0 +1,11 @@
+blind_window_id,blind_compound_id,strict_evidence_level,strict_coupling_class,min_relaxation_level_for_Level4,min_relaxation_level_name_for_Level4,strongest_conclusion_reached,n_upstream_gates_relaxed_at_min_L4,Level4_only_under_unsafe,sensitivity_label
+"Window_001","Compound_018",2,"decoupled_M_only",NA,NA,"simple_association",NA,FALSE,"no_Level4_even_relaxed"
+"Window_002","Compound_018",3,"nonproportional_multi_regime",2,"moderate","proportional_local_coupling",4,FALSE,"near_threshold_reasonable"
+"Window_003","Compound_015",3,"nonproportional_multi_regime",NA,NA,"coordinated_dose_associated_co_response",NA,FALSE,"no_Level4_even_relaxed"
+"Window_004","Compound_015",2,"indeterminate",NA,NA,"simple_association",NA,FALSE,"no_Level4_even_relaxed"
+"Window_005","Compound_009",2,"indeterminate",NA,NA,"simple_association",NA,FALSE,"no_Level4_even_relaxed"
+"Window_006","Compound_011",2,"indeterminate",2,"moderate","proportional_local_coupling",4,FALSE,"near_threshold_reasonable"
+"Window_007","Compound_014",2,"indeterminate",4,"unsafe","proportional_local_coupling",5,TRUE,"unsafe_only"
+"Window_008","Compound_022",2,"indeterminate",NA,NA,"coordinated_dose_associated_co_response",NA,FALSE,"no_Level4_even_relaxed"
+"Window_009","Compound_022",2,"indeterminate",4,"unsafe","proportional_local_coupling",5,TRUE,"unsafe_only"
+"Window_010","Compound_012",2,"indeterminate",4,"unsafe","proportional_local_coupling",5,TRUE,"unsafe_only"

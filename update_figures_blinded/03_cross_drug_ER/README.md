@@ -117,7 +117,7 @@ This is descriptive only and is never treated as reportable proportional couplin
 ## Figures (PNG + SVG, 300 dpi)
 
 Public (blinded, this directory) and internal (real-name labels):
-`internal_unblinded_review_package/cross_drug_exclusion_restriction/`.
+`update_figures/03_cross_drug_ER/` (gitignored).
 
 | File stem | Content |
 |---|---|
