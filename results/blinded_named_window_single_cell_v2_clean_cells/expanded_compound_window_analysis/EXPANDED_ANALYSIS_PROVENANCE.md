@@ -1,7 +1,9 @@
 # Expanded Analysis - Provenance
 
-- Git commit (HEAD): `b05b5a90d84fb4b36abd2c0122fe0e178e7b9868`  (working tree has uncommitted expanded-analysis files)
-- Run timestamp: 2026-07-01 14:17:41 PDT  (provenance only; the data CSV outputs are deterministic and timestamp-free)
+Reproducibility is anchored by the CONTENT HASHES below (input MD5 + pipeline-script MD5). This file is
+DETERMINISTIC: no git-HEAD SHA or timestamp is pinned (both are volatile and would make the committed
+copy stale - HEAD at generation time is always the parent of the commit that contains this file). To
+reproduce/verify: check out the code whose script hashes match, run `exp_run_all.R` on the hashed inputs.
 - Feature profile: `v2_clean_cells_winsorized_mean_variance_entropy`
 
 ## Input file MD5 hashes
@@ -9,18 +11,18 @@
 - MetaData/chronic_v2_objects.csv: `e85035c927f994a20d998e991be98d71`
 - MetaData/chronic_v2_categories.csv: `c511ae67f18dec4d824852485c282d5e`
 
-## Scripts (relative to repo root)
-- scripts/blinded_named_window/_exp_common.R
-- scripts/blinded_named_window/exp_01_manifest_and_availability.R
-- scripts/blinded_named_window/exp_02_effect_space.R
-- scripts/blinded_named_window/exp_03_models.R
-- scripts/blinded_named_window/exp_04_figures.R
-- scripts/blinded_named_window/exp_05_qc_figures.R
-- scripts/blinded_named_window/exp_06_internal_report_verify.R
-- driver: scripts/blinded_named_window/exp_run_all.R
+## Pipeline script MD5 hashes (content-addressed code provenance)
+- scripts/blinded_named_window/_exp_common.R: `ccf5a9eb01da6754ad46c588b654e62e`
+- scripts/blinded_named_window/exp_01_manifest_and_availability.R: `72ccb291bcfc7fccf714feb8927ef96d`
+- scripts/blinded_named_window/exp_02_effect_space.R: `8b7d733a1e720c2fbf36883d94683399`
+- scripts/blinded_named_window/exp_03_models.R: `72a799f718e8a85c37f202b3bf825bdf`
+- scripts/blinded_named_window/exp_04_figures.R: `2771618bebfdc50f17e8494a06eccd6b`
+- scripts/blinded_named_window/exp_05_qc_figures.R: `e403a111752772f4fc6d9faaf9a6c298`
+- scripts/blinded_named_window/exp_06_internal_report_verify.R: `0222b72edcafcfe3b41f8bacc683385e`
+- scripts/blinded_named_window/exp_07_build_update_v2.R: `a9f3c7a723000a6fca0195226fb7e334`
+- scripts/blinded_named_window/exp_run_all.R: `014a220efa8610dffb9b2f219852bb6e`
 
-## Generated public file inventory (this README + provenance excluded)
-- EXPANDED_ANALYSIS_PROVENANCE.md
+## Generated public file inventory (this provenance file excluded)
 - EXPANDED_Compound_017_INTERPRETATION.md
 - expanded_compound_dose_availability.csv
 - expanded_compound_name_resolution.csv

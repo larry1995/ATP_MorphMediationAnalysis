@@ -297,16 +297,22 @@ exp_write_pub(readme, "README.md")
 # ---------------------------------------------------------------------------
 # 3c. EXPANDED_ANALYSIS_PROVENANCE.md (spec section 10) - public, name-free.
 # ---------------------------------------------------------------------------
-git_sha <- tryCatch(trimws(system2("git", c("-C", shQuote(ROOT), "rev-parse", "HEAD"), stdout = TRUE, stderr = FALSE))[1], error = function(e) "unavailable")
-git_dirty <- tryCatch(length(system2("git", c("-C", shQuote(ROOT), "status", "--porcelain"), stdout = TRUE, stderr = FALSE)) > 0, error = function(e) NA)
+# DETERMINISTIC, CONTENT-ADDRESSED provenance: anchored by input + pipeline-script MD5 hashes (stable and
+# verifiable against the committed files). No git-HEAD SHA or run timestamp is pinned - both are volatile
+# and would make the committed provenance "stale" (HEAD at generation is always the PARENT of the commit
+# that contains this file). Regenerating from identical code+inputs yields a byte-identical file.
 inh <- tryCatch(tools::md5sum(c(INPUT_WELL_FILE, INPUT_OBJECT_FILE, INPUT_CATEGORY_FILE)), error = function(e) rep("unavailable", 3))
-run_stamp <- format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z")
-pub_inv <- sort(sub(paste0(EXP_OUT, "/"), "", list.files(EXP_OUT, recursive = TRUE, full.names = TRUE)))
+pipe_scripts <- sort(list.files(sd, pattern = "^(_exp_common|exp_[0-9]{2}_.*|exp_run_all)\\.R$", full.names = TRUE))
+script_md5 <- tryCatch(tools::md5sum(pipe_scripts), error = function(e) setNames(rep("unavailable", length(pipe_scripts)), pipe_scripts))
+script_rel <- sub(paste0(ROOT, "/"), "", pipe_scripts)
+pub_inv <- setdiff(sort(sub(paste0(EXP_OUT, "/"), "", list.files(EXP_OUT, recursive = TRUE, full.names = TRUE))), "EXPANDED_ANALYSIS_PROVENANCE.md")
 prov <- c(
   "# Expanded Analysis - Provenance",
   "",
-  sprintf("- Git commit (HEAD): `%s`%s", git_sha, if (isTRUE(git_dirty)) "  (working tree has uncommitted expanded-analysis files)" else ""),
-  sprintf("- Run timestamp: %s  (provenance only; the data CSV outputs are deterministic and timestamp-free)", run_stamp),
+  "Reproducibility is anchored by the CONTENT HASHES below (input MD5 + pipeline-script MD5). This file is",
+  "DETERMINISTIC: no git-HEAD SHA or timestamp is pinned (both are volatile and would make the committed",
+  "copy stale - HEAD at generation time is always the parent of the commit that contains this file). To",
+  "reproduce/verify: check out the code whose script hashes match, run `exp_run_all.R` on the hashed inputs.",
   sprintf("- Feature profile: `%s`", PROFILE_NAME),
   "",
   "## Input file MD5 hashes",
@@ -314,17 +320,10 @@ prov <- c(
   sprintf("- MetaData/chronic_v2_objects.csv: `%s`", inh[[2]]),
   sprintf("- MetaData/chronic_v2_categories.csv: `%s`", inh[[3]]),
   "",
-  "## Scripts (relative to repo root)",
-  "- scripts/blinded_named_window/_exp_common.R",
-  "- scripts/blinded_named_window/exp_01_manifest_and_availability.R",
-  "- scripts/blinded_named_window/exp_02_effect_space.R",
-  "- scripts/blinded_named_window/exp_03_models.R",
-  "- scripts/blinded_named_window/exp_04_figures.R",
-  "- scripts/blinded_named_window/exp_05_qc_figures.R",
-  "- scripts/blinded_named_window/exp_06_internal_report_verify.R",
-  "- driver: scripts/blinded_named_window/exp_run_all.R",
+  "## Pipeline script MD5 hashes (content-addressed code provenance)",
+  sprintf("- %s: `%s`", script_rel, script_md5[pipe_scripts]),
   "",
-  "## Generated public file inventory (this README + provenance excluded)",
+  "## Generated public file inventory (this provenance file excluded)",
   paste0("- ", pub_inv),
   "",
   "## Deviations from the requested compound/window set",
