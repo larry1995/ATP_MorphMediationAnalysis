@@ -11,21 +11,21 @@ compounds and doses — plus the documentation and provenance needed to read the
 
 ## ⚠️ Blinding firewall (read first)
 
-This folder has two zones:
+**This folder (`update_figures/`) is 100% blinded and self-contained.** Real-name twins live
+in a SEPARATE repo-root sibling, **`update_figures_unblinded/`** — *not* nested here — so a
+directory-level `cp -r` / `zip -r update_figures/` can never sweep in real names.
 
-| Zone | Labels | Tracked by git? | Share externally? |
-|---|---|---|---|
-| `01_…`, `02_…`, `03_…`, `_supporting_docs/` | **Blinded** — `Window_NNN` / `Compound_NNN` / `Instrument_A–D` | ✅ yes (trackable) | ✅ safe |
-| `unblinded/` | **Real compound names** (labels only) | ❌ **gitignored** | ❌ internal only — do **not** commit or send outside the team |
+| Package | Path | Labels | Tracked by git? | Share externally? |
+|---|---|---|---|---|
+| **Blinded (this folder)** | `update_figures/` | `Window_NNN` / `Compound_NNN` / `Instrument_A–D` | ✅ yes (trackable) | ✅ safe |
+| **Unblinded (sibling)** | `../update_figures_unblinded/` | **Real compound names** (labels only) | ❌ **gitignored** | ❌ internal only — never commit / never send outside the team |
 
-The blinded zone was scanned at build time: **0 real compound names and 0 vehicle/inhibitor
-structural tokens** (68 files). The `unblinded/` subtree is excluded by
-`.gitignore` (`/update_figures/unblinded/`) so a `git add`/zip of this folder can never
-sweep in real names.
+The blinded package was scanned: **0 real compound names and 0 vehicle/inhibitor structural
+tokens** (68 files; a simulated `tar` of `update_figures/` carries no real name). The sibling
+`update_figures_unblinded/` is excluded by `.gitignore` (`/update_figures_unblinded/`).
 
-**Numbers are identical** across the two zones — only the point/panel *labels* differ.
-Real names in `unblinded/` are cosmetic labels attached after all computation; they change
-no value.
+**Numbers are identical** across the two packages — only the point/panel *labels* differ.
+Real names in the sibling are cosmetic labels attached after all computation; they change no value.
 
 ---
 
@@ -126,8 +126,11 @@ ratio spread **91×** (all descriptive only). *The old plot
 - Canonical figures are copies of the byte-frozen set (`results/blinded/BLINDED_FREEZE.sha256`,
   52/52 `OK`); originals under `results/blinded_named_window_single_cell/…` are unchanged.
 
-## `unblinded/` (gitignored — internal only)
+## Unblinded twins — repo-root sibling `../update_figures_unblinded/` (gitignored — internal only)
 
-Real-name twins of the same figures, for the internal manager deck:
+Real-name twins of the same figures, for the internal manager deck, live in the **sibling
+folder `update_figures_unblinded/` at the repo root** (deliberately *not* nested inside this
+package, so a copy/zip of `update_figures/` stays name-free):
 `presentation_fig01_06/` (6), `cross_drug_ER/` (8), `named_window_effect_space/` (5). Same
-numbers, real labels. See `unblinded/README.md`. **Never commit or share this subfolder.**
+numbers, real labels. See `update_figures_unblinded/README.md`. **Never commit or share that
+folder.**
