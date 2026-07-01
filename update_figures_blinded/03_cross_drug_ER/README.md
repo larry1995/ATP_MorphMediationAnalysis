@@ -39,11 +39,12 @@ Figures are produced by `scripts/blinded_named_window/sensitivity/s08_cross_drug
 
 ## The 4-instrument set
 
-**Found.** The four ETC-inhibitor / energetic instruments of the original analysis
-are present in the frozen blinded table and enter the diagnostic as the generic
-labels **Instrument_A, Instrument_B, Instrument_C, Instrument_D** (blinded compound
-ids `Compound_002`, `Compound_008`, `Compound_009`, `Compound_017`). Real names
-appear only in the gitignored internal copies.
+**Found.** The four instruments of the original analysis are present in the frozen
+blinded table and enter the diagnostic as the generic labels **Instrument_A,
+Instrument_B, Instrument_C, Instrument_D** (blinded compound ids `Compound_002`,
+`Compound_008`, `Compound_009`, `Compound_017`). Their mechanism / perturbation class
+is withheld here to preserve blinding; real names appear only in the gitignored
+internal copies.
 
 ## Exact filters
 
