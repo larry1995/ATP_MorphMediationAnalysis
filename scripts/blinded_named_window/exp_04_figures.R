@@ -179,7 +179,7 @@ make_figs <- function(mode, figdir) {
            subtitle = wrapL(sprintf("%s local slope: full=%.3f, 3-10=%.3f | common line=%.3f, but %.3f excluding %s (leverage)", c17, mfull, mhigh, common_slope, common_noMIC, c17)),
            x = "standardized ATeam reporter effect vs DMSO (a_sd)", y = "standardized eccentricity effect vs DMSO (ecc_sd)",
            size = "dose (uM)", caption = paste(CAP_LINE, CAP, sep = "\n")) + BASE
-    sf(p, "figS02_Compound_017_full_vs_high_range_effect_space", 9, 6)
+    sf(p, "figS02_Compound_017_full_vs_high_range_effect_space", 11, 6.5)
   }, error = function(e) bad <<- c(bad, paste("figS02:", conditionMessage(e))))
 
   # ---- figS03 full/named/high window slope-space (local dose-response slopes) ----

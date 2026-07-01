@@ -32,7 +32,7 @@ ATeam = reporter signal (never given an ATP up/down interpretation); no causal m
 ## Warnings
 - Compound_017 is an 8-dose compound (0.09 uM absent); full-range window effectively spans 0.15-10 uM (reported, not silently dropped).
 - Low retention at top doses in several windows caps the strict ladder (see QC gate matrix figS07).
-- The common through-origin fit is weak (R2 ~ 0.13): compound responses are heterogeneous, not a single shared proportional line.
+- The common through-origin PROPORTIONAL fit is weak (centered R2=-0.37, worse than the mean; raw Pearson r=-0.56, moderate but not proportional): compound responses are heterogeneous, not a single shared proportional line.
 
 ## Figures (PNG + SVG; blinded public + real-name internal)
 - figS00 inclusion map; figS01 full-range effect-space; figS02 Compound_017 full-vs-high zoom; figS03 full-vs-high slope-space;

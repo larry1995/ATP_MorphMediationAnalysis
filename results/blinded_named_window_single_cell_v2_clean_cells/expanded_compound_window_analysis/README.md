@@ -49,7 +49,7 @@ it never overwrites the strict named-window package or any frozen prior delivera
 ## How to read the dashed common line
 - The dashed line is a DESCRIPTIVE common through-origin fit across compounds. Proximity to it is a diagnostic for a
   shared proportional relationship - it is NOT evidence of mediation, causal direction, or mechanism.
-- Here the shared line is weak (slope -0.249, R2 -0.37; it shifts to -0.714 when Compound_017 is excluded): no single strong shared proportional line.
+- Here the shared line is weak (slope -0.249, centered R2 -0.37; it shifts to -0.714 when Compound_017 is excluded): no single strong shared proportional line.
 
 ## Recommended figures / blinding / non-causal statement
 - Recommended main-text figures and the full/high interpretation rules are in `EXPANDED_WORK_REPORT.md`.
