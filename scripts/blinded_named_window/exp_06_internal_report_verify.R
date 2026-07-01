@@ -52,19 +52,30 @@ mic_high <- models[dataset == "Compound_017_high", through_origin_slope]
 # is the meaningful comparison -- weak movers near the origin are trivially close to any line.
 full_pts <- lvl[window_type == "full", .(a_sd = mean(a_sd), ecc_sd = mean(ecc_sd)), by = .(blind_compound_id, dose_uM)]
 full_pts[, resid := abs(ecc_sd - common * a_sd)]
+# QC-passing leverage: max|a_sd| over RETENTION-PASSING doses only (include_primary==TRUE). The all-dose
+# leverage can be inflated by doses that FAIL the 0.60 retention gate (Compound_015's high doses are the
+# clearest case), so the STRONG-responder tier is defined on the QC-passing leverage, not all doses.
+qc_pts <- lvl[window_type == "full" & include_primary == TRUE, .(a_sd = mean(a_sd), ecc_sd = mean(ecc_sd)), by = .(blind_compound_id, dose_uM)]
+lev_qc <- qc_pts[, .(leverage_qc = max(abs(a_sd), na.rm = TRUE), lev_ecc_qc = max(abs(ecc_sd), na.rm = TRUE)), by = blind_compound_id]
 closeness <- full_pts[, .(mean_abs_resid_to_common_line = mean(resid, na.rm = TRUE),
-                          leverage_max_abs_a_sd = max(abs(a_sd), na.rm = TRUE)), by = blind_compound_id][order(mean_abs_resid_to_common_line)]
+                          leverage_max_abs_a_sd = max(abs(a_sd), na.rm = TRUE)), by = blind_compound_id]
+closeness <- merge(closeness, lev_qc, by = "blind_compound_id", all.x = TRUE)
+closeness[is.na(leverage_qc), leverage_qc := 0][is.na(lev_ecc_qc), lev_ecc_qc := 0]
+setorder(closeness, mean_abs_resid_to_common_line)
 mic_rank <- which(closeness$blind_compound_id == "Compound_017")
 mic_closer <- mic_rank == 1L
-strong <- closeness[leverage_max_abs_a_sd >= 10][order(mean_abs_resid_to_common_line)]  # strong-responder tier
+strong <- closeness[leverage_qc >= 10][order(mean_abs_resid_to_common_line)]   # strong tier on QC-passing leverage
 mic_rank_strong <- which(strong$blind_compound_id == "Compound_017")
 mic_closest_strong <- length(mic_rank_strong) && mic_rank_strong == 1L
+closest_strong_bid <- if (nrow(strong)) strong$blind_compound_id[1] else NA_character_   # who IS the closest strong mover
 # leverage: common through-origin slope refit WITHOUT Compound_017 (its A-dominant point flattens the line)
 common_noMIC <- tryCatch(coef(lm(ecc_sd ~ 0 + a_sd, full_pts[blind_compound_id != "Compound_017"]))[["a_sd"]], error = function(e) NA_real_)
 closeness_out <- merge(closeness, EXP_COMPOUNDS[, .(blind_compound_id, compound_key)], by = "blind_compound_id", sort = FALSE)
 exp_fwrite_pub(closeness_out[order(mean_abs_resid_to_common_line), .(blind_compound_id, compound_display = blind_compound_id,
-  mean_abs_resid_to_common_line = round(mean_abs_resid_to_common_line, 2), leverage_max_abs_a_sd = round(leverage_max_abs_a_sd, 1),
-  strong_responder = leverage_max_abs_a_sd >= 10)], "expanded_effect_space_distance_to_common_line.csv")
+  mean_abs_resid_to_common_line = round(mean_abs_resid_to_common_line, 2),
+  leverage_max_abs_a_sd_all_doses = round(leverage_max_abs_a_sd, 1),
+  leverage_max_abs_a_sd_qc_passing = round(leverage_qc, 1),
+  strong_responder = leverage_qc >= 10)], "expanded_effect_space_distance_to_common_line.csv")
 annotate_internal("expanded_effect_space_distance_to_common_line.csv", "expanded_effect_space_distance_to_common_line_UNBLINDED.csv")
 
 L4_strict <- gates[ratio_reportable == TRUE, window_label]
@@ -85,51 +96,70 @@ win_grp <- EXP_WINDOWS[order(dose_min), .(d = paste(fifelse(window_type == "full
 da_full <- lvl[window_type == "full", .(a_sd = mean(a_sd), ecc_sd = mean(ecc_sd)), by = .(blind_compound_id, dose_uM)]
 lev <- da_full[, .(lev_a = max(abs(a_sd), na.rm = TRUE), lev_ecc = max(abs(ecc_sd), na.rm = TRUE)), by = blind_compound_id]
 cmet <- merge(EXP_COMPOUNDS[, .(blind_compound_id)], lev, by = "blind_compound_id", all.x = TRUE)
-cmet <- merge(cmet, closeness[, .(blind_compound_id, resid = mean_abs_resid_to_common_line)], by = "blind_compound_id", all.x = TRUE)
+cmet <- merge(cmet, closeness[, .(blind_compound_id, resid = mean_abs_resid_to_common_line, leverage_qc, lev_ecc_qc)], by = "blind_compound_id", all.x = TRUE)
 # named-vector lookups (avoid nested-data.table column-scoping collisions, e.g. gates$blind_compound_id)
 .slope_lut <- setNames(models$through_origin_slope, models$dataset)
-.r2_lut    <- setNames(models$through_origin_r2, models$dataset)
+.r2_lut    <- setNames(models$through_origin_r2, models$dataset)             # MEAN-CENTERED R^2 (honest fit)
+.r2u_lut   <- setNames(models$through_origin_r2_uncentered, models$dataset)  # R's inflated no-intercept R^2
+.pear_lut  <- setNames(models$pearson, models$dataset)
+.fp_lut    <- setNames(models$free_slope_p, models$dataset)
 .evid_lut  <- setNames(gates$evidence_level, gates$window_label)
 .l4_lut    <- setNames(ladder$first_level_reaching_L4, ladder$window_label)
+# max strict evidence level across ALL of a compound's windows (L2 fix: full-only understates 015/018)
+.gbid <- gates[, .(bid = sub("_(full|high|low)$", "", window_label), evidence_level)][, .(evid_max = max(evidence_level)), by = bid]
+.evidmax_lut <- setNames(.gbid$evid_max, .gbid$bid)
 cmet[, `:=`(full_slope = .slope_lut[paste0(blind_compound_id, "_full")],
             full_r2    = .r2_lut[paste0(blind_compound_id, "_full")],
+            full_r2u   = .r2u_lut[paste0(blind_compound_id, "_full")],
+            pearson    = .pear_lut[paste0(blind_compound_id, "_full")],
+            free_p     = .fp_lut[paste0(blind_compound_id, "_full")],
             evid       = .evid_lut[paste0(blind_compound_id, "_full")],
+            evid_max   = .evidmax_lut[blind_compound_id],
             l4_full    = .l4_lut[paste0(blind_compound_id, "_full")])]
 cmet[, reaches_l4_strict := paste0(blind_compound_id, "_full") %in% L4_strict]
-cmet[, `:=`(strong_A = lev_a >= 10, strong_M = lev_ecc >= 8)]     # thresholds separate movers from near-origin
+cmet[, `:=`(strong_A = leverage_qc >= 10, strong_M = lev_ecc_qc >= 8)]   # QC-PASSING basis (retention-respecting)
 cmet[, klass := fifelse(strong_A & !strong_M, "ATeam-dominant (large reporter shift, limited eccentricity change)",
               fifelse(strong_M & !strong_A, "morphology-dominant (large eccentricity shift, smaller reporter shift)",
               fifelse(strong_A & strong_M, "strong on BOTH axes (large reporter and eccentricity shift)",
                       "weak responder near vehicle (small shift on both axes)")))]
 setorder(cmet, -lev_a)
+# dose-range label built from the manifest per window (M2 fix: the high window is NOT always 3-10 uM)
+win_range_lab <- function(bid, wtype) { w <- EXP_WINDOWS[blind_compound_id == bid & window_type == wtype]
+  if (!nrow(w)) sprintf("%s-range", wtype) else sprintf("%g-%g uM", w$dose_min[1], w$dose_max[1]) }
 # one markdown block per compound (mode-aware label; real names only in the internal copy)
 comp_block <- function(bid, mode) {
   r <- cmet[blind_compound_id == bid]; lbl <- clab(bid, mode); wd <- win_grp[blind_compound_id == bid, d]
   hs <- models[dataset == paste0(bid, "_high"), through_origin_slope]; ls <- models[dataset == paste0(bid, "_low"), through_origin_slope]
-  sl <- sprintf("full-range effect-space slope **%.3f** (R2=%.2f)", r$full_slope, r$full_r2)
-  if (length(hs)) sl <- paste0(sl, sprintf("; 3-10 uM slope **%.3f**", hs))
-  if (length(ls)) sl <- paste0(sl, sprintf("; low-range slope **%.3f**", ls))
+  sl <- sprintf("full-range effect-space slope **%.3f** (centered R2=%.2f, Pearson r=%.2f, free-slope p=%.2f)", r$full_slope, r$full_r2, r$pearson, r$free_p)
+  if (length(hs)) sl <- paste0(sl, sprintf("; %s slope **%.3f**", win_range_lab(bid, "high"), hs))   # dose range from manifest
+  if (length(ls)) sl <- paste0(sl, sprintf("; %s slope **%.3f**", win_range_lab(bid, "low"), ls))
+  cav <- if (isTRUE(r$lev_a - r$leverage_qc > 3))
+    sprintf(" (all-dose leverage rests on retention-failing doses; on QC-passing doses it is %.1f, %s the >=10 strong tier)",
+            r$leverage_qc, if (isTRUE(r$leverage_qc >= 10)) "still in" else "BELOW") else ""
+  evx <- if (isTRUE(r$evid_max > r$evid)) sprintf("; max across this compound's windows: L%s", as.character(r$evid_max)) else ""
   c(sprintf("### %s  — windows: %s", lbl, wd),
     sprintf("- %s.", sl),
-    sprintf("- Reporter leverage max|a_sd| = **%.1f**; morphology max|ecc_sd| = **%.1f**; mean distance to common line = **%.2f** (%s).",
-            r$lev_a, r$lev_ecc, r$resid, if (isTRUE(r$strong_A)) "STRONG reporter responder, |a_sd|>=10" else "weak/near-origin reporter responder"),
-    sprintf("- Strict evidence level **L%s**; reaches proportional local coupling (Level 4) under strict gates: **%s** (first ladder level reaching L4: %s).",
-            as.character(r$evid), if (isTRUE(r$reaches_l4_strict)) "yes" else "no", r$l4_full),
+    sprintf("- Reporter leverage max|a_sd| = **%.1f** (all doses) / **%.1f** (QC-passing); morphology max|ecc_sd| = **%.1f**; mean distance to common line = **%.2f**. %s.%s",
+            r$lev_a, r$leverage_qc, r$lev_ecc, r$resid, if (isTRUE(r$strong_A)) "STRONG reporter responder (QC-passing |a_sd|>=10)" else "weak/near-origin on QC-passing doses", cav),
+    sprintf("- Strict evidence level **L%s** (full window)%s; reaches proportional local coupling (Level 4) under strict gates: **%s** (first ladder level reaching L4: %s).",
+            as.character(r$evid), evx, if (isTRUE(r$reaches_l4_strict)) "yes" else "no", r$l4_full),
     sprintf("- Character: **%s**. Descriptive co-response only; not proportional coupling, mediation, or direction.", r$klass), "")
 }
 
 mic_verdict <- function(mode) {
-  m17 <- clab("Compound_017", mode); c18 <- clab("Compound_018", mode); c15 <- clab("Compound_015", mode)
-  sprintf(paste0("%s sits CLOSE to the common through-origin line among the strong-responding compounds (it is the ",
-    "closest of the strong movers, nearer than %s or %s), which reproduces the V1 observation. ",
-    "But that proximity is driven by (i) a WEAK morphology response - eccentricity dose-slope is small and not ",
-    "significant on the full range (|t|<2), though ln(area) is weakly significant and the 3-10 uM eccentricity ",
-    "slope approaches significance - and (ii) HIGH LEVERAGE: %s has by far the largest standardized ATeam effect ",
-    "(|a_sd| up to ~60), so its near-flat trajectory partly DEFINES the shallow common line. It is therefore ",
-    "A-dominant / near-threshold, not a confirmed proportional-coupling compound: under strict gates it stays at ",
-    "Level 1 (full and 3-10) and never reaches Level 4 even under unsafe relaxation. Range-dependent: the morphology ",
-    "response is slightly stronger in 3-10 uM than full range. This remains descriptive co-response, not proportional ",
-    "coupling, causation, mediation, or direction."), m17, c18, c15, m17)
+  m17 <- clab("Compound_017", mode)
+  closest <- if (!is.na(closest_strong_bid)) clab(closest_strong_bid, mode) else "another compound"
+  claim <- if (isTRUE(mic_closest_strong))
+    sprintf("it is the closest of the QC-passing strong movers (max|a_sd|>=10 on retention-passing doses), reproducing the V1 observation")
+  else sprintf("reproducing the V1 observation - though it is NOT uniquely closest: among the QC-passing strong movers (max|a_sd|>=10 on retention-passing doses) %s is marginally closer", closest)
+  sprintf(paste0("%s sits CLOSE to the common through-origin line; %s. ",
+    "That proximity is driven by (i) a WEAK morphology response - eccentricity dose-slope is small and not ",
+    "significant on the full range (|t|<2), slightly stronger in the 3-10 uM sub-range - and (ii) HIGH LEVERAGE: ",
+    "%s has BY FAR the largest standardized ATeam effect (|a_sd| up to ~60, retention-passing), so its near-flat ",
+    "trajectory partly DEFINES the shallow common line. It is therefore A-dominant / near-threshold, not a confirmed ",
+    "proportional-coupling compound: under strict gates it stays at Level 1 (full and 3-10 uM) and never reaches ",
+    "Level 4 even under unsafe relaxation. This remains descriptive co-response, not proportional coupling, ",
+    "causation, mediation, or direction."), m17, claim, m17)
 }
 interp_doc <- function(mode) {
   m17 <- clab("Compound_017", mode)
@@ -140,18 +170,20 @@ interp_doc <- function(mode) {
     "and slopes are effect-space diagnostics, NOT proportional coupling, causation, mediation, or direction.",
     "",
     "## Common line (context for every compound)",
-    sprintf("- Common through-origin (dashed) line slope **%.3f** (R2=%.2f - weak; no strong shared proportional line).",
-            common, models[dataset == "all_consolidated_full", through_origin_r2]),
+    sprintf("- Common through-origin (dashed) line slope **%.3f**. The PROPORTIONAL (through-origin) fit is weak: centered R2=%.2f (worse than the mean); the raw Pearson r=%.2f is only moderate and is NOT proportional - so there is no strong shared proportional line. Note: `through_origin_r2_uncentered` in the model CSV is R's no-intercept R^2, inflated by distance from the origin - NOT a goodness-of-fit.",
+            common, models[dataset == "all_consolidated_full", through_origin_r2], models[dataset == "all_consolidated_full", pearson]),
     sprintf("- Excluding %s the slope shifts to **%.3f** (a %.3f leverage change): its A-dominant, near-flat trajectory partly defines the shallow line.",
             m17, common_noMIC, common_noMIC - common),
     sprintf("- Windows reaching Level 4 under STRICT gates: **%d** {%s}; only under relaxation: **%d** {%s}.",
             length(L4_strict), if (length(L4_strict)) paste(L4_strict, collapse = ", ") else "none",
             length(L4_relax_only), if (length(L4_relax_only)) paste(L4_relax_only, collapse = ", ") else "none"),
+    sprintf("- Strong-responder tier uses QC-passing leverage (max|a_sd|>=10 on retention-passing doses): {%s}. The boundary is a close call (%s sits near 10.7); note figS01 plots ALL doses, including retention-failing ones.",
+            paste(vapply(strong$blind_compound_id, clab, character(1), mode = mode), collapse = ", "), clab("Compound_011", mode)),
     "",
     sprintf("## Focus compound: %s", m17),
-    sprintf("- Full-range slope **%.3f**; 3-10 uM slope **%.3f**. Strong ATeam decrease (largest |a_sd|, up to ~60) with a WEAK eccentricity response (|t|<2 full range; ln-area weakly significant; 3-10 eccentricity approaches significance).", mic_full, mic_high),
-    sprintf("- Among STRONG responders it is the %s to the dashed line (strong-tier rank %s; overall rank %d/%d), but via high leverage, not proportional coupling.",
-            if (mic_closest_strong) "CLOSEST" else "not the closest", if (length(mic_rank_strong)) as.character(mic_rank_strong) else "NA", mic_rank, nrow(closeness)),
+    sprintf("- Full-range slope **%.3f**; 3-10 uM slope **%.3f**. Strong ATeam decrease (largest |a_sd|, up to ~60, retention-passing) with a WEAK eccentricity response (|t|<2 full range; slightly stronger in the 3-10 uM sub-range).", mic_full, mic_high),
+    sprintf("- Among the QC-passing strong movers it is %s the dashed line (strong-tier rank %s of %d; overall rank %d/%d), and it has by far the largest leverage - so its closeness is a high-leverage effect, not proportional coupling.",
+            if (isTRUE(mic_closest_strong)) "the CLOSEST to" else "close to (not the closest to)", if (length(mic_rank_strong)) as.character(mic_rank_strong) else "NA", nrow(strong), mic_rank, nrow(closeness)),
     "", "**Verdict.** ", mic_verdict(mode),
     "",
     "## All compounds shown in the graphs (ordered by ATeam leverage)",
@@ -187,11 +219,15 @@ report_doc <- function(mode) c(
   sprintf("- %s full AND 3-10 both ran successfully. %s full ran successfully.", clab("Compound_017", mode), clab("Compound_016", mode)),
   "",
   "## Effect-space diagnostics",
-  sprintf("- Common through-origin slope (all consolidated full-range): **%.4f** (R2=%.2f - weak; no strong shared line).",
-          common, models[dataset == "all_consolidated_full", through_origin_r2]),
+  sprintf("- Common through-origin slope (all consolidated full-range): **%.4f**. Proportional (through-origin) fit is weak: centered R2=%.2f (worse than the mean); raw Pearson r=%.2f is moderate but NOT proportional - no strong shared proportional line. (`through_origin_r2_uncentered` in the CSV is R's inflated no-intercept R^2, NOT a goodness-of-fit.)",
+          common, models[dataset == "all_consolidated_full", through_origin_r2], models[dataset == "all_consolidated_full", pearson]),
   sprintf("- %s full slope: **%.4f**; 3-10 slope: **%.4f** (both flat).", clab("Compound_017", mode), mic_full, mic_high),
-  sprintf("- Is %s close to the dashed line? Among STRONG responders (|a_sd|>=10) it is the **%s** (rank %s of the strong movers; overall rank %d/%d) - closer than %s / %s. Its morphology response is weak and its ATeam leverage is largest, so it partly defines the shallow line (see `expanded_effect_space_distance_to_common_line.csv`).",
-          clab("Compound_017", mode), if (mic_closest_strong) "CLOSEST" else "not the closest", if (length(mic_rank_strong)) as.character(mic_rank_strong) else "NA", mic_rank, nrow(closeness), clab("Compound_018", mode), clab("Compound_015", mode)),
+  sprintf("- Is %s close to the dashed line? Strong tier is defined on QC-passing leverage (max|a_sd|>=10 on retention-passing doses): {%s}. %s is %s (strong-tier rank %s of %d; overall rank %d/%d). It has by far the largest leverage and a weak morphology response, so it partly defines the shallow line via leverage (see `expanded_effect_space_distance_to_common_line.csv`).",
+          clab("Compound_017", mode), paste(vapply(strong$blind_compound_id, clab, character(1), mode = mode), collapse = ", "),
+          clab("Compound_017", mode), if (isTRUE(mic_closest_strong)) "the CLOSEST" else sprintf("close but NOT the closest (%s is)", clab(closest_strong_bid, mode)),
+          if (length(mic_rank_strong)) as.character(mic_rank_strong) else "NA", nrow(strong), mic_rank, nrow(closeness)),
+  sprintf("- Note: %s's all-dose leverage (%.1f) collapses to %.1f on QC-passing doses (its high doses fail the 0.60 retention gate), so it is NOT counted in the strong tier despite its large excursion in figS01.",
+          clab("Compound_015", mode), cmet[blind_compound_id == "Compound_015", lev_a], cmet[blind_compound_id == "Compound_015", leverage_qc]),
   sprintf("- %s: strong ATeam decrease with a weak eccentricity response (A-dominant / near-threshold); morphology is slightly stronger in 3-10 uM than full range.", clab("Compound_017", mode)),
   "",
   "## Strict-gate outcomes across expanded windows",

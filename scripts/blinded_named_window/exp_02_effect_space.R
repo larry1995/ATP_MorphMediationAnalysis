@@ -38,6 +38,10 @@ allw <- rbindlist(wl, fill = TRUE)
 allw <- merge(allw, ref, by = "plate_id")
 
 z <- function(x, r, s) (x - r) / s
+# PER-ROW exclusion reason (vectorized). NOTE: the shared paste_reasons() collapses its vector args to a
+# single scalar (unlist->unique->paste), which recycled ONE constant string onto every excluded row; this
+# builds each row's own reasons from the applicable non-empty tokens. Shared paste_reasons() is left as-is.
+row_reasons <- function(...) { m <- cbind(...); apply(m, 1L, function(r) paste(r[nzchar(r)], collapse = "; ")) }
 # ============ (A) LEVEL effect space ============
 A_rows <- allw[, .(
   compound_display = blind_compound_id[1], compound_key = blind_compound_id[1], blind_compound_id = blind_compound_id[1],
@@ -50,7 +54,7 @@ A_rows <- allw[, .(
 ), by = .(window_label, window_type, dose_uM, plate_id, include_main)]
 A_rows[, include_primary := include_main & is.finite(a_sd) & is.finite(ecc_sd) & retention_mean >= RETENTION_MIN]
 A_rows[, exclusion_reason := fifelse(include_primary, "",
-  paste_reasons(fifelse(!include_main, "not_full_range_window", ""),
+  row_reasons(fifelse(!include_main, "not_full_range_window", ""),
                 fifelse(!(is.finite(a_sd) & is.finite(ecc_sd)), "effect_not_estimable", ""),
                 fifelse(retention_mean < RETENTION_MIN, "retention_below_0.60", "")))]
 A_rows[, include_main := NULL]
@@ -73,7 +77,7 @@ B_rows <- allw[, .(
 ), by = .(window_label, window_type, dose_uM, plate_id, include_main)]
 B_rows[, include_primary := include_main & is.finite(a_spread_sd) & is.finite(m_spread_sd) & retention_mean >= RETENTION_MIN]
 B_rows[, exclusion_reason := fifelse(include_primary, "",
-  paste_reasons(fifelse(!include_main, "not_full_range_window", ""),
+  row_reasons(fifelse(!include_main, "not_full_range_window", ""),
                 fifelse(!(is.finite(a_spread_sd) & is.finite(m_spread_sd)), "spread_effect_not_estimable", ""),
                 fifelse(retention_mean < RETENTION_MIN, "retention_below_0.60", "")))]
 B_rows[, include_main := NULL]
@@ -93,7 +97,7 @@ C_rows <- allw[, .(
 ), by = .(window_label, window_type, dose_uM, plate_id, include_main)]
 C_rows[, include_primary := include_main & is.finite(a_sd) & is.finite(entropy_sd) & retention_mean >= RETENTION_MIN]
 C_rows[, exclusion_reason := fifelse(include_primary, "",
-  paste_reasons(fifelse(!include_main, "not_full_range_window", ""),
+  row_reasons(fifelse(!include_main, "not_full_range_window", ""),
                 fifelse(!(is.finite(a_sd) & is.finite(entropy_sd)), "effect_not_estimable", ""),
                 fifelse(retention_mean < RETENTION_MIN, "retention_below_0.60", "")))]
 C_rows[, include_main := NULL]

@@ -65,8 +65,10 @@ cat(sprintf("[exp_04] figS01 line-order GATE PASS: %d segments across %d compoun
 BASE <- theme_bw(base_size = 12) + theme(plot.title = element_text(face = "bold", size = 13),
   plot.caption = element_text(hjust = 0, size = 8.5, colour = "grey30"), panel.grid.minor = element_blank(),
   strip.background = element_rect(fill = "grey92"), legend.text = element_text(size = 8))
-CAP <- "ATeam = reporter signal (a mathematical quantity, never given an ATP up/down interpretation). Descriptive co-response only; not causal mediation or direction."
-CAP_LINE <- "Dashed line = common through-origin descriptive fit; alignment is a proportionality diagnostic, not evidence of mediation or direction."
+# wrap long subtitle/caption strings so they never overflow the canvas and clip mid-word (M5 fix)
+wrapL <- function(s, w = 110) paste(strwrap(s, width = w), collapse = "\n")
+CAP <- wrapL("ATeam = reporter signal (a mathematical quantity, never given an ATP up/down interpretation). Descriptive co-response only; not causal mediation or direction.")
+CAP_LINE <- wrapL("Dashed line = common through-origin descriptive fit; alignment is a proportionality diagnostic, not evidence of mediation or direction.")
 
 # blinded id -> display label per mode
 disp_map <- function(mode) {
@@ -109,8 +111,8 @@ make_figs <- function(mode, figdir) {
     seg <- copy(SEG_FULL)[, compound := lab(blind_compound_id)]
     ends <- da[, .SD[which.max(dose_uM_num)], by = line_group_id]  # top-dose endpoint per compound for the name label
     m17lab <- lab("Compound_017")
-    cap01 <- paste("Lines connect points in increasing concentration within each compound; they are dose-order guides in effect-space, not fitted dose-response curves.",
-                   CAP_LINE, "The dashed line is a descriptive common through-origin fit and does not establish mediation, direction, or mechanism.", CAP, sep = "\n")
+    cap01 <- paste(wrapL("Lines connect points in increasing concentration within each compound; they are dose-order guides in effect-space, not fitted dose-response curves."),
+                   CAP_LINE, wrapL("The dashed line is a descriptive common through-origin fit and does not establish mediation, direction, or mechanism."), CAP, sep = "\n")
     axx <- "standardized ATeam reporter effect vs DMSO (a_sd)"; ayy <- "standardized eccentricity effect vs DMSO (ecc_sd)"
     base01 <- function(with_lines) {
       g <- ggplot(da, aes(a_sd, ecc_sd, colour = compound)) +
@@ -133,19 +135,19 @@ make_figs <- function(mode, figdir) {
 
     # (1) primary: dose-ordered guide lines + compound endpoint labels
     sf(endlab(base01(TRUE)) + labs(title = "figS01 — expanded full-range effect-space: ATeam vs morphology",
-        subtitle = sprintf("Point = compound x dose vs matched DMSO; lines = ascending-dose guides. Common slope = %.3f; excl. %s = %.3f (leverage).", common_slope, m17lab, common_noMIC)),
+        subtitle = wrapL(sprintf("Point = compound x dose vs matched DMSO; lines = ascending-dose guides. Common slope = %.3f; excl. %s = %.3f (leverage).", common_slope, m17lab, common_noMIC))),
        "figS01_expanded_effect_space_full_range_ATeam_vs_morphology", 11, 7.5)
     # (2) all doses labelled
     sf(endlab(doselab(base01(TRUE), da)) + labs(title = "figS01 — expanded full-range effect-space (all dose labels)",
-        subtitle = sprintf("Dose (uM) labelled at every point; lines = ascending-dose guides. Common slope = %.3f.", common_slope)),
+        subtitle = wrapL(sprintf("Dose (uM) labelled at every point; lines = ascending-dose guides. Common slope = %.3f.", common_slope))),
        "figS01_expanded_effect_space_full_range_ATeam_vs_morphology_dose_labels_all", 12, 8)
     # (3) key compounds only (MIC + main spread movers) dose-labelled
     sf(endlab(doselab(base01(TRUE), da[blind_compound_id %in% key_ids])) + labs(title = "figS01 — expanded full-range effect-space (key compounds dose-labelled)",
-        subtitle = sprintf("Dose (uM) labelled for %s + main spread movers; lines = ascending-dose guides.", m17lab)),
+        subtitle = wrapL(sprintf("Dose (uM) labelled for %s + main spread movers; lines = ascending-dose guides.", m17lab))),
        "figS01_expanded_effect_space_full_range_ATeam_vs_morphology_dose_labels_key", 11, 7.5)
     # (4) no-line version: points + dose labels only (for when the guide lines still read as busy)
     sf(endlab(doselab(base01(FALSE), da)) + labs(title = "figS01 — expanded full-range effect-space (no trajectory lines)",
-        subtitle = "Points + dose (uM) labels only; dashed common through-origin fit shown for reference."),
+        subtitle = wrapL("Points + dose (uM) labels only; dashed common through-origin fit shown for reference.")),
        "figS01_expanded_effect_space_full_range_ATeam_vs_morphology_no_lines_dose_labels", 12, 8)
   }, error = function(e) bad <<- c(bad, paste("figS01:", conditionMessage(e))))
 
@@ -174,7 +176,7 @@ make_figs <- function(mode, figdir) {
       scale_linetype_manual(values = ltv, name = "descriptive slope") +
       scale_colour_manual(values = c("3-10 uM (high)" = "#d95f02", "below 3 uM" = "grey50"), name = "segment") +
       labs(title = sprintf("figS02 — %s full vs high-range effect-space", c17),
-           subtitle = sprintf("%s local slope: full=%.3f, 3-10=%.3f | common line=%.3f, but %.3f excluding %s (leverage)", c17, mfull, mhigh, common_slope, common_noMIC, c17),
+           subtitle = wrapL(sprintf("%s local slope: full=%.3f, 3-10=%.3f | common line=%.3f, but %.3f excluding %s (leverage)", c17, mfull, mhigh, common_slope, common_noMIC, c17)),
            x = "standardized ATeam reporter effect vs DMSO (a_sd)", y = "standardized eccentricity effect vs DMSO (ecc_sd)",
            size = "dose (uM)", caption = paste(CAP_LINE, CAP, sep = "\n")) + BASE
     sf(p, "figS02_Compound_017_full_vs_high_range_effect_space", 9, 6)
@@ -193,7 +195,7 @@ make_figs <- function(mode, figdir) {
       geom_point(data = g[ratio_reportable == TRUE], aes(shape = window_type, fill = compound), size = 3.4, stroke = 1.1) +  # filled = reportable
       scale_shape_manual(values = c(full = 21, low = 24, high = 22), name = "window") + guides(fill = "none") +
       labs(title = "figS03 — expanded window slope-space (full / low / high)",
-           subtitle = sprintf("x = local ATeam slope b_A; y = local eccentricity slope b_M. Open = slope ratio withheld; filled = strict-gate reportable (n reportable = %d).", n_rep),
+           subtitle = wrapL(sprintf("x = local ATeam slope b_A; y = local eccentricity slope b_M. Open = slope ratio withheld; filled = strict-gate reportable (n reportable = %d).", n_rep)),
            x = "local ATeam reporter slope  b_A", y = "local eccentricity slope  b_M", caption = CAP) + BASE
     if (has_repel) p <- p + ggrepel::geom_text_repel(aes(label = keylab), size = 2.6, seed = SEED, max.overlaps = 40, show.legend = FALSE, na.rm = TRUE)
     sf(p, "figS03_expanded_window_slope_space_full_vs_high", 10, 6.5)

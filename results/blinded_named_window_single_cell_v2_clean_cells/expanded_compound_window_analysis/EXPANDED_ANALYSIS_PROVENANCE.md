@@ -14,11 +14,11 @@ reproduce/verify: check out the code whose script hashes match, run `exp_run_all
 ## Pipeline script MD5 hashes (content-addressed code provenance)
 - scripts/blinded_named_window/_exp_common.R: `ccf5a9eb01da6754ad46c588b654e62e`
 - scripts/blinded_named_window/exp_01_manifest_and_availability.R: `72ccb291bcfc7fccf714feb8927ef96d`
-- scripts/blinded_named_window/exp_02_effect_space.R: `8b7d733a1e720c2fbf36883d94683399`
-- scripts/blinded_named_window/exp_03_models.R: `72a799f718e8a85c37f202b3bf825bdf`
-- scripts/blinded_named_window/exp_04_figures.R: `c012cf6c9fc97664a1f0b19cd936d323`
+- scripts/blinded_named_window/exp_02_effect_space.R: `8b5a7cf0a17dc612acf33bdda26570fd`
+- scripts/blinded_named_window/exp_03_models.R: `57106332fa4da5367a8386620e522040`
+- scripts/blinded_named_window/exp_04_figures.R: `2460535bed48588dc65f48c7cbda404d`
 - scripts/blinded_named_window/exp_05_qc_figures.R: `e403a111752772f4fc6d9faaf9a6c298`
-- scripts/blinded_named_window/exp_06_internal_report_verify.R: `e0b916cd44c43d87b3dd8afd89a57e40`
+- scripts/blinded_named_window/exp_06_internal_report_verify.R: `103144397e04cc21896cd1a3ed5fb3aa`
 - scripts/blinded_named_window/exp_07_build_update_v2.R: `a9f3c7a723000a6fca0195226fb7e334`
 - scripts/blinded_named_window/exp_run_all.R: `014a220efa8610dffb9b2f219852bb6e`
 

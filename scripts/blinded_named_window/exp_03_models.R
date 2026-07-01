@@ -23,13 +23,21 @@ fit_block <- function(d, label) {
   d <- d[is.finite(a_sd) & is.finite(ecc_sd)]
   n <- nrow(d)
   out <- data.table(dataset = label, n_points = n,
-                    through_origin_slope = NA_real_, through_origin_se = NA_real_, through_origin_p = NA_real_, through_origin_r2 = NA_real_,
+                    through_origin_slope = NA_real_, through_origin_se = NA_real_, through_origin_p = NA_real_,
+                    through_origin_r2_uncentered = NA_real_, through_origin_r2 = NA_real_,
                     free_intercept = NA_real_, free_slope = NA_real_, free_slope_p = NA_real_,
                     pearson = NA_real_, spearman = NA_real_)
   if (n >= 3L && sd(d$a_sd) > 0) {
     f0 <- lm(ecc_sd ~ 0 + a_sd, data = d); s0 <- summary(f0)
     out$through_origin_slope <- coef(f0)[["a_sd"]]; out$through_origin_se <- s0$coefficients["a_sd","Std. Error"]
-    out$through_origin_p <- s0$coefficients["a_sd","Pr(>|t|)"]; out$through_origin_r2 <- s0$r.squared
+    out$through_origin_p <- s0$coefficients["a_sd","Pr(>|t|)"]
+    # s0$r.squared is R's UNCENTERED no-intercept R^2 (inflated by distance from the origin; NOT a
+    # goodness-of-fit). Keep it, but ALSO report the honest MEAN-CENTERED R^2 (can be negative) as
+    # `through_origin_r2`, so downstream prose reports a real fit metric rather than the inflated one.
+    out$through_origin_r2_uncentered <- s0$r.squared
+    ss_res <- sum((d$ecc_sd - coef(f0)[["a_sd"]] * d$a_sd)^2)
+    ss_tot <- sum((d$ecc_sd - mean(d$ecc_sd))^2)
+    out$through_origin_r2 <- if (ss_tot > 0) 1 - ss_res / ss_tot else NA_real_
     f1 <- lm(ecc_sd ~ a_sd, data = d); s1 <- summary(f1)
     out$free_intercept <- coef(f1)[["(Intercept)"]]; out$free_slope <- coef(f1)[["a_sd"]]
     out$free_slope_p <- if ("a_sd" %in% rownames(s1$coefficients)) s1$coefficients["a_sd","Pr(>|t|)"] else NA_real_
