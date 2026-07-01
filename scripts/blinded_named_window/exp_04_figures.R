@@ -75,6 +75,10 @@ disp_map <- function(mode) {
 
 make_figs <- function(mode, figdir) {
   dm <- disp_map(mode); lab <- function(bid) dm$label[match(bid, dm$blind_compound_id)]
+  # start CLEAN: delete any prior/stray figure files so the figure set is exactly what THIS run emits.
+  # Prevents renamed-output orphans and external scratch (e.g. CROP_*) from lingering, which would make
+  # the provenance inventory + PNG/SVG pairing non-clean-run-deterministic. (exp_05 adds figS07/08 after.)
+  unlink(list.files(figdir, pattern = "\\.(png|svg)$", full.names = TRUE))
   ok <- c(); bad <- c()
   sf <- function(p, name, w = 9, h = 6) tryCatch({
     ggsave(file.path(figdir, paste0(name, ".png")), p, width = w, height = h, dpi = 300, bg = "white")

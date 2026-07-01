@@ -305,7 +305,12 @@ inh <- tryCatch(tools::md5sum(c(INPUT_WELL_FILE, INPUT_OBJECT_FILE, INPUT_CATEGO
 pipe_scripts <- sort(list.files(sd, pattern = "^(_exp_common|exp_[0-9]{2}_.*|exp_run_all)\\.R$", full.names = TRUE))
 script_md5 <- tryCatch(tools::md5sum(pipe_scripts), error = function(e) setNames(rep("unavailable", length(pipe_scripts)), pipe_scripts))
 script_rel <- sub(paste0(ROOT, "/"), "", pipe_scripts)
-pub_inv <- setdiff(sort(sub(paste0(EXP_OUT, "/"), "", list.files(EXP_OUT, recursive = TRUE, full.names = TRUE))), "EXPANDED_ANALYSIS_PROVENANCE.md")
+# Exclude the two META files that are written AT/AFTER this scan (this provenance itself, and the
+# verifier's FINAL_CHECKS at the very end). On a CLEAN run neither exists yet when we scan here, but on
+# a rerun they linger from the prior run - so listing them would make the inventory depend on run history.
+# Excluding both makes the inventory contain exactly the files written before this point => clean-run deterministic.
+INV_META_EXCLUDE <- c("EXPANDED_ANALYSIS_PROVENANCE.md", "EXPANDED_FINAL_CHECKS.md")
+pub_inv <- setdiff(sort(sub(paste0(EXP_OUT, "/"), "", list.files(EXP_OUT, recursive = TRUE, full.names = TRUE))), INV_META_EXCLUDE)
 prov <- c(
   "# Expanded Analysis - Provenance",
   "",
@@ -323,7 +328,7 @@ prov <- c(
   "## Pipeline script MD5 hashes (content-addressed code provenance)",
   sprintf("- %s: `%s`", script_rel, script_md5[pipe_scripts]),
   "",
-  "## Generated public file inventory (this provenance file excluded)",
+  "## Generated public file inventory (deterministic; provenance + FINAL_CHECKS meta-files excluded)",
   paste0("- ", pub_inv),
   "",
   "## Deviations from the requested compound/window set",

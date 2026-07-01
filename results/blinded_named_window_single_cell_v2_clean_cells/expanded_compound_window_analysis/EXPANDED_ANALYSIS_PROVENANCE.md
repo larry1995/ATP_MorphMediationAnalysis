@@ -16,13 +16,13 @@ reproduce/verify: check out the code whose script hashes match, run `exp_run_all
 - scripts/blinded_named_window/exp_01_manifest_and_availability.R: `72ccb291bcfc7fccf714feb8927ef96d`
 - scripts/blinded_named_window/exp_02_effect_space.R: `8b7d733a1e720c2fbf36883d94683399`
 - scripts/blinded_named_window/exp_03_models.R: `72a799f718e8a85c37f202b3bf825bdf`
-- scripts/blinded_named_window/exp_04_figures.R: `2771618bebfdc50f17e8494a06eccd6b`
+- scripts/blinded_named_window/exp_04_figures.R: `c012cf6c9fc97664a1f0b19cd936d323`
 - scripts/blinded_named_window/exp_05_qc_figures.R: `e403a111752772f4fc6d9faaf9a6c298`
-- scripts/blinded_named_window/exp_06_internal_report_verify.R: `0222b72edcafcfe3b41f8bacc683385e`
+- scripts/blinded_named_window/exp_06_internal_report_verify.R: `62dd801491e5f5d8c80d729265a15ae9`
 - scripts/blinded_named_window/exp_07_build_update_v2.R: `a9f3c7a723000a6fca0195226fb7e334`
 - scripts/blinded_named_window/exp_run_all.R: `014a220efa8610dffb9b2f219852bb6e`
 
-## Generated public file inventory (this provenance file excluded)
+## Generated public file inventory (deterministic; provenance + FINAL_CHECKS meta-files excluded)
 - EXPANDED_Compound_017_INTERPRETATION.md
 - expanded_compound_dose_availability.csv
 - expanded_compound_name_resolution.csv
@@ -34,7 +34,6 @@ reproduce/verify: check out the code whose script hashes match, run `exp_run_all
 - expanded_effect_space_model_summary.csv
 - expanded_effect_space_ratio_summary.csv
 - expanded_effect_space_window_slope_summary.csv
-- EXPANDED_FINAL_CHECKS.md
 - expanded_QC_relaxation_ladder.csv
 - expanded_window_local_slopes_and_gates.csv
 - expanded_window_manifest.csv

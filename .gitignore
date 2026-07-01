@@ -91,3 +91,8 @@ Thumbs.db
 *.tmp
 *.temp
 tmp/
+
+# Agent/review scratch artifacts (e.g. cropped figures written into result dirs) - never track
+CROP_*
+*_crop.*
+*_cropped.*
