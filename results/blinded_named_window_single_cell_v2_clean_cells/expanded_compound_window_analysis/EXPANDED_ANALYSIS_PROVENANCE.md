@@ -19,8 +19,9 @@ reproduce/verify: check out the code whose script hashes match, run `exp_run_all
 - scripts/blinded_named_window/exp_04_figures.R: `d9f7baeb881a82d4cea6bf9a33d50399`
 - scripts/blinded_named_window/exp_05_qc_figures.R: `afa27f6495892d8f503d48363927499e`
 - scripts/blinded_named_window/exp_06_internal_report_verify.R: `9bc306214d31725ebdb927e4f5daacdc`
-- scripts/blinded_named_window/exp_07_build_update_v2.R: `a9f3c7a723000a6fca0195226fb7e334`
-- scripts/blinded_named_window/exp_run_all.R: `014a220efa8610dffb9b2f219852bb6e`
+- scripts/blinded_named_window/exp_07_build_update_v2.R: `6dedcc5bf518e0ced0d68c622dca61ac`
+- scripts/blinded_named_window/exp_08_relaxation_and_dotplots.R: `1ba4dba54f8d8301e22605013ca6993a`
+- scripts/blinded_named_window/exp_run_all.R: `58a3ecb9c91c199e16f368370b4b481b`
 
 ## Generated public file inventory (deterministic; provenance + FINAL_CHECKS meta-files excluded)
 - EXPANDED_Compound_017_INTERPRETATION.md
@@ -34,8 +35,11 @@ reproduce/verify: check out the code whose script hashes match, run `exp_run_all
 - expanded_effect_space_model_summary.csv
 - expanded_effect_space_ratio_summary.csv
 - expanded_effect_space_window_slope_summary.csv
+- expanded_limiting_gate_summary.csv
+- expanded_moderate_relaxation_defensibility.csv
 - expanded_QC_relaxation_definitions.csv
 - expanded_QC_relaxation_ladder.csv
+- expanded_qc_relaxation_thresholds.csv
 - expanded_window_local_slopes_and_gates.csv
 - expanded_window_manifest.csv
 - EXPANDED_WORK_REPORT.md
@@ -63,6 +67,14 @@ reproduce/verify: check out the code whose script hashes match, run `exp_run_all
 - figures/figS07_expanded_window_QC_gate_matrix.svg
 - figures/figS08_expanded_QC_relaxation_ladder.png
 - figures/figS08_expanded_QC_relaxation_ladder.svg
+- figures/figS09_evidence_level_dotplot_by_relaxation.png
+- figures/figS09_evidence_level_dotplot_by_relaxation.svg
+- figures/figS10_gate_evidence_dotplot.png
+- figures/figS10_gate_evidence_dotplot.svg
+- figures/figS11_limiting_gate_dotplot.png
+- figures/figS11_limiting_gate_dotplot.svg
+- MODERATE_RELAXATION_DEFENSIBILITY.md
+- QC_RELAXATION_EXPLANATION.md
 - README.md
 
 ## Deviations from the requested compound/window set

@@ -57,6 +57,11 @@ if (file.exists(file.path(EXP_INTERNAL, "EXPANDED_WORK_REPORT_UNBLINDED.md")))
 dir.create(file.path(BUNDLE, "docs"), showWarnings = FALSE, recursive = TRUE)
 .interp <- list.files(EXP_INTERNAL, pattern = "^EXPANDED_.*_INTERPRETATION\\.md$", full.names = TRUE)
 if (length(.interp)) put_text(.interp[1], file.path(BUNDLE, "docs"), "EXPANDED_ALL_COMPOUND_INTERPRETATIONS.md")
+# extension docs (QC relaxation, moderate-relaxation defensibility, endpoint families, QA) -> update_v2/docs/
+EXT_DOCS <- c("QC_RELAXATION_EXPLANATION.md", "MODERATE_RELAXATION_DEFENSIBILITY.md",
+              "INTRAMITO_THICKNESS_COLUMN_DISCOVERY.md", "ENDPOINT_FAMILY_COMPARISON_SUMMARY.md",
+              "QC_RELAXATION_AND_ENDPOINT_EXTENSION_QA.md")
+for (.d in EXT_DOCS) { .s <- file.path(EXP_INTERNAL, .d); if (file.exists(.s)) put_text(.s, file.path(BUNDLE, "docs"), .d) }
 if (file.exists(file.path(EXP_OUT, "EXPANDED_ANALYSIS_PROVENANCE.md")))
   put_text(file.path(EXP_OUT, "EXPANDED_ANALYSIS_PROVENANCE.md"), BUNDLE, "EXPANDED_ANALYSIS_PROVENANCE.md")
 if (file.exists(file.path(ROOT, "docs", "ATeam_morphology_analysis_glossary_v2.md")))
