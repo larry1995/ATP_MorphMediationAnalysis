@@ -23,6 +23,38 @@ common_slope <- models[dataset == "all_consolidated_full", through_origin_slope]
 .fullpts_noMIC <- lvl[window_type == "full" & blind_compound_id != "Compound_017", .(a_sd = mean(a_sd), ecc_sd = mean(ecc_sd)), by = .(blind_compound_id, dose_uM)]
 common_noMIC <- tryCatch(coef(lm(ecc_sd ~ 0 + a_sd, .fullpts_noMIC))[["a_sd"]], error = function(e) NA_real_)
 
+# ==== figS01 dose-ordered trajectory geometry + HARD line-order GATE ====
+# Built ONCE here, OUTSIDE any figure-level tryCatch, so a non-ascending ordering HALTS the whole
+# pipeline (non-zero exit) instead of being swallowed by a per-figure error handler. figS01 then
+# draws these exact audited segments (mode only adds the colour label), so the plotted lines can
+# never disagree with what was audited.
+DA_FULL <- lvl[window_type == "full", .(a_sd = mean(a_sd), ecc_sd = mean(ecc_sd), retention = mean(retention_mean)),
+               by = .(blind_compound_id, window_label, dose_uM)]
+DA_FULL[, `:=`(dose_uM_num = as.numeric(dose_uM), line_group_id = interaction(blind_compound_id, window_label, drop = TRUE))]
+setorder(DA_FULL, line_group_id, dose_uM_num)                    # explicit ASCENDING numeric-dose order per compound-window
+SEG_FULL <- copy(DA_FULL)
+SEG_FULL[, `:=`(xend = shift(a_sd, type = "lead"), yend = shift(ecc_sd, type = "lead"),
+                dose_from = dose_uM_num, dose_to = shift(dose_uM_num, type = "lead")), by = line_group_id]
+SEG_FULL <- SEG_FULL[is.finite(xend) & is.finite(yend)]
+# Audit the ACTUAL drawn segments (not the construction): within each compound-window they must form a
+# strictly-ASCENDING, CONTIGUOUS dose chain, and each segment's endpoint (xend,yend) must equal the data
+# point at dose_to. This catches non-ascending order, a skipped/duplicated dose, and mis-joined endpoints.
+gate_line_order <- function(seg, pts) {
+  s <- copy(seg); setorder(s, line_group_id, dose_from)
+  s[, next_from := shift(dose_from, type = "lead"), by = line_group_id]
+  pt <- pts[, .(line_group_id, dose_to = dose_uM_num, px = a_sd, py = ecc_sd)]   # independent point lookup
+  s <- merge(s, pt, by = c("line_group_id", "dose_to"), all.x = TRUE)
+  bad_asc   <- s[!(dose_to > dose_from)]                                          # not strictly increasing
+  bad_chain <- s[!is.na(next_from) & dose_to != next_from]                        # gap / reversal in the chain
+  bad_xy    <- s[is.na(px) | abs(xend - px) > 1e-9 | abs(yend - py) > 1e-9]       # endpoint != next-dose point
+  list(n = nrow(bad_asc) + nrow(bad_chain) + nrow(bad_xy),
+       msg = sprintf("%d non-ascending, %d non-contiguous, %d mis-joined endpoint(s)", nrow(bad_asc), nrow(bad_chain), nrow(bad_xy)))
+}
+.gate <- gate_line_order(SEG_FULL, DA_FULL)
+if (.gate$n) stop(sprintf("figS01 LINE-ORDER GATE FAILED (%s) - refusing to emit figS01.", .gate$msg), call. = FALSE)
+cat(sprintf("[exp_04] figS01 line-order GATE PASS: %d segments across %d compound-window trajectories form strictly-ascending contiguous dose chains\n",
+            nrow(SEG_FULL), uniqueN(SEG_FULL$line_group_id)))
+
 BASE <- theme_bw(base_size = 12) + theme(plot.title = element_text(face = "bold", size = 13),
   plot.caption = element_text(hjust = 0, size = 8.5, colour = "grey30"), panel.grid.minor = element_blank(),
   strip.background = element_rect(fill = "grey92"), legend.text = element_text(size = 8))
@@ -59,25 +91,11 @@ make_figs <- function(mode, figdir) {
     sf(p, "figS00_expanded_compound_window_inclusion_map", 9, 7)
   }, error = function(e) bad <<- c(bad, paste("figS00:", conditionMessage(e))))
 
-  # ---- figS01 full-range effect-space (dose-ORDERED trajectories via explicit segment table) ----
+  # ---- figS01 full-range effect-space (draws the pre-audited dose-ordered segment table) ----
   tryCatch({
-    d <- lvl[window_type == "full"]
-    da <- d[, .(a_sd = mean(a_sd), ecc_sd = mean(ecc_sd), retention = mean(retention_mean)), by = .(blind_compound_id, window_label, dose_uM)]
-    da[, `:=`(compound = lab(blind_compound_id), dose_uM_num = as.numeric(dose_uM))]
-    # group per compound x FULL window (never compound-only, so a line can never cross windows)
-    da[, line_group_id := interaction(blind_compound_id, window_label, drop = TRUE)]
-    setorder(da, line_group_id, dose_uM_num)                       # explicit ASCENDING numeric-dose order
-    # Explicit dose-ordered SEGMENT table: each row joins dose k -> dose k+1 within one group. This is
-    # immune to any hidden ggplot x/y reordering (we do NOT rely on geom_line/geom_path row inference).
-    seg <- copy(da)
-    seg[, `:=`(xend = shift(a_sd, type = "lead"), yend = shift(ecc_sd, type = "lead"),
-               dose_from = dose_uM_num, dose_to = shift(dose_uM_num, type = "lead")), by = line_group_id]
-    seg <- seg[is.finite(xend) & is.finite(yend)]
-    # LINE-ORDER AUDIT: every segment MUST go from a lower to a strictly higher dose within its group.
-    nbad <- nrow(seg[!(dose_to > dose_from)])
-    if (nbad) stop(sprintf("figS01 line-order audit FAILED: %d non-ascending segment(s)", nbad))
-    if (mode == "public") cat(sprintf("[exp_04] figS01 line-order audit PASS: %d dose-ordered segments across %d compound-window trajectories (all strictly ascending)\n",
-                                       nrow(seg), uniqueN(seg$line_group_id)))
+    # reuse the geometry audited by the top-level HARD line-order GATE; mode only adds the colour label.
+    da  <- copy(DA_FULL)[,  compound := lab(blind_compound_id)]
+    seg <- copy(SEG_FULL)[, compound := lab(blind_compound_id)]
     ends <- da[, .SD[which.max(dose_uM_num)], by = line_group_id]  # top-dose endpoint per compound for the name label
     m17lab <- lab("Compound_017")
     cap01 <- paste("Lines connect points in increasing concentration within each compound; they are dose-order guides in effect-space, not fitted dose-response curves.",

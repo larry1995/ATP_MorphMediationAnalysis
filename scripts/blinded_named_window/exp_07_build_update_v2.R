@@ -53,7 +53,10 @@ for (f in int_csv) put_text(f, file.path(BUNDLE, "tables"))
 # ---- 3. docs (fully unblinded; clean dest names) ----
 if (file.exists(file.path(EXP_INTERNAL, "EXPANDED_WORK_REPORT_UNBLINDED.md")))
   put_text(file.path(EXP_INTERNAL, "EXPANDED_WORK_REPORT_UNBLINDED.md"), BUNDLE, "EXPANDED_WORK_REPORT.md")
-for (f in list.files(EXP_INTERNAL, pattern = "^EXPANDED_.*_INTERPRETATION\\.md$", full.names = TRUE)) put_text(f, BUNDLE)
+# all-compound interpretation -> update_v2/docs/ under a stable, descriptive (name-free) filename
+dir.create(file.path(BUNDLE, "docs"), showWarnings = FALSE, recursive = TRUE)
+.interp <- list.files(EXP_INTERNAL, pattern = "^EXPANDED_.*_INTERPRETATION\\.md$", full.names = TRUE)
+if (length(.interp)) put_text(.interp[1], file.path(BUNDLE, "docs"), "EXPANDED_ALL_COMPOUND_INTERPRETATIONS.md")
 if (file.exists(file.path(EXP_OUT, "EXPANDED_ANALYSIS_PROVENANCE.md")))
   put_text(file.path(EXP_OUT, "EXPANDED_ANALYSIS_PROVENANCE.md"), BUNDLE, "EXPANDED_ANALYSIS_PROVENANCE.md")
 if (file.exists(file.path(ROOT, "docs", "ATeam_morphology_analysis_glossary_v2.md")))
@@ -94,7 +97,8 @@ readme <- c("# update_v2 - v2 expanded compound/window bundle (UNBLINDED - real 
   "", "## Contents",
   sprintf("- `figures/` : figS00-figS08 (PNG 300dpi + SVG), real-name labels (%d pairs).", length(int_figs) %/% 2L),
   sprintf("- `tables/`  : %d real-name analysis CSVs (manifest, dose availability, effect-space, models, gates, ladder).", length(int_csv)),
-  "- `*.md`     : work report, focus-compound interpretation, provenance, glossary, figure guide.",
+  "- `*.md`     : work report, provenance, glossary, figure guide.",
+  "- `docs/EXPANDED_ALL_COMPOUND_INTERPRETATIONS.md` : per-compound effect-space interpretation for every compound shown.",
   "", sprintf("## Consolidated set (%d windows; source of truth `tables/`)", man_n),
   if (man_n && "compound_display" %in% names(man_int)) paste0("- ", man_int[, paste(sort(unique(compound_display)), collapse = ", ")]) else "- (see tables/)",
   "", "Posture: descriptive co-response only; not causal mediation or direction; entropy uses Winsorized mean only.")

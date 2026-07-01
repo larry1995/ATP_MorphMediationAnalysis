@@ -1,7 +1,7 @@
 # Expanded Analysis - Provenance
 
-- Git commit (HEAD): `e3ac5be8fef92e1e0ec53d9443d2ece7053f39be`  (working tree has uncommitted expanded-analysis files)
-- Run timestamp: 2026-07-01 14:00:59 PDT  (provenance only; the data CSV outputs are deterministic and timestamp-free)
+- Git commit (HEAD): `ff907cdfde598f5d8967b5eb393a72802f337aa8`  (working tree has uncommitted expanded-analysis files)
+- Run timestamp: 2026-07-01 14:11:07 PDT  (provenance only; the data CSV outputs are deterministic and timestamp-free)
 - Feature profile: `v2_clean_cells_winsorized_mean_variance_entropy`
 
 ## Input file MD5 hashes
