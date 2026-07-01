@@ -1,5 +1,23 @@
 # QC relaxation - what it does and how to read it
 
+## Moderate relaxation - per-gate classification (unchanged / threshold-relaxed / tolerance-relaxed / dropped / structural-always-retained)
+
+| gate | at MODERATE relaxation | dropped entirely? |
+|---|---|---|
+| A response (|t_A|>=2) | unchanged | no |
+| morphology response (|t_M|>=2) | unchanged | no |
+| retention | threshold-relaxed (min retention 0.60 -> 0.40) | no |
+| denominator strength (|t_A|) | threshold-relaxed (|t_A| 3.2 -> 2.0) | no |
+| one-slope adequacy | DROPPED entirely | YES |
+| plate consistency | DROPPED entirely | YES |
+| leave-one-plate stability | DROPPED entirely | YES |
+| Fieller bounded (ratio uncertainty) | structural - always retained | no |
+| saturation/floor | structural - always retained | no |
+| single-regime (monotone) | DROPPED entirely (multi-regime allowed) | YES |
+| ratio reportable | composite (depends on the gates above) | - |
+
+**Verdict: Moderate relaxation DROPS one or more core gates (one-slope adequacy, plate consistency, leave-one-plate stability, single-regime (monotone)) and should therefore be treated as FRAGILE sensitivity only.**
+
 The QC relaxation ladder is a SENSITIVITY layer, not an analysis redesign. The STRICT gates are the primary,
 conservative, authoritative result; mild/moderate/large/unsafe are sensitivity only. Relaxation re-scores each
 window's highest supported conclusion (L0-L4) under progressively weaker gates, to show how much QC one would

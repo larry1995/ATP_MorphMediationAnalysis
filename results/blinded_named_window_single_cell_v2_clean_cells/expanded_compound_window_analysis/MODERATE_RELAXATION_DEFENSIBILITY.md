@@ -3,10 +3,14 @@
 One row per compound/window; see `expanded_moderate_relaxation_defensibility.csv` /
 `moderate_relaxation_defensibility_UNBLINDED.csv`. Direction-neutral, descriptive; ATeam = reporter signal.
 
+## What moderate relaxation does to each gate (prerequisite for the defensibility claim)
+**Verdict: Moderate relaxation DROPS one or more core gates (one-slope adequacy, plate consistency, leave-one-plate stability, single-regime (monotone)) and should therefore be treated as FRAGILE sensitivity only.**
+- Gates DROPPED entirely at moderate: one-slope adequacy, plate consistency, leave-one-plate stability, single-regime (monotone). Gates threshold-relaxed: retention and denominator strength.
+- Full per-gate classification: `QC_RELAXATION_EXPLANATION.md`.
+
 ## Conclusion
-Moderate relaxation is defensible as a SENSITIVITY layer for identifying near-threshold candidates, especially
-when a window is already Level 3 under strict gates and fails only technical or near-threshold gates. It should
-NOT replace the strict primary result, and moderate-only Level 4 calls should be described as sensitivity-only
+Because moderate relaxation DROPS core structural adequacy gates (above), moderate Level 4 is FRAGILE sensitivity - it is defensible ONLY as a candidate-prioritization layer, NOT as a defensible primary result. It is most credible when it follows a strict Level 3 (near-threshold, failing only a technical gate) and least credible from a strict Level 1 base.
+In all cases it must NOT replace the strict primary result, and moderate-only Level 4 calls are sensitivity-only
 candidates, not confirmed proportional local coupling.
 
 Evidence Level 4 is not determined by a single probability cutoff; it is a gate-based classification requiring

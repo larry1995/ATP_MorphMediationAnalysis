@@ -59,8 +59,33 @@ exp_fwrite_pub(thr, "expanded_qc_relaxation_thresholds.csv")
 exp_fwrite_int(thr, "qc_relaxation_thresholds_UNBLINDED.csv")
 
 L4_strict <- gates[ratio_reportable == TRUE, window_label]
+# per-gate classification of what MODERATE relaxation does (from the SHARED RELAX single source of truth).
+.s <- RELAX$strict; .m <- RELAX$moderate
+MGC <- list(
+  c("A response (|t_A|>=2)",           "unchanged",                                                    "no"),
+  c("morphology response (|t_M|>=2)",  "unchanged",                                                    "no"),
+  c("retention",                       sprintf("threshold-relaxed (min retention %.2f -> %.2f)", .s$ret, .m$ret),        "no"),
+  c("denominator strength (|t_A|)",    sprintf("threshold-relaxed (|t_A| %.1f -> %.1f)", .s$denomT, .m$denomT),          "no"),
+  c("one-slope adequacy",              if ("one_slope" %in% .m$need) "retained" else "DROPPED entirely",                 if ("one_slope" %in% .m$need) "no" else "YES"),
+  c("plate consistency",               if ("plate" %in% .m$need) "retained" else "DROPPED entirely",                     if ("plate" %in% .m$need) "no" else "YES"),
+  c("leave-one-plate stability",       if ("lopo" %in% .m$need) "retained" else "DROPPED entirely",                      if ("lopo" %in% .m$need) "no" else "YES"),
+  c("Fieller bounded (ratio uncertainty)", if ("fieller" %in% .m$need) "structural - always retained" else "dropped",    if ("fieller" %in% .m$need) "no" else "YES"),
+  c("saturation/floor",                if ("sat" %in% .m$need) "structural - always retained" else "dropped",            if ("sat" %in% .m$need) "no" else "YES"),
+  c("single-regime (monotone)",        if (isTRUE(.m$allow_multi)) "DROPPED entirely (multi-regime allowed)" else "retained", if (isTRUE(.m$allow_multi)) "YES" else "no"),
+  c("ratio reportable",                "composite (depends on the gates above)",                       "-"))
+CORE_DROPPED <- Filter(function(r) r[3] == "YES" && grepl("one-slope|plate|leave-one-plate|single-regime|saturation", r[1]), MGC)
+MOD_VERDICT <- if (length(CORE_DROPPED)) sprintf("**Verdict: Moderate relaxation DROPS one or more core gates (%s) and should therefore be treated as FRAGILE sensitivity only.**", paste(vapply(CORE_DROPPED, `[`, character(1), 1), collapse = ", ")) else "**Verdict: Moderate relaxation is mostly threshold/tolerance relaxation.**"
+MOD_CONCL <- if (length(CORE_DROPPED)) "Because moderate relaxation DROPS core structural adequacy gates (above), moderate Level 4 is FRAGILE sensitivity - it is defensible ONLY as a candidate-prioritization layer, NOT as a defensible primary result. It is most credible when it follows a strict Level 3 (near-threshold, failing only a technical gate) and least credible from a strict Level 1 base." else "Moderate relaxation is mostly threshold/tolerance relaxation, so moderate Level 4 is a reasonable sensitivity signal for near-threshold candidates."
 qc_expl <- function() c(
   "# QC relaxation - what it does and how to read it",
+  "",
+  "## Moderate relaxation - per-gate classification (unchanged / threshold-relaxed / tolerance-relaxed / dropped / structural-always-retained)",
+  "",
+  "| gate | at MODERATE relaxation | dropped entirely? |",
+  "|---|---|---|",
+  vapply(MGC, function(r) sprintf("| %s | %s | %s |", r[1], r[2], r[3]), character(1)),
+  "",
+  MOD_VERDICT,
   "",
   "The QC relaxation ladder is a SENSITIVITY layer, not an analysis redesign. The STRICT gates are the primary,",
   "conservative, authoritative result; mild/moderate/large/unsafe are sensitivity only. Relaxation re-scores each",
@@ -144,10 +169,14 @@ mod_doc <- function() {
   c("# Moderate relaxation - is it defensible?", "",
     "One row per compound/window; see `expanded_moderate_relaxation_defensibility.csv` /",
     "`moderate_relaxation_defensibility_UNBLINDED.csv`. Direction-neutral, descriptive; ATeam = reporter signal.", "",
+    "## What moderate relaxation does to each gate (prerequisite for the defensibility claim)",
+    MOD_VERDICT,
+    sprintf("- Gates DROPPED entirely at moderate: %s. Gates threshold-relaxed: retention and denominator strength.",
+            if (length(CORE_DROPPED)) paste(vapply(CORE_DROPPED, `[`, character(1), 1), collapse = ", ") else "none"),
+    "- Full per-gate classification: `QC_RELAXATION_EXPLANATION.md`.", "",
     "## Conclusion",
-    "Moderate relaxation is defensible as a SENSITIVITY layer for identifying near-threshold candidates, especially",
-    "when a window is already Level 3 under strict gates and fails only technical or near-threshold gates. It should",
-    "NOT replace the strict primary result, and moderate-only Level 4 calls should be described as sensitivity-only",
+    MOD_CONCL,
+    "In all cases it must NOT replace the strict primary result, and moderate-only Level 4 calls are sensitivity-only",
     "candidates, not confirmed proportional local coupling.", "",
     "Evidence Level 4 is not determined by a single probability cutoff; it is a gate-based classification requiring",
     "endpoint response, denominator strength, one-slope adequacy, plate consistency, bounded ratio uncertainty,",

@@ -12,34 +12,45 @@ reproduce/verify: check out the code whose script hashes match, run `exp_run_all
 - MetaData/chronic_v2_categories.csv: `c511ae67f18dec4d824852485c282d5e`
 
 ## Pipeline script MD5 hashes (content-addressed code provenance)
-- scripts/blinded_named_window/_exp_common.R: `ccf5a9eb01da6754ad46c588b654e62e`
+- scripts/blinded_named_window/_exp_common.R: `925131390d13841643449f0a3006081f`
 - scripts/blinded_named_window/exp_01_manifest_and_availability.R: `72ccb291bcfc7fccf714feb8927ef96d`
 - scripts/blinded_named_window/exp_02_effect_space.R: `8b5a7cf0a17dc612acf33bdda26570fd`
 - scripts/blinded_named_window/exp_03_models.R: `57106332fa4da5367a8386620e522040`
 - scripts/blinded_named_window/exp_04_figures.R: `d9f7baeb881a82d4cea6bf9a33d50399`
-- scripts/blinded_named_window/exp_05_qc_figures.R: `afa27f6495892d8f503d48363927499e`
-- scripts/blinded_named_window/exp_06_internal_report_verify.R: `9bc306214d31725ebdb927e4f5daacdc`
+- scripts/blinded_named_window/exp_05_qc_figures.R: `849d20a21c0affdd947bdaff1461e01c`
+- scripts/blinded_named_window/exp_06_internal_report_verify.R: `929f0139dbfe3d996a24183ee58a1ab9`
 - scripts/blinded_named_window/exp_07_build_update_v2.R: `6dedcc5bf518e0ced0d68c622dca61ac`
-- scripts/blinded_named_window/exp_08_relaxation_and_dotplots.R: `1ba4dba54f8d8301e22605013ca6993a`
-- scripts/blinded_named_window/exp_run_all.R: `58a3ecb9c91c199e16f368370b4b481b`
+- scripts/blinded_named_window/exp_08_relaxation_and_dotplots.R: `2d08e010e7cc5685188316703da47e59`
+- scripts/blinded_named_window/exp_09_endpoint_families.R: `422aa9999d195f73b9bf3b1b20b31038`
+- scripts/blinded_named_window/exp_run_all.R: `1b66aa643440c54e33e19c0a8ea29c82`
 
 ## Generated public file inventory (deterministic; provenance + FINAL_CHECKS meta-files excluded)
+- ENDPOINT_FAMILY_COMPARISON_SUMMARY.md
 - EXPANDED_Compound_017_INTERPRETATION.md
 - expanded_compound_dose_availability.csv
 - expanded_compound_name_resolution.csv
 - expanded_effect_space_ATeam_vs_entropy_vs_DMSO_standardized.csv
+- expanded_effect_space_ATeam_vs_fiber_length_vs_DMSO_standardized.csv
+- expanded_effect_space_ATeam_vs_thickness_entropy_vs_DMSO_standardized.csv
 - expanded_effect_space_cell_to_cell_spread_vs_DMSO_standardized.csv
 - expanded_effect_space_Compound_017_full_vs_high_summary.csv
 - expanded_effect_space_distance_to_common_line.csv
 - expanded_effect_space_level_vs_DMSO_standardized.csv
+- expanded_effect_space_model_summary_fiber_length.csv
+- expanded_effect_space_model_summary_thickness_entropy.csv
 - expanded_effect_space_model_summary.csv
 - expanded_effect_space_ratio_summary.csv
 - expanded_effect_space_window_slope_summary.csv
+- expanded_endpoint_family_comparison_summary.csv
 - expanded_limiting_gate_summary.csv
 - expanded_moderate_relaxation_defensibility.csv
 - expanded_QC_relaxation_definitions.csv
+- expanded_QC_relaxation_ladder_fiber_length.csv
+- expanded_QC_relaxation_ladder_thickness_entropy.csv
 - expanded_QC_relaxation_ladder.csv
 - expanded_qc_relaxation_thresholds.csv
+- expanded_window_local_slopes_and_gates_fiber_length.csv
+- expanded_window_local_slopes_and_gates_thickness_entropy.csv
 - expanded_window_local_slopes_and_gates.csv
 - expanded_window_manifest.csv
 - EXPANDED_WORK_REPORT.md
@@ -73,7 +84,25 @@ reproduce/verify: check out the code whose script hashes match, run `exp_run_all
 - figures/figS10_gate_evidence_dotplot.svg
 - figures/figS11_limiting_gate_dotplot.png
 - figures/figS11_limiting_gate_dotplot.svg
+- figures/figS12_expanded_effect_space_ATeam_vs_fiber_length.png
+- figures/figS12_expanded_effect_space_ATeam_vs_fiber_length.svg
+- figures/figS13_expanded_window_slope_space_ATeam_vs_fiber_length.png
+- figures/figS13_expanded_window_slope_space_ATeam_vs_fiber_length.svg
+- figures/figS14_QC_gate_matrix_ATeam_vs_fiber_length.png
+- figures/figS14_QC_gate_matrix_ATeam_vs_fiber_length.svg
+- figures/figS15_QC_relaxation_ladder_ATeam_vs_fiber_length.png
+- figures/figS15_QC_relaxation_ladder_ATeam_vs_fiber_length.svg
+- figures/figS16_expanded_effect_space_ATeam_vs_thickness_entropy.png
+- figures/figS16_expanded_effect_space_ATeam_vs_thickness_entropy.svg
+- figures/figS17_expanded_window_slope_space_ATeam_vs_thickness_entropy.png
+- figures/figS17_expanded_window_slope_space_ATeam_vs_thickness_entropy.svg
+- figures/figS18_QC_gate_matrix_ATeam_vs_thickness_entropy.png
+- figures/figS18_QC_gate_matrix_ATeam_vs_thickness_entropy.svg
+- figures/figS19_QC_relaxation_ladder_ATeam_vs_thickness_entropy.png
+- figures/figS19_QC_relaxation_ladder_ATeam_vs_thickness_entropy.svg
+- INTRAMITO_THICKNESS_COLUMN_DISCOVERY.md
 - MODERATE_RELAXATION_DEFENSIBILITY.md
+- QC_RELAXATION_AND_ENDPOINT_EXTENSION_QA.md
 - QC_RELAXATION_EXPLANATION.md
 - README.md
 

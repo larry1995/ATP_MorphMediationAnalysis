@@ -14,33 +14,8 @@ BASE <- theme_bw(base_size = 12) + theme(plot.title = element_text(face = "bold"
   strip.background = element_rect(fill = "grey92"), axis.text.x = element_text(angle = 30, hjust = 1, size = 8))
 CAP <- "ATeam = reporter signal (a mathematical quantity, never given an ATP up/down interpretation).\nDescriptive co-response only; not causal mediation or direction."
 
-# ---- relaxation ladder evaluation (recompute highest conclusion under relaxed gates) ----
-RELAX <- list(
-  strict   = list(ret = 0.60, denomT = 3.2, need = c("one_slope","plate","lopo","fieller","sat"), allow_multi = FALSE),
-  mild     = list(ret = 0.50, denomT = 2.5, need = c("one_slope","plate","fieller","sat"),        allow_multi = FALSE),
-  moderate = list(ret = 0.40, denomT = 2.0, need = c("fieller","sat"),                             allow_multi = TRUE),
-  large    = list(ret = 0.30, denomT = 2.0, need = c("fieller"),                                   allow_multi = TRUE),
-  unsafe   = list(ret = 0.00, denomT = 1.5, need = c("fieller"),                                   allow_multi = TRUE))
-eval_level <- function(row, L) {
-  both <- is.finite(row$tA) && is.finite(row$tM) && abs(row$tA) >= 2 && abs(row$tM) >= 2
-  ret_ok <- is.finite(row$min_retention) && row$min_retention >= L$ret
-  denom_ok <- is.finite(row$tA) && abs(row$tA) >= L$denomT
-  gate_ok <- all(vapply(L$need, function(g) isTRUE(switch(g,
-    one_slope = row$one_slope_adequacy, plate = row$plate_consistency, lopo = row$leave_one_plate_ok,
-    fieller = row$fieller_bounded, sat = row$saturation_qc)), logical(1)))
-  regime_ok <- L$allow_multi || !isTRUE(row$multi_regime)
-  if (both && ret_ok && denom_ok && gate_ok && regime_ok) 4L
-  else if (both && ret_ok) 3L
-  else if ((is.finite(row$tA) && abs(row$tA) >= 2) || (is.finite(row$tM) && abs(row$tM) >= 2)) 1L else 0L
-}
-ladder <- rbindlist(lapply(seq_len(nrow(gates)), function(i) {
-  row <- gates[i]
-  vals <- vapply(names(RELAX), function(L) eval_level(row, RELAX[[L]]), integer(1))
-  first_L4 <- names(RELAX)[which(vals == 4L)[1]]
-  as.data.table(c(list(window_label = row$window_label, blind_compound_id = row$blind_compound_id, window_type = row$window_type),
-                  as.list(setNames(vals, names(RELAX))),
-                  list(first_level_reaching_L4 = if (length(first_L4) && !is.na(first_L4)) first_L4 else "never")))
-}), fill = TRUE)
+# ---- relaxation ladder (RELAX + exp_eval_level + build_ladder are SHARED from _exp_common.R) ----
+ladder <- build_ladder(gates)
 exp_fwrite_pub(ladder, "expanded_QC_relaxation_ladder.csv")
 # machine-readable relaxation-level DEFINITIONS (single source of truth = RELAX above), so the docs can
 # render exactly what each level relaxes without hardcoding it. Blinded/name-free by construction.

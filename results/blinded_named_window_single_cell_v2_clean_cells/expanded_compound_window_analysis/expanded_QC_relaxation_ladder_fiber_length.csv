@@ -1,0 +1,14 @@
+window_label,blind_compound_id,window_type,strict,mild,moderate,large,unsafe,first_level_reaching_L4
+Compound_002_full,Compound_002,full,1,1,1,1,1,never
+Compound_009_full,Compound_009,full,1,1,1,1,1,never
+Compound_011_full,Compound_011,full,1,1,4,4,4,moderate
+Compound_011_high,Compound_011,high,1,1,4,4,4,moderate
+Compound_015_full,Compound_015,full,1,1,1,1,4,unsafe
+Compound_015_low,Compound_015,low,3,3,4,4,4,moderate
+Compound_015_high,Compound_015,high,1,1,1,1,1,never
+Compound_016_full,Compound_016,full,1,1,1,1,1,never
+Compound_017_full,Compound_017,full,1,1,1,1,1,never
+Compound_017_high,Compound_017,high,1,1,4,4,4,moderate
+Compound_018_full,Compound_018,full,3,3,4,4,4,moderate
+Compound_018_low,Compound_018,low,1,1,1,1,1,never
+Compound_018_high,Compound_018,high,3,3,4,4,4,moderate

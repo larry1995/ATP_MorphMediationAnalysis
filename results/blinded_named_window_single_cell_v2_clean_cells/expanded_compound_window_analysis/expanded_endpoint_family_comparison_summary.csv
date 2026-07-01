@@ -1,0 +1,40 @@
+compound_display,blind_compound_id,window_label,window_type,endpoint_family,strict_evidence_level,moderate_evidence_level,first_level4_relaxation,A_response,endpoint_response,ratio_reportable_strict,gates_blocking_strict_L4,endpoint_specific_verdict,recommended_followup
+Compound_002,Compound_002,Compound_002_full,full,eccentricity,1,1,never,FALSE,TRUE,FALSE,A_response; denominator_gate; leave_one_plate_ok; fieller_bounded; retention_qc; single_regime,no Level 4,FALSE
+Compound_002,Compound_002,Compound_002_full,full,fiber_length,1,1,never,FALSE,TRUE,FALSE,A_response; denominator_gate; leave_one_plate_ok; fieller_bounded; retention_qc; single_regime,no Level 4,FALSE
+Compound_002,Compound_002,Compound_002_full,full,thickness_entropy,1,1,never,FALSE,TRUE,FALSE,A_response; denominator_gate; one_slope_adequacy; leave_one_plate_ok; fieller_bounded; retention_qc; single_regime,no Level 4,FALSE
+Compound_009,Compound_009,Compound_009_full,full,eccentricity,1,1,never,FALSE,TRUE,FALSE,A_response; denominator_gate; leave_one_plate_ok; fieller_bounded; retention_qc; single_regime,no Level 4,FALSE
+Compound_009,Compound_009,Compound_009_full,full,fiber_length,1,1,never,FALSE,TRUE,FALSE,A_response; denominator_gate; leave_one_plate_ok; fieller_bounded; retention_qc; single_regime,no Level 4,FALSE
+Compound_009,Compound_009,Compound_009_full,full,thickness_entropy,1,1,never,FALSE,TRUE,FALSE,A_response; denominator_gate; one_slope_adequacy; leave_one_plate_ok; fieller_bounded; retention_qc; single_regime,no Level 4,FALSE
+Compound_011,Compound_011,Compound_011_full,full,eccentricity,1,4,moderate,TRUE,TRUE,FALSE,one_slope_adequacy; retention_qc; single_regime,sensitivity-only candidate (moderate relaxation),FALSE
+Compound_011,Compound_011,Compound_011_full,full,fiber_length,1,4,moderate,TRUE,TRUE,FALSE,one_slope_adequacy; retention_qc; single_regime,sensitivity-only candidate (moderate relaxation),FALSE
+Compound_011,Compound_011,Compound_011_full,full,thickness_entropy,1,4,moderate,TRUE,TRUE,FALSE,one_slope_adequacy; retention_qc; single_regime,sensitivity-only candidate (moderate relaxation),FALSE
+Compound_011,Compound_011,Compound_011_high,high,eccentricity,1,4,moderate,TRUE,TRUE,FALSE,retention_qc,sensitivity-only candidate (moderate relaxation),FALSE
+Compound_011,Compound_011,Compound_011_high,high,fiber_length,1,4,moderate,TRUE,TRUE,FALSE,retention_qc,sensitivity-only candidate (moderate relaxation),FALSE
+Compound_011,Compound_011,Compound_011_high,high,thickness_entropy,1,4,moderate,TRUE,TRUE,FALSE,retention_qc,sensitivity-only candidate (moderate relaxation),FALSE
+Compound_015,Compound_015,Compound_015_full,full,eccentricity,1,1,unsafe,TRUE,TRUE,FALSE,one_slope_adequacy; retention_qc; single_regime,QC-limited (large/unsafe only),FALSE
+Compound_015,Compound_015,Compound_015_full,full,fiber_length,1,1,unsafe,TRUE,TRUE,FALSE,one_slope_adequacy; retention_qc; single_regime,QC-limited (large/unsafe only),FALSE
+Compound_015,Compound_015,Compound_015_full,full,thickness_entropy,1,1,unsafe,TRUE,TRUE,FALSE,one_slope_adequacy; retention_qc; single_regime,QC-limited (large/unsafe only),FALSE
+Compound_015,Compound_015,Compound_015_high,high,eccentricity,1,1,never,TRUE,FALSE,FALSE,M_response; one_slope_adequacy; leave_one_plate_ok; retention_qc,no Level 4,FALSE
+Compound_015,Compound_015,Compound_015_high,high,fiber_length,1,1,never,TRUE,FALSE,FALSE,M_response; one_slope_adequacy; leave_one_plate_ok; retention_qc,no Level 4,FALSE
+Compound_015,Compound_015,Compound_015_high,high,thickness_entropy,1,1,never,TRUE,FALSE,FALSE,M_response; one_slope_adequacy; leave_one_plate_ok; retention_qc,no Level 4,FALSE
+Compound_015,Compound_015,Compound_015_low,low,eccentricity,3,4,moderate,TRUE,TRUE,FALSE,one_slope_adequacy; single_regime,sensitivity-only candidate (moderate relaxation),TRUE
+Compound_015,Compound_015,Compound_015_low,low,fiber_length,3,4,moderate,TRUE,TRUE,FALSE,single_regime,sensitivity-only candidate (moderate relaxation),TRUE
+Compound_015,Compound_015,Compound_015_low,low,thickness_entropy,3,4,moderate,TRUE,TRUE,FALSE,single_regime,sensitivity-only candidate (moderate relaxation),TRUE
+Compound_016,Compound_016,Compound_016_full,full,eccentricity,1,1,never,FALSE,TRUE,FALSE,A_response; denominator_gate; plate_consistency; leave_one_plate_ok; fieller_bounded; retention_qc; single_regime,no Level 4,FALSE
+Compound_016,Compound_016,Compound_016_full,full,fiber_length,1,1,never,FALSE,TRUE,FALSE,A_response; denominator_gate; one_slope_adequacy; plate_consistency; leave_one_plate_ok; fieller_bounded; retention_qc; single_regime,no Level 4,FALSE
+Compound_016,Compound_016,Compound_016_full,full,thickness_entropy,1,1,never,FALSE,TRUE,FALSE,A_response; denominator_gate; plate_consistency; leave_one_plate_ok; fieller_bounded; retention_qc; single_regime,no Level 4,FALSE
+Compound_017,Compound_017,Compound_017_full,full,eccentricity,1,1,never,TRUE,FALSE,FALSE,M_response; one_slope_adequacy; leave_one_plate_ok; retention_qc; single_regime,no Level 4,FALSE
+Compound_017,Compound_017,Compound_017_full,full,fiber_length,1,1,never,TRUE,FALSE,FALSE,M_response; one_slope_adequacy; leave_one_plate_ok; retention_qc; single_regime,no Level 4,FALSE
+Compound_017,Compound_017,Compound_017_full,full,thickness_entropy,1,1,never,TRUE,FALSE,FALSE,M_response; one_slope_adequacy; leave_one_plate_ok; retention_qc; single_regime,no Level 4,FALSE
+Compound_017,Compound_017,Compound_017_high,high,eccentricity,1,1,never,TRUE,FALSE,FALSE,M_response; leave_one_plate_ok; retention_qc,no Level 4,FALSE
+Compound_017,Compound_017,Compound_017_high,high,fiber_length,1,4,moderate,TRUE,TRUE,FALSE,leave_one_plate_ok; retention_qc,sensitivity-only candidate (moderate relaxation),FALSE
+Compound_017,Compound_017,Compound_017_high,high,thickness_entropy,1,1,never,TRUE,FALSE,FALSE,M_response; plate_consistency; leave_one_plate_ok; retention_qc,no Level 4,FALSE
+Compound_018,Compound_018,Compound_018_full,full,eccentricity,3,4,moderate,TRUE,TRUE,FALSE,one_slope_adequacy; single_regime,sensitivity-only candidate (moderate relaxation),TRUE
+Compound_018,Compound_018,Compound_018_full,full,fiber_length,3,4,moderate,TRUE,TRUE,FALSE,one_slope_adequacy; single_regime,sensitivity-only candidate (moderate relaxation),TRUE
+Compound_018,Compound_018,Compound_018_full,full,thickness_entropy,3,4,moderate,TRUE,TRUE,FALSE,one_slope_adequacy; leave_one_plate_ok; single_regime,sensitivity-only candidate (moderate relaxation),TRUE
+Compound_018,Compound_018,Compound_018_high,high,eccentricity,3,4,moderate,TRUE,TRUE,FALSE,one_slope_adequacy,sensitivity-only candidate (moderate relaxation),TRUE
+Compound_018,Compound_018,Compound_018_high,high,fiber_length,3,4,moderate,TRUE,TRUE,FALSE,one_slope_adequacy,sensitivity-only candidate (moderate relaxation),TRUE
+Compound_018,Compound_018,Compound_018_high,high,thickness_entropy,4,4,strict,TRUE,TRUE,TRUE,"",strict Level 4 (proportional local coupling) for THIS endpoint family,TRUE
+Compound_018,Compound_018,Compound_018_low,low,eccentricity,1,1,never,FALSE,TRUE,FALSE,A_response; denominator_gate; leave_one_plate_ok; fieller_bounded,no Level 4,FALSE
+Compound_018,Compound_018,Compound_018_low,low,fiber_length,1,1,never,FALSE,TRUE,FALSE,A_response; denominator_gate; leave_one_plate_ok; fieller_bounded,no Level 4,FALSE
+Compound_018,Compound_018,Compound_018_low,low,thickness_entropy,1,1,never,FALSE,TRUE,FALSE,A_response; denominator_gate; leave_one_plate_ok; fieller_bounded,no Level 4,FALSE
