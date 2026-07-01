@@ -25,9 +25,10 @@ results/blinded_named_window_single_cell/private/
 /presentation_slides_unblinded.zip
 # Handoff bundle: a binary build artifact of the blinded deliverable (regenerable) -> never tracked.
 /blinded_named_window_single_cell_PUBLIC_HANDOFF.zip
-# Consolidated figure package. update_figures/ is the BLINDED, shippable package (trackable). Real-name twins live in a
-# SEPARATE repo-root SIBLING, update_figures_unblinded/ (NOT nested inside update_figures/), so a directory-level
-# copy/zip of the blinded package can never sweep in real names. The sibling is gitignored -> never tracked / shipped.
+# Consolidated figure package. Per user direction, update_figures/ holds READY-TO-READ REAL-NAME (unblinded) figures for
+# internal use -> the ENTIRE folder is gitignored so real compound names never enter git history / never reach the remote.
+# Blinded, shareable versions of every figure remain tracked under results/blinded_named_window_single_cell/.
+/update_figures/
 /update_figures_unblinded/
 
 # Morphology-anchor proof-of-principle: predeclared panel + private decode map carry
