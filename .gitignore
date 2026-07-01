@@ -15,11 +15,20 @@ results/blinded/logs/
 # Any nested private/ dir under a results deliverable carries unblinded (real-name) presentation copies -> never tracked.
 results/blinded_named_window_single_cell/private/
 **/private/
+# Internal unblinded review package: real compound/window names as labels only -> internal/unblinded, never tracked.
+# At the REPO ROOT (coworker-readable) and OUTSIDE the public deliverable root for firewall isolation, so a
+# directory-level copy/zip of results/blinded_named_window_single_cell/ can never sweep in real names. The package is
+# NOT placed under the deliverable root, so the verifier (04_final_verification.R) scans that tree with no carve-out.
+/internal_unblinded_review_package/
 # Downloadable UNBLINDED presentation bundle (real compound names) -> internal only, never tracked / never shipped.
 /presentation_slides_unblinded/
 /presentation_slides_unblinded.zip
 # Handoff bundle: a binary build artifact of the blinded deliverable (regenerable) -> never tracked.
 /blinded_named_window_single_cell_PUBLIC_HANDOFF.zip
+# Consolidated figure package: the blinded category folders (01_/02_/03_/_supporting_docs) ARE trackable, but the
+# unblinded/ subtree carries real compound names as labels -> never tracked / never shipped. Firewall: ignore ONLY the
+# unblinded subtree, so the blinded portion of update_figures/ stays committable.
+/update_figures/unblinded/
 
 # Morphology-anchor proof-of-principle: predeclared panel + private decode map carry
 # real compound identities (post-unblinded trusted-mapping inputs) -> keep out of public artifacts.
