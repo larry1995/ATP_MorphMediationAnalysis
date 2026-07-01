@@ -59,26 +59,65 @@ make_figs <- function(mode, figdir) {
     sf(p, "figS00_expanded_compound_window_inclusion_map", 9, 7)
   }, error = function(e) bad <<- c(bad, paste("figS00:", conditionMessage(e))))
 
-  # ---- figS01 full-range effect-space ----
+  # ---- figS01 full-range effect-space (dose-ORDERED trajectories via explicit segment table) ----
   tryCatch({
-    d <- lvl[window_type == "full"]; da <- d[, .(a_sd = mean(a_sd), ecc_sd = mean(ecc_sd), retention = mean(retention_mean)), by = .(blind_compound_id, dose_uM)]
-    da[, compound := lab(blind_compound_id)]
-    hl <- da[blind_compound_id %in% c("Compound_017", "Compound_016")]
+    d <- lvl[window_type == "full"]
+    da <- d[, .(a_sd = mean(a_sd), ecc_sd = mean(ecc_sd), retention = mean(retention_mean)), by = .(blind_compound_id, window_label, dose_uM)]
+    da[, `:=`(compound = lab(blind_compound_id), dose_uM_num = as.numeric(dose_uM))]
+    # group per compound x FULL window (never compound-only, so a line can never cross windows)
+    da[, line_group_id := interaction(blind_compound_id, window_label, drop = TRUE)]
+    setorder(da, line_group_id, dose_uM_num)                       # explicit ASCENDING numeric-dose order
+    # Explicit dose-ordered SEGMENT table: each row joins dose k -> dose k+1 within one group. This is
+    # immune to any hidden ggplot x/y reordering (we do NOT rely on geom_line/geom_path row inference).
+    seg <- copy(da)
+    seg[, `:=`(xend = shift(a_sd, type = "lead"), yend = shift(ecc_sd, type = "lead"),
+               dose_from = dose_uM_num, dose_to = shift(dose_uM_num, type = "lead")), by = line_group_id]
+    seg <- seg[is.finite(xend) & is.finite(yend)]
+    # LINE-ORDER AUDIT: every segment MUST go from a lower to a strictly higher dose within its group.
+    nbad <- nrow(seg[!(dose_to > dose_from)])
+    if (nbad) stop(sprintf("figS01 line-order audit FAILED: %d non-ascending segment(s)", nbad))
+    if (mode == "public") cat(sprintf("[exp_04] figS01 line-order audit PASS: %d dose-ordered segments across %d compound-window trajectories (all strictly ascending)\n",
+                                       nrow(seg), uniqueN(seg$line_group_id)))
+    ends <- da[, .SD[which.max(dose_uM_num)], by = line_group_id]  # top-dose endpoint per compound for the name label
     m17lab <- lab("Compound_017")
-    p <- ggplot(da, aes(a_sd, ecc_sd, colour = compound)) +
-      geom_hline(yintercept = 0, colour = "grey85") + geom_vline(xintercept = 0, colour = "grey85") +
-      geom_abline(aes(slope = common_slope, intercept = 0, linetype = "common (all 7)"), colour = "black") +
-      geom_abline(aes(slope = common_noMIC, intercept = 0, linetype = sprintf("common excl. %s", m17lab)), colour = "grey45") +
-      scale_linetype_manual(values = setNames(c("dashed", "dotted"), c("common (all 7)", sprintf("common excl. %s", m17lab))), name = "through-origin fit") +
-      geom_path(aes(group = compound), alpha = 0.5) + geom_point(aes(size = retention), alpha = 0.85) +
-      scale_size(range = c(1, 4)) +
-      labs(title = "figS01 — expanded full-range effect-space: ATeam vs morphology",
-           subtitle = sprintf("Point = compound x dose effect vs matched DMSO. Common slope = %.3f; excl. %s = %.3f (leverage).", common_slope, m17lab, common_noMIC),
-           x = "standardized ATeam reporter effect vs DMSO (a_sd)", y = "standardized eccentricity effect vs DMSO (ecc_sd)",
-           colour = "compound", size = "retention", caption = paste(CAP_LINE, CAP, sep = "\n")) + BASE
-    if (has_repel) p <- p + ggrepel::geom_text_repel(data = hl[dose_uM == max(dose_uM), .SD[1], by = compound],
-                                                      aes(label = compound), size = 3, seed = SEED, max.overlaps = 20)
-    sf(p, "figS01_expanded_effect_space_full_range_ATeam_vs_morphology", 9.5, 6.5)
+    cap01 <- paste("Lines connect points in increasing concentration within each compound; they are dose-order guides in effect-space, not fitted dose-response curves.",
+                   CAP_LINE, "The dashed line is a descriptive common through-origin fit and does not establish mediation, direction, or mechanism.", CAP, sep = "\n")
+    axx <- "standardized ATeam reporter effect vs DMSO (a_sd)"; ayy <- "standardized eccentricity effect vs DMSO (ecc_sd)"
+    base01 <- function(with_lines) {
+      g <- ggplot(da, aes(a_sd, ecc_sd, colour = compound)) +
+        geom_hline(yintercept = 0, colour = "grey85") + geom_vline(xintercept = 0, colour = "grey85") +
+        geom_abline(aes(slope = common_slope, intercept = 0, linetype = "common (all 7)"), colour = "black") +
+        geom_abline(aes(slope = common_noMIC, intercept = 0, linetype = sprintf("common excl. %s", m17lab)), colour = "grey45") +
+        scale_linetype_manual(values = setNames(c("dashed", "dotted"), c("common (all 7)", sprintf("common excl. %s", m17lab))), name = "through-origin fit")
+      if (with_lines) g <- g + geom_segment(data = seg, aes(x = a_sd, y = ecc_sd, xend = xend, yend = yend, colour = compound),
+                                             linewidth = 0.6, alpha = 0.8, show.legend = FALSE)   # dose-ordered guide lines
+      g + geom_point(aes(size = retention), alpha = 0.9) + scale_size(range = c(1, 4)) +
+        labs(x = axx, y = ayy, colour = "compound", size = "retention", caption = cap01) + BASE
+    }
+    endlab <- function(g) if (has_repel) g + ggrepel::geom_text_repel(data = ends, aes(label = compound), size = 3, fontface = "bold",
+                             max.overlaps = 30, seed = SEED, box.padding = 0.4, show.legend = FALSE) else g
+    doselab <- function(g, dat) if (has_repel)
+      g + ggrepel::geom_text_repel(data = dat, aes(label = dose_uM_num), size = 2.1, colour = "grey25", max.overlaps = Inf,
+            segment.size = 0.15, segment.alpha = 0.35, box.padding = 0.12, min.segment.length = 0.2, seed = SEED, show.legend = FALSE)
+      else g + geom_text(data = dat, aes(label = dose_uM_num), size = 2.2, colour = "grey25", vjust = -0.7, check_overlap = TRUE, show.legend = FALSE)
+    key_ids <- c("Compound_017", "Compound_018", "Compound_015", "Compound_011")   # MIC + main spread movers
+
+    # (1) primary: dose-ordered guide lines + compound endpoint labels
+    sf(endlab(base01(TRUE)) + labs(title = "figS01 — expanded full-range effect-space: ATeam vs morphology",
+        subtitle = sprintf("Point = compound x dose vs matched DMSO; lines = ascending-dose guides. Common slope = %.3f; excl. %s = %.3f (leverage).", common_slope, m17lab, common_noMIC)),
+       "figS01_expanded_effect_space_full_range_ATeam_vs_morphology", 11, 7.5)
+    # (2) all doses labelled
+    sf(endlab(doselab(base01(TRUE), da)) + labs(title = "figS01 — expanded full-range effect-space (all dose labels)",
+        subtitle = sprintf("Dose (uM) labelled at every point; lines = ascending-dose guides. Common slope = %.3f.", common_slope)),
+       "figS01_expanded_effect_space_full_range_ATeam_vs_morphology_dose_labels_all", 12, 8)
+    # (3) key compounds only (MIC + main spread movers) dose-labelled
+    sf(endlab(doselab(base01(TRUE), da[blind_compound_id %in% key_ids])) + labs(title = "figS01 — expanded full-range effect-space (key compounds dose-labelled)",
+        subtitle = sprintf("Dose (uM) labelled for %s + main spread movers; lines = ascending-dose guides.", m17lab)),
+       "figS01_expanded_effect_space_full_range_ATeam_vs_morphology_dose_labels_key", 11, 7.5)
+    # (4) no-line version: points + dose labels only (for when the guide lines still read as busy)
+    sf(endlab(doselab(base01(FALSE), da)) + labs(title = "figS01 — expanded full-range effect-space (no trajectory lines)",
+        subtitle = "Points + dose (uM) labels only; dashed common through-origin fit shown for reference."),
+       "figS01_expanded_effect_space_full_range_ATeam_vs_morphology_no_lines_dose_labels", 12, 8)
   }, error = function(e) bad <<- c(bad, paste("figS01:", conditionMessage(e))))
 
   # ---- figS02 Compound_017 full vs high zoom ----
@@ -86,6 +125,7 @@ make_figs <- function(mode, figdir) {
     c17 <- lab("Compound_017")                                   # mode-aware compound label (blinded in public)
     lf <- paste(c17, "full local"); lh <- paste(c17, "3-10 local"); lc <- "common (all 7)"; lce <- sprintf("common excl. %s", c17)
     d <- lvl[blind_compound_id == "Compound_017"]; da <- d[, .(a_sd = mean(a_sd), ecc_sd = mean(ecc_sd)), by = .(dose_uM)]
+    setorder(da, dose_uM)                                          # dose-ORDERED so the path traces ascending dose
     da[, seg := ifelse(dose_uM >= 3, "3-10 uM (high)", "below 3 uM")]
     mfull <- models[dataset == "Compound_017_full", through_origin_slope]; mhigh <- models[dataset == "Compound_017_high", through_origin_slope]
     g17f <- gates[window_label == "Compound_017_full"]; g17h <- gates[window_label == "Compound_017_high"]
@@ -101,6 +141,7 @@ make_figs <- function(mode, figdir) {
       geom_abline(aes(slope = mfull, intercept = 0, linetype = lf), colour = "#1b9e77") +
       geom_abline(aes(slope = mhigh, intercept = 0, linetype = lh), colour = "#d95f02") +
       geom_path(alpha = 0.5) + geom_point(aes(colour = seg, size = dose_uM)) +
+      geom_text(aes(label = dose_uM), size = 2.5, colour = "grey20", vjust = -0.9, show.legend = FALSE) +  # dose (uM) at each point
       scale_linetype_manual(values = ltv, name = "descriptive slope") +
       scale_colour_manual(values = c("3-10 uM (high)" = "#d95f02", "below 3 uM" = "grey50"), name = "segment") +
       labs(title = sprintf("figS02 — %s full vs high-range effect-space", c17),
@@ -171,6 +212,7 @@ make_figs <- function(mode, figdir) {
   tryCatch({
     d2 <- spr[window_type == "full", .(a_spread_sd = mean(a_spread_sd), m_spread_sd = mean(m_spread_sd), entropy_spread_sd = mean(entropy_spread_sd)),
               by = .(compound_display, dose_uM)]
+    setorder(d2, compound_display, dose_uM)                       # dose-ORDERED so geom_path traces ascending dose
     d2[, compound := lab(compound_display)]
     m <- rbind(
       d2[, .(compound, dose_uM, a_spread_sd, y = m_spread_sd, family = "ATeam spread vs eccentricity spread")],

@@ -1,7 +1,7 @@
 # Expanded Analysis - Provenance
 
-- Git commit (HEAD): `2f2b70f7ce15a73216cd07ffc73659e7f62f9453`  (working tree has uncommitted expanded-analysis files)
-- Run timestamp: 2026-07-01 13:23:19 PDT  (provenance only; the data CSV outputs are deterministic and timestamp-free)
+- Git commit (HEAD): `e3ac5be8fef92e1e0ec53d9443d2ece7053f39be`  (working tree has uncommitted expanded-analysis files)
+- Run timestamp: 2026-07-01 14:00:59 PDT  (provenance only; the data CSV outputs are deterministic and timestamp-free)
 - Feature profile: `v2_clean_cells_winsorized_mean_variance_entropy`
 
 ## Input file MD5 hashes
@@ -39,6 +39,12 @@
 - EXPANDED_WORK_REPORT.md
 - figures/figS00_expanded_compound_window_inclusion_map.png
 - figures/figS00_expanded_compound_window_inclusion_map.svg
+- figures/figS01_expanded_effect_space_full_range_ATeam_vs_morphology_dose_labels_all.png
+- figures/figS01_expanded_effect_space_full_range_ATeam_vs_morphology_dose_labels_all.svg
+- figures/figS01_expanded_effect_space_full_range_ATeam_vs_morphology_dose_labels_key.png
+- figures/figS01_expanded_effect_space_full_range_ATeam_vs_morphology_dose_labels_key.svg
+- figures/figS01_expanded_effect_space_full_range_ATeam_vs_morphology_no_lines_dose_labels.png
+- figures/figS01_expanded_effect_space_full_range_ATeam_vs_morphology_no_lines_dose_labels.svg
 - figures/figS01_expanded_effect_space_full_range_ATeam_vs_morphology.png
 - figures/figS01_expanded_effect_space_full_range_ATeam_vs_morphology.svg
 - figures/figS02_Compound_017_full_vs_high_range_effect_space.png

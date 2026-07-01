@@ -81,6 +81,43 @@ mic_av <- avail[blind_compound_id == "Compound_017"]; ua_av <- avail[blind_compo
 win_grp <- EXP_WINDOWS[order(dose_min), .(d = paste(fifelse(window_type == "full", "full",
   sprintf("%s(%g-%g)", window_type, dose_min, dose_max)), collapse = " + ")), by = blind_compound_id]
 
+# ---- per-compound effect-space metrics (data-driven; feeds the all-compound interpretation) ----
+da_full <- lvl[window_type == "full", .(a_sd = mean(a_sd), ecc_sd = mean(ecc_sd)), by = .(blind_compound_id, dose_uM)]
+lev <- da_full[, .(lev_a = max(abs(a_sd), na.rm = TRUE), lev_ecc = max(abs(ecc_sd), na.rm = TRUE)), by = blind_compound_id]
+cmet <- merge(EXP_COMPOUNDS[, .(blind_compound_id)], lev, by = "blind_compound_id", all.x = TRUE)
+cmet <- merge(cmet, closeness[, .(blind_compound_id, resid = mean_abs_resid_to_common_line)], by = "blind_compound_id", all.x = TRUE)
+# named-vector lookups (avoid nested-data.table column-scoping collisions, e.g. gates$blind_compound_id)
+.slope_lut <- setNames(models$through_origin_slope, models$dataset)
+.r2_lut    <- setNames(models$through_origin_r2, models$dataset)
+.evid_lut  <- setNames(gates$evidence_level, gates$window_label)
+.l4_lut    <- setNames(ladder$first_level_reaching_L4, ladder$window_label)
+cmet[, `:=`(full_slope = .slope_lut[paste0(blind_compound_id, "_full")],
+            full_r2    = .r2_lut[paste0(blind_compound_id, "_full")],
+            evid       = .evid_lut[paste0(blind_compound_id, "_full")],
+            l4_full    = .l4_lut[paste0(blind_compound_id, "_full")])]
+cmet[, reaches_l4_strict := paste0(blind_compound_id, "_full") %in% L4_strict]
+cmet[, `:=`(strong_A = lev_a >= 10, strong_M = lev_ecc >= 8)]     # thresholds separate movers from near-origin
+cmet[, klass := fifelse(strong_A & !strong_M, "ATeam-dominant (large reporter shift, limited eccentricity change)",
+              fifelse(strong_M & !strong_A, "morphology-dominant (large eccentricity shift, smaller reporter shift)",
+              fifelse(strong_A & strong_M, "strong on BOTH axes (large reporter and eccentricity shift)",
+                      "weak responder near vehicle (small shift on both axes)")))]
+setorder(cmet, -lev_a)
+# one markdown block per compound (mode-aware label; real names only in the internal copy)
+comp_block <- function(bid, mode) {
+  r <- cmet[blind_compound_id == bid]; lbl <- clab(bid, mode); wd <- win_grp[blind_compound_id == bid, d]
+  hs <- models[dataset == paste0(bid, "_high"), through_origin_slope]; ls <- models[dataset == paste0(bid, "_low"), through_origin_slope]
+  sl <- sprintf("full-range effect-space slope **%.3f** (R2=%.2f)", r$full_slope, r$full_r2)
+  if (length(hs)) sl <- paste0(sl, sprintf("; 3-10 uM slope **%.3f**", hs))
+  if (length(ls)) sl <- paste0(sl, sprintf("; low-range slope **%.3f**", ls))
+  c(sprintf("### %s  — windows: %s", lbl, wd),
+    sprintf("- %s.", sl),
+    sprintf("- Reporter leverage max|a_sd| = **%.1f**; morphology max|ecc_sd| = **%.1f**; mean distance to common line = **%.2f** (%s).",
+            r$lev_a, r$lev_ecc, r$resid, if (isTRUE(r$strong_A)) "STRONG reporter responder, |a_sd|>=10" else "weak/near-origin reporter responder"),
+    sprintf("- Strict evidence level **L%s**; reaches proportional local coupling (Level 4) under strict gates: **%s** (first ladder level reaching L4: %s).",
+            as.character(r$evid), if (isTRUE(r$reaches_l4_strict)) "yes" else "no", r$l4_full),
+    sprintf("- Character: **%s**. Descriptive co-response only; not proportional coupling, mediation, or direction.", r$klass), "")
+}
+
 mic_verdict <- function(mode) {
   m17 <- clab("Compound_017", mode); c18 <- clab("Compound_018", mode); c15 <- clab("Compound_015", mode)
   sprintf(paste0("%s sits CLOSE to the common through-origin line among the strong-responding compounds (it is the ",
@@ -94,19 +131,39 @@ mic_verdict <- function(mode) {
     "response is slightly stronger in 3-10 uM than full range. This remains descriptive co-response, not proportional ",
     "coupling, causation, mediation, or direction."), m17, c18, c15, m17)
 }
-mic_doc <- function(mode) {
+interp_doc <- function(mode) {
   m17 <- clab("Compound_017", mode)
-  c(sprintf("# Expanded %s Interpretation", m17), "",
-    sprintf("- %s full-range local effect-space slope: **%.3f**; 3-10 uM slope: **%.3f**.", m17, mic_full, mic_high),
-    sprintf("- ATeam reporter dose response is STRONG (large |a_sd|, up to ~60); eccentricity response is WEAK (|t|<2 full range)."),
-    sprintf("- Common through-origin (dashed) line slope: **%.3f** with all 7 compounds, but **%.3f** when %s is EXCLUDED (a %.3f leverage shift) - %s's near-flat A-dominant trajectory flattens/defines the shared line.", common, common_noMIC, m17, common_noMIC - common, m17),
-    sprintf("- Distance to the dashed line: rank %d of %d overall; among STRONG responders (|a_sd|>=10) rank %s -> %s the closest strong mover.",
-            mic_rank, nrow(closeness), if (length(mic_rank_strong)) as.character(mic_rank_strong) else "NA", if (mic_closest_strong) "IS" else "is NOT"),
-    sprintf("- Leverage: %s has the largest standardized ATeam effect, so it partly defines the shallow line.", m17),
-    sprintf("- First gate-relaxation level reaching Level 4: full = **%s**, high = **%s** (i.e. never under strict gates).", mic_full_first, mic_high_first),
-    "", "## Verdict", mic_verdict(mode), "",
-    "Descriptive only. ATeam is a reporter signal (a mathematical quantity, never given an ATP up/down interpretation). Not causal mediation or direction.")
+  c(sprintf("# Expanded per-compound effect-space interpretation (focus compound: %s)", m17), "",
+    "Interpretation of every compound shown in the expanded graphs (figS01-figS08), read directly from the",
+    "effect-space / model / gate / ladder / distance CSVs (data-driven, never hand-typed). Descriptive co-response",
+    "only: ATeam = reporter signal (a mathematical quantity, never given an ATP up/down interpretation). Positions",
+    "and slopes are effect-space diagnostics, NOT proportional coupling, causation, mediation, or direction.",
+    "",
+    "## Common line (context for every compound)",
+    sprintf("- Common through-origin (dashed) line slope **%.3f** (R2=%.2f - weak; no strong shared proportional line).",
+            common, models[dataset == "all_consolidated_full", through_origin_r2]),
+    sprintf("- Excluding %s the slope shifts to **%.3f** (a %.3f leverage change): its A-dominant, near-flat trajectory partly defines the shallow line.",
+            m17, common_noMIC, common_noMIC - common),
+    sprintf("- Windows reaching Level 4 under STRICT gates: **%d** {%s}; only under relaxation: **%d** {%s}.",
+            length(L4_strict), if (length(L4_strict)) paste(L4_strict, collapse = ", ") else "none",
+            length(L4_relax_only), if (length(L4_relax_only)) paste(L4_relax_only, collapse = ", ") else "none"),
+    "",
+    sprintf("## Focus compound: %s", m17),
+    sprintf("- Full-range slope **%.3f**; 3-10 uM slope **%.3f**. Strong ATeam decrease (largest |a_sd|, up to ~60) with a WEAK eccentricity response (|t|<2 full range; ln-area weakly significant; 3-10 eccentricity approaches significance).", mic_full, mic_high),
+    sprintf("- Among STRONG responders it is the %s to the dashed line (strong-tier rank %s; overall rank %d/%d), but via high leverage, not proportional coupling.",
+            if (mic_closest_strong) "CLOSEST" else "not the closest", if (length(mic_rank_strong)) as.character(mic_rank_strong) else "NA", mic_rank, nrow(closeness)),
+    "", "**Verdict.** ", mic_verdict(mode),
+    "",
+    "## All compounds shown in the graphs (ordered by ATeam leverage)",
+    unlist(lapply(cmet$blind_compound_id, comp_block, mode = mode)),
+    "## Reading guide",
+    "- 'ATeam-dominant' = large standardized reporter shift with limited eccentricity change (near-vertical/horizontal trajectory).",
+    "- 'morphology-dominant' = large eccentricity shift with smaller reporter shift.",
+    "- Distance to the common line and Level-4 status come from `expanded_effect_space_distance_to_common_line.csv`,",
+    "  `expanded_window_local_slopes_and_gates.csv`, and `expanded_QC_relaxation_ladder.csv`.",
+    "- Nothing here asserts ATP up/down, mechanism, mediation, or causal direction.")
 }
+mic_doc <- interp_doc   # keep old name as an alias for any external callers
 report_doc <- function(mode) c(
   "# Expanded Compound/Window Analysis - Work Report",
   "",
@@ -150,6 +207,12 @@ report_doc <- function(mode) c(
   "## Figures (PNG + SVG; blinded public + real-name internal)",
   "- figS00 inclusion map; figS01 full-range effect-space; figS02 Compound_017 full-vs-high zoom; figS03 full-vs-high slope-space;",
   "  figS04 dose curves by plate; figS05 entropy effect-space; figS06 heterogeneity effect-space; figS07 QC gate matrix; figS08 QC relaxation ladder.",
+  "- figS01 trajectory lines are DOSE-ORDERED (explicit segment table joining ascending concentration within each",
+  "  compound-window; a hard line-order audit fails the build otherwise - they are NOT reordered by x/y or label).",
+  "- figS01 variants: `_dose_labels_all` (every dose labelled), `_dose_labels_key` (Compound_017 + main spread movers),",
+  "  `_no_lines_dose_labels` (points + dose labels, no trajectory). Lines are ascending-dose guides, not fitted curves.",
+  "- Per-compound interpretation for ALL compounds shown: `EXPANDED_Compound_017_INTERPRETATION.md` (blinded public);",
+  "  a real-name-labelled copy lives in the gitignored internal package.",
   "",
   "## Proposed main-paper set",
   "- Main text: figS00, figS01, figS02, figS03, figS05 (entropy) or figS06 (heterogeneity), figS07.",

@@ -36,6 +36,12 @@ ATeam = reporter signal (never given an ATP up/down interpretation); no causal m
 ## Figures (PNG + SVG; blinded public + real-name internal)
 - figS00 inclusion map; figS01 full-range effect-space; figS02 Compound_017 full-vs-high zoom; figS03 full-vs-high slope-space;
   figS04 dose curves by plate; figS05 entropy effect-space; figS06 heterogeneity effect-space; figS07 QC gate matrix; figS08 QC relaxation ladder.
+- figS01 trajectory lines are DOSE-ORDERED (explicit segment table joining ascending concentration within each
+  compound-window; a hard line-order audit fails the build otherwise - they are NOT reordered by x/y or label).
+- figS01 variants: `_dose_labels_all` (every dose labelled), `_dose_labels_key` (Compound_017 + main spread movers),
+  `_no_lines_dose_labels` (points + dose labels, no trajectory). Lines are ascending-dose guides, not fitted curves.
+- Per-compound interpretation for ALL compounds shown: `EXPANDED_Compound_017_INTERPRETATION.md` (blinded public);
+  a real-name-labelled copy lives in the gitignored internal package.
 
 ## Proposed main-paper set
 - Main text: figS00, figS01, figS02, figS03, figS05 (entropy) or figS06 (heterogeneity), figS07.
