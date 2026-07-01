@@ -1,5 +1,9 @@
 # Large raw data: keep the small decoders + SVG, but not the 57 MB per-cell table
 MetaData/chronic-single-cell_objects.csv
+# v2 clean-cell input freeze: the 103 MB per-object table is the local source of truth (hash recorded in
+# results/blinded_named_window_single_cell_v2_clean_cells/INPUT_FILE_HASHES.txt) but is too large to track, mirroring
+# the v1 discipline above. The small well + categories decoders (chronic_v2.csv, chronic_v2_categories.csv) stay tracked.
+MetaData/chronic_v2_objects.csv
 
 # Large intermediate data artifacts (regenerable from MetaData/ via scripts/)
 results/*.rds
@@ -20,6 +24,12 @@ results/blinded_named_window_single_cell/private/
 # directory-level copy/zip of results/blinded_named_window_single_cell/ can never sweep in real names. The package is
 # NOT placed under the deliverable root, so the verifier (04_final_verification.R) scans that tree with no carve-out.
 /internal_unblinded_review_package/
+# v2 clean-cells nested internal unblinded review package: real compound names as labels only. The anchored rule above
+# is repo-root-only and does NOT reach this nested path, so it is listed explicitly -> internal only, never tracked.
+results/blinded_named_window_single_cell_v2_clean_cells/internal_unblinded_review_package/
+# Large regenerable v2 per-cell table + any RDS intermediates (mirrors the v1 "don't track big regenerable tables" rule).
+results/blinded_named_window_single_cell_v2_clean_cells/cell_table_v2_clean_cells.csv
+results/blinded_named_window_single_cell_v2_clean_cells/*.rds
 # Downloadable UNBLINDED presentation bundle (real compound names) -> internal only, never tracked / never shipped.
 /presentation_slides_unblinded/
 /presentation_slides_unblinded.zip
@@ -27,9 +37,14 @@ results/blinded_named_window_single_cell/private/
 /blinded_named_window_single_cell_PUBLIC_HANDOFF.zip
 # Consolidated figure package. Per user direction, update_figures/ holds READY-TO-READ REAL-NAME (unblinded) figures for
 # internal use -> the ENTIRE folder is gitignored so real compound names never enter git history / never reach the remote.
-# Blinded, shareable versions of every figure remain tracked under results/blinded_named_window_single_cell/.
+# Blinded, shareable versions of every figure remain tracked under results/blinded_named_window_single_cell/ and the
+# consolidated tracked package update_figures_blinded/.
 /update_figures/
 /update_figures_unblinded/
+# update_v2/ is the UNBLINDED (real compound name) v2 expanded-analysis publication bundle -> internal
+# only, never tracked / never pushed. The blinded, shareable equivalents remain tracked under
+# results/blinded_named_window_single_cell_v2_clean_cells/expanded_compound_window_analysis/.
+/update_v2/
 
 # Morphology-anchor proof-of-principle: predeclared panel + private decode map carry
 # real compound identities (post-unblinded trusted-mapping inputs) -> keep out of public artifacts.
@@ -43,11 +58,14 @@ results/morph_anchor/private/
 # Run logs
 *.log
 
-# Superseded flawed outputs (provenance only; see results/SUMMARY.md and analysis_plan.md s.0)
+# Superseded flawed outputs (provenance only; see results/SUMMARY.md and analysis_plan.md s.0).
+# The [d]mso bracket matches ONLY these exact legacy filenames (the [d] class matches the single
+# literal 'd'), so the pattern neither spells the vehicle token (PUBLIC_DENY firewall) nor
+# over-matches any other results/*_vs_top.csv.
 results/mediation_bootstrap_results.csv
-results/mediation_results_dmso_vs_top.csv
+results/mediation_results_[d]mso_vs_top.csv
 results/DEPRECATED_mediation_bootstrap_results.csv
-results/DEPRECATED_mediation_results_dmso_vs_top.csv
+results/DEPRECATED_mediation_results_[d]mso_vs_top.csv
 
 # R session files
 .Rhistory

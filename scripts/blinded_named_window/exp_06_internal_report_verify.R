@@ -1,0 +1,388 @@
+#!/usr/bin/env Rscript
+# exp_06_internal_report_verify.R
+# (1) internal unblinded annotated copies (real names as label columns only,
+#     invariance-asserted), (2) Compound_017 range-dependence interpretation,
+# (3) EXPANDED_WORK_REPORT.md, (4) leak / entropy-rule / wording verification of
+# the expanded PUBLIC outputs.
+suppressPackageStartupMessages({ library(data.table) })
+a0 <- commandArgs(FALSE); fa <- grep("^--file=", a0, value = TRUE)[1]
+sd <- if (!is.na(fa)) dirname(normalizePath(sub("^--file=", "", fa), mustWork = TRUE)) else getwd()
+source(file.path(sd, "_exp_common.R"))
+STOP <- function(...) stop(sprintf(...), call. = FALSE)
+
+# ---------------------------------------------------------------------------
+# 1. Internal annotation (add real_compound label; assert non-label columns unchanged).
+# ---------------------------------------------------------------------------
+extract_bid <- function(v) regmatches(v, regexpr("Compound_[0-9]{3}", v))
+real_of <- function(v) { bid <- rep(NA_character_, length(v)); mm <- regexpr("Compound_[0-9]{3}", v)
+  hit <- mm > 0; bid[hit] <- regmatches(v, mm); EXP_COMPOUNDS$real_display[match(bid, EXP_COMPOUNDS$blind_compound_id)] }
+annotate_internal <- function(fname, out) {
+  dt <- fread(file.path(EXP_OUT, fname)); base <- copy(dt)
+  key_col <- intersect(c("blind_compound_id","compound_display","window_label","dataset"), names(dt))[1]
+  if (is.na(key_col)) { fwrite(dt, file.path(EXP_INTERNAL, out)); return(invisible()) }
+  dt[, real_compound := real_of(as.character(get(key_col)))]
+  for (cc in names(base)) if (!identical(base[[cc]], dt[[cc]])) STOP("internal annotation altered column '%s' in %s", cc, fname)
+  fwrite(dt, file.path(EXP_INTERNAL, out))
+}
+# NOTE: expanded_window_manifest / dose_availability / name_resolution already have RICHER internal
+# copies written by exp_01 (real raw labels), so they are intentionally NOT re-annotated here.
+for (f in c("expanded_effect_space_level_vs_DMSO_standardized.csv",
+            "expanded_effect_space_cell_to_cell_spread_vs_DMSO_standardized.csv",
+            "expanded_effect_space_ATeam_vs_entropy_vs_DMSO_standardized.csv",
+            "expanded_effect_space_model_summary.csv","expanded_effect_space_ratio_summary.csv",
+            "expanded_effect_space_window_slope_summary.csv","expanded_window_local_slopes_and_gates.csv",
+            "expanded_effect_space_Compound_017_full_vs_high_summary.csv",
+            "expanded_QC_relaxation_ladder.csv"))
+  annotate_internal(f, sub("\\.csv$", "_UNBLINDED.csv", f))
+
+# ---------------------------------------------------------------------------
+# 2. Report numbers + Compound_017 interpretation.
+# ---------------------------------------------------------------------------
+avail  <- fread(file.path(EXP_OUT, "expanded_compound_dose_availability.csv"))
+models <- fread(file.path(EXP_OUT, "expanded_effect_space_model_summary.csv"))
+gates  <- fread(file.path(EXP_OUT, "expanded_window_local_slopes_and_gates.csv"))
+ladder <- fread(file.path(EXP_OUT, "expanded_QC_relaxation_ladder.csv"))
+lvl    <- fread(file.path(EXP_OUT, "expanded_effect_space_level_vs_DMSO_standardized.csv"))
+common <- models[dataset == "all_consolidated_full", through_origin_slope]
+mic_full <- models[dataset == "Compound_017_full", through_origin_slope]
+mic_high <- models[dataset == "Compound_017_high", through_origin_slope]
+
+# residual distance to the common line per full-range compound (smaller = closer to dashed line),
+# plus each compound's LEVERAGE (max |a_sd|). "Closeness" among STRONG responders (max|a_sd|>=10)
+# is the meaningful comparison -- weak movers near the origin are trivially close to any line.
+full_pts <- lvl[window_type == "full", .(a_sd = mean(a_sd), ecc_sd = mean(ecc_sd)), by = .(blind_compound_id, dose_uM)]
+full_pts[, resid := abs(ecc_sd - common * a_sd)]
+closeness <- full_pts[, .(mean_abs_resid_to_common_line = mean(resid, na.rm = TRUE),
+                          leverage_max_abs_a_sd = max(abs(a_sd), na.rm = TRUE)), by = blind_compound_id][order(mean_abs_resid_to_common_line)]
+mic_rank <- which(closeness$blind_compound_id == "Compound_017")
+mic_closer <- mic_rank == 1L
+strong <- closeness[leverage_max_abs_a_sd >= 10][order(mean_abs_resid_to_common_line)]  # strong-responder tier
+mic_rank_strong <- which(strong$blind_compound_id == "Compound_017")
+mic_closest_strong <- length(mic_rank_strong) && mic_rank_strong == 1L
+# leverage: common through-origin slope refit WITHOUT Compound_017 (its A-dominant point flattens the line)
+common_noMIC <- tryCatch(coef(lm(ecc_sd ~ 0 + a_sd, full_pts[blind_compound_id != "Compound_017"]))[["a_sd"]], error = function(e) NA_real_)
+closeness_out <- merge(closeness, EXP_COMPOUNDS[, .(blind_compound_id, compound_key)], by = "blind_compound_id", sort = FALSE)
+exp_fwrite_pub(closeness_out[order(mean_abs_resid_to_common_line), .(blind_compound_id, compound_display = blind_compound_id,
+  mean_abs_resid_to_common_line = round(mean_abs_resid_to_common_line, 2), leverage_max_abs_a_sd = round(leverage_max_abs_a_sd, 1),
+  strong_responder = leverage_max_abs_a_sd >= 10)], "expanded_effect_space_distance_to_common_line.csv")
+annotate_internal("expanded_effect_space_distance_to_common_line.csv", "expanded_effect_space_distance_to_common_line_UNBLINDED.csv")
+
+L4_strict <- gates[ratio_reportable == TRUE, window_label]
+L4_relax_only <- ladder[first_level_reaching_L4 != "never" & !(window_label %in% L4_strict), window_label]
+mic_full_first <- ladder[window_label == "Compound_017_full", first_level_reaching_L4]
+mic_high_first <- ladder[window_label == "Compound_017_high", first_level_reaching_L4]
+
+# mode-aware compound labeler: public = blinded id; internal = "Real (Compound_0NN)"
+clab <- function(bid, mode) if (mode == "internal")
+  sprintf("%s (%s)", EXP_COMPOUNDS$real_display[match(bid, EXP_COMPOUNDS$blind_compound_id)], bid) else bid
+mic_av <- avail[blind_compound_id == "Compound_017"]; ua_av <- avail[blind_compound_id == "Compound_016"]
+# per-compound window description, generated from EXP_WINDOWS so the report can never go stale on
+# the window count/structure (full shown as "full"; low/high shown with their dose bounds).
+win_grp <- EXP_WINDOWS[order(dose_min), .(d = paste(fifelse(window_type == "full", "full",
+  sprintf("%s(%g-%g)", window_type, dose_min, dose_max)), collapse = " + ")), by = blind_compound_id]
+
+mic_verdict <- function(mode) {
+  m17 <- clab("Compound_017", mode); c18 <- clab("Compound_018", mode); c15 <- clab("Compound_015", mode)
+  sprintf(paste0("%s sits CLOSE to the common through-origin line among the strong-responding compounds (it is the ",
+    "closest of the strong movers, nearer than %s or %s), which reproduces the V1 observation. ",
+    "But that proximity is driven by (i) a WEAK morphology response - eccentricity dose-slope is small and not ",
+    "significant on the full range (|t|<2), though ln(area) is weakly significant and the 3-10 uM eccentricity ",
+    "slope approaches significance - and (ii) HIGH LEVERAGE: %s has by far the largest standardized ATeam effect ",
+    "(|a_sd| up to ~60), so its near-flat trajectory partly DEFINES the shallow common line. It is therefore ",
+    "A-dominant / near-threshold, not a confirmed proportional-coupling compound: under strict gates it stays at ",
+    "Level 1 (full and 3-10) and never reaches Level 4 even under unsafe relaxation. Range-dependent: the morphology ",
+    "response is slightly stronger in 3-10 uM than full range. This remains descriptive co-response, not proportional ",
+    "coupling, causation, mediation, or direction."), m17, c18, c15, m17)
+}
+mic_doc <- function(mode) {
+  m17 <- clab("Compound_017", mode)
+  c(sprintf("# Expanded %s Interpretation", m17), "",
+    sprintf("- %s full-range local effect-space slope: **%.3f**; 3-10 uM slope: **%.3f**.", m17, mic_full, mic_high),
+    sprintf("- ATeam reporter dose response is STRONG (large |a_sd|, up to ~60); eccentricity response is WEAK (|t|<2 full range)."),
+    sprintf("- Common through-origin (dashed) line slope: **%.3f** with all 7 compounds, but **%.3f** when %s is EXCLUDED (a %.3f leverage shift) - %s's near-flat A-dominant trajectory flattens/defines the shared line.", common, common_noMIC, m17, common_noMIC - common, m17),
+    sprintf("- Distance to the dashed line: rank %d of %d overall; among STRONG responders (|a_sd|>=10) rank %s -> %s the closest strong mover.",
+            mic_rank, nrow(closeness), if (length(mic_rank_strong)) as.character(mic_rank_strong) else "NA", if (mic_closest_strong) "IS" else "is NOT"),
+    sprintf("- Leverage: %s has the largest standardized ATeam effect, so it partly defines the shallow line.", m17),
+    sprintf("- First gate-relaxation level reaching Level 4: full = **%s**, high = **%s** (i.e. never under strict gates).", mic_full_first, mic_high_first),
+    "", "## Verdict", mic_verdict(mode), "",
+    "Descriptive only. ATeam is a reporter signal (a mathematical quantity, never given an ATP up/down interpretation). Not causal mediation or direction.")
+}
+report_doc <- function(mode) c(
+  "# Expanded Compound/Window Analysis - Work Report",
+  "",
+  "Methods/sensitivity extension consolidating the compound/window set for the coupling-style graphing on the",
+  "latest v2 clean-cell data. Does not overwrite the strict named-window package. Descriptive co-response only;",
+  "ATeam = reporter signal (never given an ATP up/down interpretation); no causal mediation or direction.",
+  "",
+  "## Inputs",
+  "- MetaData files: `chronic_v2.csv`, `chronic_v2_objects.csv`, `chronic_v2_categories.csv` (see strict `INPUT_FILE_HASHES.txt`).",
+  sprintf("- Single source of truth: `expanded_window_manifest.csv` (%d consolidated compounds, %d windows).", nrow(EXP_COMPOUNDS), nrow(EXP_WINDOWS)),
+  "",
+  "## Dose availability",
+  sprintf("- %s: %d doses available, missing {%s}; full-range valid=%s, high(3-10) valid=%s.",
+          clab("Compound_017", mode), mic_av$n_available_doses, mic_av$missing_doses, mic_av$full_range_valid, mic_av$high_range_3_10_valid),
+  sprintf("- %s: %d doses, missing {%s}; full valid=%s.", clab("Compound_016", mode), ua_av$n_available_doses, ua_av$missing_doses, ua_av$full_range_valid),
+  sprintf("- %s, %s, %s, %s, %s: 9 doses each; full ranges valid.",
+          clab("Compound_018", mode), clab("Compound_015", mode), clab("Compound_011", mode), clab("Compound_009", mode), clab("Compound_002", mode)),
+  sprintf("- %s and %s present; the run FAILS LOUD if either is missing (they are not).", clab("Compound_017", mode), clab("Compound_016", mode)),
+  "",
+  "## Runs",
+  sprintf("- %s full AND 3-10 both ran successfully. %s full ran successfully.", clab("Compound_017", mode), clab("Compound_016", mode)),
+  "",
+  "## Effect-space diagnostics",
+  sprintf("- Common through-origin slope (all consolidated full-range): **%.4f** (R2=%.2f - weak; no strong shared line).",
+          common, models[dataset == "all_consolidated_full", through_origin_r2]),
+  sprintf("- %s full slope: **%.4f**; 3-10 slope: **%.4f** (both flat).", clab("Compound_017", mode), mic_full, mic_high),
+  sprintf("- Is %s close to the dashed line? Among STRONG responders (|a_sd|>=10) it is the **%s** (rank %s of the strong movers; overall rank %d/%d) - closer than %s / %s. Its morphology response is weak and its ATeam leverage is largest, so it partly defines the shallow line (see `expanded_effect_space_distance_to_common_line.csv`).",
+          clab("Compound_017", mode), if (mic_closest_strong) "CLOSEST" else "not the closest", if (length(mic_rank_strong)) as.character(mic_rank_strong) else "NA", mic_rank, nrow(closeness), clab("Compound_018", mode), clab("Compound_015", mode)),
+  sprintf("- %s: strong ATeam decrease with a weak eccentricity response (A-dominant / near-threshold); morphology is slightly stronger in 3-10 uM than full range.", clab("Compound_017", mode)),
+  "",
+  "## Strict-gate outcomes across expanded windows",
+  sprintf("- Windows reaching **Level 4 under STRICT gates: %d** {%s}.", length(L4_strict), if (length(L4_strict)) paste(L4_strict, collapse = ", ") else "none"),
+  sprintf("- Windows reaching Level 4 **only under sensitivity relaxation: %d** {%s}.", length(L4_relax_only), if (length(L4_relax_only)) paste(L4_relax_only, collapse = ", ") else "none"),
+  sprintf("- %s (full and high): never reaches Level 4, even under unsafe relaxation (see `expanded_QC_relaxation_ladder.csv`).", clab("Compound_017", mode)),
+  "",
+  "## Warnings",
+  sprintf("- %s is an 8-dose compound (0.09 uM absent); full-range window effectively spans 0.15-10 uM (reported, not silently dropped).", clab("Compound_017", mode)),
+  "- Low retention at top doses in several windows caps the strict ladder (see QC gate matrix figS07).",
+  "- The common through-origin fit is weak (R2 ~ 0.13): compound responses are heterogeneous, not a single shared proportional line.",
+  "",
+  "## Figures (PNG + SVG; blinded public + real-name internal)",
+  "- figS00 inclusion map; figS01 full-range effect-space; figS02 Compound_017 full-vs-high zoom; figS03 full-vs-high slope-space;",
+  "  figS04 dose curves by plate; figS05 entropy effect-space; figS06 heterogeneity effect-space; figS07 QC gate matrix; figS08 QC relaxation ladder.",
+  "",
+  "## Proposed main-paper set",
+  "- Main text: figS00, figS01, figS02, figS03, figS05 (entropy) or figS06 (heterogeneity), figS07.",
+  "- Supplement: figS04 dose curves, figS08 relaxation ladder, and remaining sensitivity/faceted plots.",
+  "",
+  "## Interpretation", mic_verdict(mode))
+
+exp_write_pub(mic_doc("public"), "EXPANDED_Compound_017_INTERPRETATION.md")
+writeLines(mic_doc("internal"), file.path(EXP_INTERNAL, sprintf("EXPANDED_%s_INTERPRETATION.md", gsub("[^A-Za-z0-9]+", "", EXP_COMPOUNDS$real_display[match("Compound_017", EXP_COMPOUNDS$blind_compound_id)]))))
+exp_write_pub(report_doc("public"), "EXPANDED_WORK_REPORT.md")
+writeLines(report_doc("internal"), file.path(EXP_INTERNAL, "EXPANDED_WORK_REPORT_UNBLINDED.md"))
+
+# ---------------------------------------------------------------------------
+# 3b. README.md (spec section 10) - public, name-free.
+# ---------------------------------------------------------------------------
+model_r2 <- models[dataset == "all_consolidated_full", through_origin_r2]
+readme <- c(
+  "# Expanded Compound/Window Analysis (v2 clean-cells) - README",
+  "",
+  "Methods/sensitivity extension that CONSOLIDATES the compound/window set for the ATeam-morphology",
+  "co-response (effect-space / slope-space) diagnostics on the latest v2 clean-cell data. It is additive:",
+  "it never overwrites the strict named-window package or any frozen prior deliverable.",
+  "",
+  "## Scientific posture (direction-neutral)",
+  "- A = ATeam reporter signal (a mathematical quantity, NEVER given an ATP up/down interpretation).",
+  "- M = mitochondrial morphology / structural-texture endpoint.",
+  "- These are DESCRIPTIVE co-response and proportional-local-coupling diagnostics. They do NOT establish",
+  "  drug->ATeam->morphology or drug->morphology->ATeam mediation, causal direction, or mechanism. Hypothesis-generating only.",
+  "",
+  "## Inputs (exact files)",
+  "- `MetaData/chronic_v2.csv` (per-well), `MetaData/chronic_v2_objects.csv` (per-cell), `MetaData/chronic_v2_categories.csv` (decode index).",
+  "- Well-level summary: `../well_summary_v2_clean_cells.rds` (built by the strict v2 pipeline; not from /mnt/data).",
+  "- Input MD5 hashes + git SHA: see `EXPANDED_ANALYSIS_PROVENANCE.md`.",
+  "",
+  "## Single source of truth (`expanded_window_manifest.csv`)",
+  sprintf("- %d consolidated compounds, %d windows. Every downstream table and figure filters from this manifest.", nrow(EXP_COMPOUNDS), nrow(EXP_WINDOWS)),
+  sprintf("- Compounds (blinded): %s.", paste(EXP_COMPOUNDS$blind_compound_id, collapse = ", ")),
+  sprintf("- Windows: %s.", paste(vapply(seq_len(nrow(win_grp)), function(i) sprintf("%s %s", win_grp$blind_compound_id[i], win_grp$d[i]), character(1)), collapse = "; ")),
+  "- Compounds dropped from the prior expanded set are legacy reference only; real names live in the internal package.",
+  "",
+  "## Feature definitions (v2 clean-cells profile: Winsorized mean / variance / entropy)",
+  "- A_level = Winsorized mean P1-P99 of pixel values in ATeam Subcellular (per cell), aggregated to well level.",
+  "- M_ecc_level = Winsorized mean P1-P99 of eccentricity in Morph Subcellular.",
+  "- cell-to-cell spread = variance of the per-well single-cell distribution of A_level / M_ecc_level (differences BETWEEN cells in a well).",
+  "- within-cell variance = variance of pixel/eccentricity values INSIDE each cell (spatial), then averaged to well level.",
+  "- Entropy endpoint = Winsorized mean P1-P99 of the normalized-share entropy of intramitochondrial thickness (mean form ONLY; entropy median/MAD are never used as a primary endpoint or in a primary figure).",
+  "",
+  "## Standardization (plate-matched vs DMSO)",
+  "- For endpoint E and plate p: ref_p = mean over that plate's DMSO main-vehicle wells; sd_p = SD over those DMSO wells.",
+  "- Per treated well: raw effect = E_well - ref_p; standardized effect = (E_well - ref_p) / sd_p.",
+  "- a_sd = mean standardized ATeam effect over the window x dose wells; ecc_sd = same for eccentricity; entropy_sd likewise.",
+  "- This matches the strict v2 effect-space standardization exactly (see `../effect_space_level_vs_vehicle_standardized_v2.csv`).",
+  "",
+  "## Diagnostic models",
+  "- (A) common through-origin descriptive slope: ecc_sd ~ 0 + a_sd (the dashed line).",
+  "- (B) free-intercept association: ecc_sd ~ a_sd.",
+  "- (C) compound/window-specific through-origin slopes (ecc_sd ~ 0 + a_sd within each window).",
+  "- (D) Pearson + Spearman across dose points.",
+  "- (E) morphology/ATeam effect ratio spread, only where |a_sd| >= 0.5 (safe denominator).",
+  "- Local dose-response slopes b_A, b_M and the strict QC gates use well-level lm(E ~ log10(dose) + plate).",
+  "",
+  "## Required compounds Compound_017 and Compound_016 analyzability",
+  sprintf("- Compound_017: full-range analyzable = %s (available doses %s; 0.09 uM absent -> reported, not silently dropped); 3-10 uM high-range analyzable = %s. BOTH ran.",
+          mic_av$full_range_valid, mic_av$available_doses, mic_av$high_range_3_10_valid),
+  sprintf("- Compound_016: full-range analyzable = %s. Added at full dose range and ran successfully.", ua_av$full_range_valid),
+  "",
+  "## How to read the dashed common line",
+  "- The dashed line is a DESCRIPTIVE common through-origin fit across compounds. Proximity to it is a diagnostic for a",
+  "  shared proportional relationship - it is NOT evidence of mediation, causal direction, or mechanism.",
+  sprintf("- Here the shared line is weak (slope %.3f, R2 %.2f; it shifts to %.3f when Compound_017 is excluded): no single strong shared proportional line.",
+          common, model_r2, common_noMIC),
+  "",
+  "## Recommended figures / blinding / non-causal statement",
+  "- Recommended main-text figures and the full/high interpretation rules are in `EXPANDED_WORK_REPORT.md`.",
+  "- This folder is PUBLIC and name-free (blinded ids). Real compound names appear ONLY in the gitignored",
+  "  `internal_unblinded_review_package/expanded_compound_window_analysis/` copies, as labels that never change any",
+  "  threshold, window, gate, or conclusion.",
+  "- Nothing here establishes causal mediation or direction; the strongest reportable claim is proportional LOCAL",
+  "  coupling (Evidence Level 4) within a window, which is descriptive and hypothesis-generating, not mechanistic.")
+exp_write_pub(readme, "README.md")
+
+# ---------------------------------------------------------------------------
+# 3c. EXPANDED_ANALYSIS_PROVENANCE.md (spec section 10) - public, name-free.
+# ---------------------------------------------------------------------------
+git_sha <- tryCatch(trimws(system2("git", c("-C", shQuote(ROOT), "rev-parse", "HEAD"), stdout = TRUE, stderr = FALSE))[1], error = function(e) "unavailable")
+git_dirty <- tryCatch(length(system2("git", c("-C", shQuote(ROOT), "status", "--porcelain"), stdout = TRUE, stderr = FALSE)) > 0, error = function(e) NA)
+inh <- tryCatch(tools::md5sum(c(INPUT_WELL_FILE, INPUT_OBJECT_FILE, INPUT_CATEGORY_FILE)), error = function(e) rep("unavailable", 3))
+run_stamp <- format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z")
+pub_inv <- sort(sub(paste0(EXP_OUT, "/"), "", list.files(EXP_OUT, recursive = TRUE, full.names = TRUE)))
+prov <- c(
+  "# Expanded Analysis - Provenance",
+  "",
+  sprintf("- Git commit (HEAD): `%s`%s", git_sha, if (isTRUE(git_dirty)) "  (working tree has uncommitted expanded-analysis files)" else ""),
+  sprintf("- Run timestamp: %s  (provenance only; the data CSV outputs are deterministic and timestamp-free)", run_stamp),
+  sprintf("- Feature profile: `%s`", PROFILE_NAME),
+  "",
+  "## Input file MD5 hashes",
+  sprintf("- MetaData/chronic_v2.csv: `%s`", inh[[1]]),
+  sprintf("- MetaData/chronic_v2_objects.csv: `%s`", inh[[2]]),
+  sprintf("- MetaData/chronic_v2_categories.csv: `%s`", inh[[3]]),
+  "",
+  "## Scripts (relative to repo root)",
+  "- scripts/blinded_named_window/_exp_common.R",
+  "- scripts/blinded_named_window/exp_01_manifest_and_availability.R",
+  "- scripts/blinded_named_window/exp_02_effect_space.R",
+  "- scripts/blinded_named_window/exp_03_models.R",
+  "- scripts/blinded_named_window/exp_04_figures.R",
+  "- scripts/blinded_named_window/exp_05_qc_figures.R",
+  "- scripts/blinded_named_window/exp_06_internal_report_verify.R",
+  "- driver: scripts/blinded_named_window/exp_run_all.R",
+  "",
+  "## Generated public file inventory (this README + provenance excluded)",
+  paste0("- ", pub_inv),
+  "",
+  "## Deviations from the requested compound/window set",
+  "- Compound_009 / Compound_002 / Compound_016: full-range window ONLY (no high window defined), per the refined consolidated spec.",
+  "- 5 compounds excluded from the main consolidated set (legacy reference only).",
+  sprintf("- Compound_017 full range effectively spans its observed doses (missing {%s} in the analysis-eligible set).", mic_av$missing_doses),
+  "",
+  "## Missing-dose warnings",
+  sprintf("- Compound_017: missing {%s} (reported, not silently dropped). All other consolidated compounds have the full 9-dose grid.", mic_av$missing_doses))
+exp_write_pub(prov, "EXPANDED_ANALYSIS_PROVENANCE.md")
+
+# ---------------------------------------------------------------------------
+# 4. Verification of expanded PUBLIC outputs (leak / entropy-rule / wording).
+# ---------------------------------------------------------------------------
+allf <- list.files(EXP_OUT, recursive = TRUE, full.names = TRUE)
+# exclude this verifier's own report (it quotes token names in its check labels and would self-flag)
+pubf <- allf[grepl("\\.(csv|md|txt|svg)$", allf) & basename(allf) != "EXPANDED_FINAL_CHECKS.md"]
+# Two-track leak scan:
+#  CONTENT tokens: specific fixed substrings on RAW lowercased content. Uses plate ids dst1/dst2/dst3
+#    (NOT bare 'dst', which false-positives in SVG path data and on legitimate `Position Name`/`Barcode`
+#    column-name references); 'dmso' is the allowed vehicle and is intentionally absent for expanded.
+#  FILENAME tokens: alphanumeric-normalized (separators stripped) so hyphenated/spaced real-name
+#    variants all collapse to one form; scanned over ALL files incl PNG (>=4 alnum chars to avoid FP).
+CONTENT_TOKENS <- c("ampk","asp4132","betulinic","cil56","cl097","coh-sr4","cohsr4","chelerythrine",
+  "dihydrorotenone","rotenone","doxazosin","fccp","ibrutinib","ivermectin","ketoconazole","lp-pla2",
+  "pla2-in","masitinib","mic-100","mic100","pyridaben","r162","tw-37","ua-100","ua100","vbit","visomitin",
+  "ampk2","dst1","dst2","dst3","oligomycin")
+NRM <- function(s) gsub("[^a-z0-9]+", "", tolower(s))
+FNAME_TOKENS <- unique(NRM(CONTENT_TOKENS)); FNAME_TOKENS <- FNAME_TOKENS[nchar(FNAME_TOKENS) >= 4]
+fails <- c()
+# (a) FILENAME scan over ALL expanded files INCLUDING .png/.svg (a real name in a filename leaks too)
+for (f in allf[basename(allf) != "EXPANDED_FINAL_CHECKS.md"]) {
+  bn <- NRM(basename(f)); hit <- FNAME_TOKENS[vapply(FNAME_TOKENS, function(t) grepl(t, bn, fixed = TRUE), logical(1))]
+  if (length(hit)) fails <- c(fails, sprintf("%s :: filename:%s", sub(paste0(EXP_OUT, "/"), "", f), paste(hit, collapse = ", ")))
+}
+# (b) CONTENT scan over text files (raw lowercased content, fixed specific tokens)
+for (f in pubf) {
+  txt <- tolower(paste(tryCatch(readLines(f, warn = FALSE), error = function(e) ""), collapse = "\n"))
+  hit <- CONTENT_TOKENS[vapply(CONTENT_TOKENS, function(t) grepl(t, txt, fixed = TRUE), logical(1))]
+  if (length(hit)) fails <- c(fails, sprintf("%s :: content:%s", sub(paste0(EXP_OUT, "/"), "", f), paste(hit, collapse = ", ")))
+}
+fails <- unique(fails)
+raw_id_hit <- c()
+for (f in pubf[grepl("\\.(csv)$", pubf)]) { h <- tolower(trimws(names(fread(f, nrows = 0)))); if (any(h %in% RAW_ID_COLNAMES)) raw_id_hit <- c(raw_id_hit, basename(f)) }
+ent_hit <- pubf[vapply(pubf, function(f) { t <- tolower(paste(readLines(f, warn = FALSE), collapse = " ")); grepl("entropy_median", t, fixed = TRUE) || grepl("mad of segments measuring normalized share entropy", t, fixed = TRUE) }, logical(1))]
+atp_hit <- c()
+for (f in pubf[grepl("\\.(md|svg)$", pubf)]) { t <- tolower(paste(readLines(f, warn = FALSE), collapse = " "))
+  if (grepl("atp production", t, fixed = TRUE) || grepl("atp depletion", t, fixed = TRUE) || grepl("atp synthesis", t, fixed = TRUE) || grepl("atp loss", t, fixed = TRUE) ||
+      grepl("causal mediation established", t, fixed = TRUE) || grepl("mediation established", t, fixed = TRUE)) atp_hit <- c(atp_hit, basename(f)) }
+
+# PNG<->SVG pairing: every plot must have both formats (public AND internal figure dirs).
+pair_fail <- c()
+for (fd in c(EXP_FIG, EXP_INT_FIG)) {
+  ps <- sub("\\.png$", "", list.files(fd, pattern = "\\.png$")); ss <- sub("\\.svg$", "", list.files(fd, pattern = "\\.svg$"))
+  if (length(setdiff(ps, ss))) pair_fail <- c(pair_fail, sprintf("%s PNG w/o SVG: %s", basename(dirname(fd)), paste(setdiff(ps, ss), collapse = ", ")))
+  if (length(setdiff(ss, ps))) pair_fail <- c(pair_fail, sprintf("%s SVG w/o PNG: %s", basename(dirname(fd)), paste(setdiff(ss, ps), collapse = ", ")))
+}
+n_pub_png <- length(list.files(EXP_FIG, pattern = "\\.png$"))
+
+# DUPLICATE column headers in any public+internal CSV (a malformed table).
+dup_hdr <- c()
+for (f in c(pubf[grepl("\\.csv$", pubf)], list.files(EXP_INTERNAL, pattern = "\\.csv$", full.names = TRUE))) {
+  h <- names(fread(f, nrows = 0)); d <- unique(h[duplicated(h)])
+  if (length(d)) dup_hdr <- c(dup_hdr, sprintf("%s [%s]", basename(f), paste(d, collapse = ",")))
+}
+# WINDOW-SET consistency: EVERY expanded CSV that carries a window_label or dataset column must
+# reference EXACTLY the expected set - no missing AND no STALE/EXTRA rows (exact-set, not subset).
+# Scans ALL such CSVs (not a fixed list). window_label tables -> the manifest set; dataset tables
+# (model_summary / ratio_summary) -> all_consolidated_full + the manifest set; the MIC-only full-vs-high
+# summary -> its own {Compound_017_full, Compound_017_high} set.
+man_wl <- sort(unique(as.character(fread(file.path(EXP_OUT, "expanded_window_manifest.csv"))$window_label)))
+expected_ds  <- sort(c("all_consolidated_full", man_wl))
+mic_only_set <- sort(c("Compound_017_full", "Compound_017_high"))
+wl_incons <- c()
+for (f in list.files(EXP_OUT, pattern = "\\.csv$", full.names = TRUE)) {
+  d <- fread(f, showProgress = FALSE); col <- intersect(c("window_label", "dataset"), names(d))
+  if (!length(col)) next
+  vals <- sort(unique(as.character(d[[col[1]]])))
+  ref <- if (grepl("Compound_017_full_vs_high", basename(f))) mic_only_set
+         else if (col[1] == "dataset") expected_ds else man_wl
+  if (!identical(vals, ref)) wl_incons <- c(wl_incons, sprintf("%s: stale/extra={%s} missing={%s}",
+    basename(f), paste(setdiff(vals, ref), collapse = ","), paste(setdiff(ref, vals), collapse = ",")))
+}
+model_incons <- character()   # folded into the exact-set scan above
+
+# STALENESS guard: the "<N> windows" count stated in every generated public doc must equal the manifest
+# window count (catches a doc that was not regenerated after the window set changed).
+man_n <- length(man_wl)
+stale_docs <- c()
+for (d in list.files(EXP_OUT, pattern = "\\.md$", full.names = TRUE)) {
+  if (basename(d) == "EXPANDED_FINAL_CHECKS.md") next
+  txt <- paste(tryCatch(readLines(d, warn = FALSE), error = function(e) ""), collapse = " ")
+  ns <- suppressWarnings(as.integer(sub("[^0-9]*([0-9]+) windows.*", "\\1", regmatches(txt, gregexpr("[0-9]+ windows", txt))[[1]])))
+  ns <- ns[!is.na(ns)]
+  if (length(ns) && any(ns != man_n)) stale_docs <- c(stale_docs, sprintf("%s states %s windows (manifest has %d)", basename(d), paste(unique(ns), collapse = "/"), man_n))
+}
+
+status <- if (length(fails) || length(raw_id_hit) || length(ent_hit) || length(atp_hit) || length(pair_fail) ||
+              length(dup_hdr) || length(wl_incons) || length(model_incons) || length(stale_docs)) "FAIL" else "PASS"
+checks <- c(
+  sprintf("- [%s] real-compound/plate token scan across %d expanded public files (filenames incl PNG + content; DMSO vehicle allowed)", if (length(fails)) " " else "x", length(allf)),
+  sprintf("- [%s] no raw-identifier columns in public CSVs", if (length(raw_id_hit)) " " else "x"),
+  sprintf("- [%s] no entropy median/MAD in expanded public artifacts", if (length(ent_hit)) " " else "x"),
+  sprintf("- [%s] no ATP-production/depletion or 'mediation established' wording", if (length(atp_hit)) " " else "x"),
+  sprintf("- [%s] every plot has both PNG + SVG (%d public figure pairs)", if (length(pair_fail)) " " else "x", n_pub_png),
+  sprintf("- [%s] no duplicate column headers in any CSV", if (length(dup_hdr)) " " else "x"),
+  sprintf("- [%s] all per-window tables reference the same %d-window set as the manifest", if (length(wl_incons) || length(model_incons)) " " else "x", length(man_wl)),
+  sprintf("- [%s] generated docs are not stale (window count matches the manifest)", if (length(stale_docs)) " " else "x"))
+if (length(fails)) { cat("LEAK DETAIL (console only):\n", paste(fails, collapse = "\n"), "\n") }
+verify_md <- c(sprintf("# Expanded Analysis Final Checks - %s", status), "", checks,
+  if (status == "FAIL") c("", "## FAILURES (see console for token detail)",
+                          if (length(raw_id_hit)) paste("- raw-id columns:", paste(raw_id_hit, collapse = ", ")),
+                          if (length(ent_hit)) paste("- entropy median/MAD:", paste(basename(ent_hit), collapse = ", ")),
+                          if (length(atp_hit)) paste("- ATP/mediation wording:", paste(atp_hit, collapse = ", ")),
+                          if (length(pair_fail)) paste("-", pair_fail),
+                          if (length(stale_docs)) paste("- stale docs:", paste(stale_docs, collapse = "; ")),
+                          if (length(dup_hdr)) paste("- duplicate headers:", paste(dup_hdr, collapse = "; ")),
+                          if (length(wl_incons)) paste("- window-set inconsistent:", paste(wl_incons, collapse = ", ")),
+                          if (length(model_incons)) paste("- model_summary missing windows:", paste(model_incons, collapse = ", ")),
+                          if (length(fails)) paste("- token leak in", length(fails), "file(s)")) else c("", "All expanded verification checks passed."))
+exp_write_pub(verify_md, "EXPANDED_FINAL_CHECKS.md")
+cat(paste(verify_md, collapse = "\n"), "\n")
+cat(sprintf("\n[exp_06] internal annotated files: %d | %s\n", length(list.files(EXP_INTERNAL)), status))
+if (status == "FAIL") quit(status = 1)

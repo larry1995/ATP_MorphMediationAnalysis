@@ -1,0 +1,3 @@
+window_label,window_type,n_dose_levels,n_plates,min_retention,retention_qc,local_effect_space_through_origin_slope,common_line_slope,distance_to_common_line,local_bA,local_tA,local_bM,local_tM,slope_ratio_bM_over_bA,denominator_gate,one_slope_adequacy,plate_consistency,fieller_bounded,single_regime,slope_ratio_reportable,evidence_level,highest_allowed_conclusion
+Compound_017_full,full,8,3,0.404,FALSE,0.0359,-0.2486,7.543,-0.3774,-11.39,-0.0045,-1.72,0.0119,TRUE,FALSE,TRUE,TRUE,FALSE,FALSE,1,single_endpoint_response
+Compound_017_high,high,3,3,0.404,FALSE,0.0421,-0.2486,14.054,-0.621,-9.64,-0.0239,-1.94,0.0385,TRUE,TRUE,TRUE,TRUE,TRUE,FALSE,1,single_endpoint_response

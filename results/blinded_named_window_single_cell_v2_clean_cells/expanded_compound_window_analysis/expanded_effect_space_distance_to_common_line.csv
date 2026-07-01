@@ -1,0 +1,8 @@
+blind_compound_id,compound_display,mean_abs_resid_to_common_line,leverage_max_abs_a_sd,strong_responder
+Compound_016,Compound_016,1,1.6,FALSE
+Compound_011,Compound_011,3.59,9.7,FALSE
+Compound_009,Compound_009,4.64,3.9,FALSE
+Compound_002,Compound_002,4.64,4.4,FALSE
+Compound_017,Compound_017,7.54,61.5,TRUE
+Compound_015,Compound_015,13.44,35.4,TRUE
+Compound_018,Compound_018,13.92,27.7,TRUE
