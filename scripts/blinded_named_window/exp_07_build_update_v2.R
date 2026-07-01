@@ -1,43 +1,66 @@
 #!/usr/bin/env Rscript
 # exp_07_build_update_v2.R
-# Assemble the repo-root `update_v2/` shareable bundle. Per the requester's
-# preference, update_v2/ is the UNBLINDED (real compound name) publication bundle:
-# it is GITIGNORED (never tracked/shipped) and is REGENERATED every run from the
-# latest expanded internal (real-name) outputs, so it can never drift stale.
-# Real names are labels only; they never change any threshold, window, gate, or
-# conclusion. Blinded twins of every file remain under the tracked expanded folder.
+# Assemble the repo-root `update_v2/` shareable bundle. Per the requester's preference, update_v2/ is
+# the FULLY UNBLINDED (real compound name) publication bundle: it is GITIGNORED (never tracked/shipped)
+# and is REGENERATED every run from the latest expanded internal (real-name) outputs, so it can never
+# drift stale. Real names are labels only; they never change any threshold, window, gate, or conclusion.
+# Blinded twins of every file remain under the tracked expanded folder.
+#
+# "Fully unblinded" is ENFORCED here two ways: (1) every text file's content AND every filename has each
+# blinded Compound_NNN id substituted to its real display name; (2) a build-time NEGATIVE guard FAILS the
+# build if ANY Compound_NNN / Window_NNN token survives in a filename or text file. This closes the hole
+# where a bundle could pass while still carrying blinded ids.
 suppressPackageStartupMessages({ library(data.table) })
 a0 <- commandArgs(FALSE); fa <- grep("^--file=", a0, value = TRUE)[1]
 sd <- if (!is.na(fa)) dirname(normalizePath(sub("^--file=", "", fa), mustWork = TRUE)) else getwd()
 source(file.path(sd, "_exp_common.R"))
 STOP <- function(...) stop(sprintf(...), call. = FALSE)
+tick <- function(b) if (isTRUE(b)) "x" else " "
 
 BUNDLE <- file.path(ROOT, "update_v2")
 # safety: update_v2/ MUST be gitignored (it carries real compound names)
 ci <- suppressWarnings(system2("git", c("-C", shQuote(ROOT), "check-ignore", "-q", "update_v2/"), stdout = FALSE, stderr = FALSE))
 if (!identical(ci, 0L)) STOP("REFUSING to build: update_v2/ is NOT gitignored but holds real compound names. Add '/update_v2/' to .gitignore first.")
 
+# ---- runtime blind->real decode (from the gitignored key via _exp_common) ----
+dm <- setNames(EXP_COMPOUNDS$real_display, EXP_COMPOUNDS$blind_compound_id)   # Compound_0NN -> real display
+if (any(names(dm) == unname(dm)))
+  STOP("decode key/display names unavailable at runtime (a blinded id maps to itself) - refusing to build a silently-blinded update_v2.")
+sanit        <- function(s) gsub("[^A-Za-z0-9]+", "", s)                       # filename-safe real token
+unblind_txt  <- function(v) { for (b in names(dm)) v <- gsub(b, dm[[b]],        v,  fixed = TRUE); v }
+unblind_name <- function(fn) { for (b in names(dm)) fn <- gsub(b, sanit(dm[[b]]), fn, fixed = TRUE); fn }
+
 if (dir.exists(BUNDLE)) unlink(BUNDLE, recursive = TRUE)
 for (d in c(file.path(BUNDLE, "figures"), file.path(BUNDLE, "tables"))) dir.create(d, recursive = TRUE, showWarnings = FALSE)
 
-# ---- 1. real-name figures + tables (from the internal package) ----
+# ---- source-existence gate: the internal (real-name) outputs MUST exist ----
 int_figs <- list.files(EXP_INT_FIG, pattern = "\\.(png|svg)$", full.names = TRUE)
-for (f in int_figs) file.copy(f, file.path(BUNDLE, "figures", basename(f)), overwrite = TRUE)
-int_csv <- list.files(EXP_INTERNAL, pattern = "\\.csv$", full.names = TRUE)
-for (f in int_csv) file.copy(f, file.path(BUNDLE, "tables", basename(f)), overwrite = TRUE)
+int_csv  <- list.files(EXP_INTERNAL, pattern = "\\.csv$", full.names = TRUE)
+if (!length(int_figs) || !length(int_csv))
+  STOP("internal real-name outputs missing (figs=%d, csv=%d) - run exp_06 first; refusing to build a silently-blinded update_v2.",
+       length(int_figs), length(int_csv))
 
-# ---- 2. docs: real-name where available; blinded (name-free) provenance/glossary otherwise ----
-cp <- function(src, destname) if (file.exists(src)) invisible(file.copy(src, file.path(BUNDLE, destname), overwrite = TRUE))
-cp(file.path(EXP_INTERNAL, "EXPANDED_WORK_REPORT_UNBLINDED.md"), "EXPANDED_WORK_REPORT.md")     # real names
-# focus-compound interpretation: the internal filename embeds a runtime-derived real-name token,
-# so glob for it rather than hardcoding any compound name in this (tracked) source.
-for (f in list.files(EXP_INTERNAL, pattern = "^EXPANDED_.*_INTERPRETATION\\.md$", full.names = TRUE)) cp(f, basename(f))
-cp(file.path(EXP_OUT, "EXPANDED_ANALYSIS_PROVENANCE.md"), "EXPANDED_ANALYSIS_PROVENANCE.md")     # name-free provenance
-cp(file.path(ROOT, "docs", "ATeam_morphology_analysis_glossary_v2.md"), "ATeam_morphology_analysis_glossary_v2.md")
+# copy helpers that FULLY UNBLIND: text -> substitute content + rename; binary (png) -> rename only
+# (internal png labels are already real; its svg twin is text-scanned so any residue is still caught).
+put_text   <- function(src, destdir, destname = NULL) writeLines(unblind_txt(readLines(src, warn = FALSE)),
+                 file.path(destdir, if (is.null(destname)) unblind_name(basename(src)) else destname))
+put_binary <- function(src, destdir) file.copy(src, file.path(destdir, unblind_name(basename(src))), overwrite = TRUE)
 
-# real-name compound decode -> paper figure guide + bundle README
-dispmap <- setNames(EXP_COMPOUNDS$real_display, EXP_COMPOUNDS$blind_compound_id)
-c17 <- dispmap[["Compound_017"]]
+# ---- 1. figures (real content) ----
+for (f in int_figs) if (grepl("\\.png$", f)) put_binary(f, file.path(BUNDLE, "figures")) else put_text(f, file.path(BUNDLE, "figures"))
+# ---- 2. tables (internal real-data CSVs, fully unblinded) ----
+for (f in int_csv) put_text(f, file.path(BUNDLE, "tables"))
+# ---- 3. docs (fully unblinded; clean dest names) ----
+if (file.exists(file.path(EXP_INTERNAL, "EXPANDED_WORK_REPORT_UNBLINDED.md")))
+  put_text(file.path(EXP_INTERNAL, "EXPANDED_WORK_REPORT_UNBLINDED.md"), BUNDLE, "EXPANDED_WORK_REPORT.md")
+for (f in list.files(EXP_INTERNAL, pattern = "^EXPANDED_.*_INTERPRETATION\\.md$", full.names = TRUE)) put_text(f, BUNDLE)
+if (file.exists(file.path(EXP_OUT, "EXPANDED_ANALYSIS_PROVENANCE.md")))
+  put_text(file.path(EXP_OUT, "EXPANDED_ANALYSIS_PROVENANCE.md"), BUNDLE, "EXPANDED_ANALYSIS_PROVENANCE.md")
+if (file.exists(file.path(ROOT, "docs", "ATeam_morphology_analysis_glossary_v2.md")))
+  put_text(file.path(ROOT, "docs", "ATeam_morphology_analysis_glossary_v2.md"), BUNDLE, "ATeam_morphology_analysis_glossary_v2.md")
+
+# ---- 4. generated README + paper figure guide (real names via dm) ----
+c17 <- dm[["Compound_017"]]
 guide <- c(sprintf("# update_v2 - Recommended figures for the paper (UNBLINDED - %s etc.)", c17),
   "", "Consolidated 7-compound / 13-window ATeam-reporter x morphology co-response methods package.",
   "Descriptive only: A = ATeam reporter signal (never an ATP up/down claim); no causal mediation or direction.",
@@ -58,10 +81,11 @@ guide <- c(sprintf("# update_v2 - Recommended figures for the paper (UNBLINDED -
   "  reaches Level 4 even under unsafe relaxation (A-dominant, range-dependent).")
 writeLines(guide, file.path(BUNDLE, "BEST_FIGURES_TO_ILLUSTRATE.md"))
 
-man_int <- fread(file.path(BUNDLE, "tables", "expanded_window_manifest_UNBLINDED.csv"))
+man_files <- list.files(file.path(BUNDLE, "tables"), pattern = "window_manifest", full.names = TRUE)
+man_int <- if (length(man_files)) fread(man_files[1]) else data.table()
 man_n <- nrow(man_int)
 readme <- c("# update_v2 - v2 expanded compound/window bundle (UNBLINDED - real compound names)",
-  "", "**GITIGNORED - internal only, never track/ship.** Regenerated by",
+  "", "**GITIGNORED - internal only, never track/ship.** Fully unblinded; regenerated by",
   "`scripts/blinded_named_window/exp_07_build_update_v2.R` from the latest expanded outputs (never stale).",
   "Real compound names are labels only; they never change any threshold, window, gate, or conclusion.",
   "Blinded, shareable twins of everything live under",
@@ -70,25 +94,57 @@ readme <- c("# update_v2 - v2 expanded compound/window bundle (UNBLINDED - real 
   sprintf("- `figures/` : figS00-figS08 (PNG 300dpi + SVG), real-name labels (%d pairs).", length(int_figs) %/% 2L),
   sprintf("- `tables/`  : %d real-name analysis CSVs (manifest, dose availability, effect-space, models, gates, ladder).", length(int_csv)),
   "- `*.md`     : work report, focus-compound interpretation, provenance, glossary, figure guide.",
-  "", sprintf("## Consolidated set (%d windows; source of truth `tables/expanded_window_manifest_UNBLINDED.csv`)", man_n),
-  paste0("- ", man_int[, paste(sort(unique(compound_display)), collapse = ", ")]),
+  "", sprintf("## Consolidated set (%d windows; source of truth `tables/`)", man_n),
+  if (man_n && "compound_display" %in% names(man_int)) paste0("- ", man_int[, paste(sort(unique(compound_display)), collapse = ", ")]) else "- (see tables/)",
   "", "Posture: descriptive co-response only; not causal mediation or direction; entropy uses Winsorized mean only.")
 writeLines(readme, file.path(BUNDLE, "README.md"))
 
-# ---- 3. bundle checks (pairing + non-stale window count) ----
+# ============================ BUNDLE CHECKS ============================
+# (a) figure PNG/SVG pairing
 bp <- sub("\\.png$", "", list.files(file.path(BUNDLE, "figures"), pattern = "\\.png$"))
 bs <- sub("\\.svg$", "", list.files(file.path(BUNDLE, "figures"), pattern = "\\.svg$"))
 pair_ok <- identical(sort(bp), sort(bs))
+# (b) non-stale window count vs the source expanded manifest
 exp_man_n <- nrow(fread(file.path(EXP_OUT, "expanded_window_manifest.csv")))
 stale <- man_n != exp_man_n
-status <- if (pair_ok && !stale) "PASS" else "FAIL"
-writeLines(c(sprintf("# update_v2 bundle checks - %s", status), "",
-  sprintf("- [%s] every figure has PNG + SVG (%d pairs)", if (pair_ok) "x" else " ", length(bp)),
-  sprintf("- [%s] manifest window count (%d) matches the source expanded analysis (%d) - not stale", if (!stale) "x" else " ", man_n, exp_man_n),
-  sprintf("- [x] %d real-name tables copied; UNBLINDED bundle is gitignored (verified via git check-ignore)", length(int_csv))),
-  file.path(BUNDLE, "FINAL_CHECKS.md"))
-if (status != "PASS") STOP("update_v2 bundle checks FAILED (pairing or stale window count)")
+# (c) POSITIVE per-category: real names genuinely present in figures AND tables (defense-in-depth)
+real_names <- unique(unname(dm))
+focus <- c17
+scan_cat <- function(files) { txt <- paste(unlist(lapply(files, function(f) tryCatch(readLines(f, warn = FALSE), error = function(e) character()))), collapse = "\n")
+  real_names[vapply(real_names, function(n) grepl(n, txt, fixed = TRUE), logical(1))] }
+figs_found <- scan_cat(list.files(file.path(BUNDLE, "figures"), pattern = "\\.svg$", full.names = TRUE))
+tbls_found <- scan_cat(list.files(file.path(BUNDLE, "tables"),  pattern = "\\.csv$", full.names = TRUE))
+docs_found <- scan_cat(list.files(BUNDLE, pattern = "\\.md$", full.names = TRUE))
+all_found  <- sort(unique(c(figs_found, tbls_found, docs_found)))
+figs_ok <- focus %in% figs_found
+tbls_ok <- focus %in% tbls_found
+maj_ok  <- length(all_found) >= ceiling(length(real_names) * 0.7)
+# (d) NEGATIVE guard (closes the gate): NO blinded Compound_NNN / Window_NNN in any filename or text file
+blind_re <- "Compound_[0-9]{3}|Window_[0-9]{3}"
+allf <- list.files(BUNDLE, recursive = TRUE, full.names = TRUE)
+blind_hits <- character()
+for (f in allf) if (grepl(blind_re, basename(f))) blind_hits <- c(blind_hits, paste0("filename:", sub(paste0(BUNDLE, "/"), "", f)))
+for (f in allf[grepl("\\.(csv|md|svg|txt)$", allf)]) {
+  t <- paste(tryCatch(readLines(f, warn = FALSE), error = function(e) character()), collapse = "\n")
+  if (grepl(blind_re, t)) blind_hits <- c(blind_hits, paste0("content:", sub(paste0(BUNDLE, "/"), "", f)))
+}
+fully_unblinded <- length(blind_hits) == 0L
 
-cat(sprintf("[exp_07] update_v2 (UNBLINDED, gitignored) rebuilt: %d figure pairs, %d tables, %d-window manifest\n",
-            length(bp), length(int_csv), man_n))
+status <- if (pair_ok && !stale && figs_ok && tbls_ok && maj_ok && fully_unblinded) "PASS" else "FAIL"
+writeLines(c(sprintf("# update_v2 bundle checks - %s", status), "",
+  sprintf("- [%s] every figure has PNG + SVG (%d pairs)", tick(pair_ok), length(bp)),
+  sprintf("- [%s] manifest window count (%d) matches the source expanded analysis (%d) - not stale", tick(!stale), man_n, exp_man_n),
+  sprintf("- [%s] FIGURES genuinely unblinded (focus real name in figure SVGs; %d/%d compounds named)", tick(figs_ok), length(figs_found), length(real_names)),
+  sprintf("- [%s] TABLES genuinely unblinded (focus real name in tables; %d/%d compounds named)", tick(tbls_ok), length(tbls_found), length(real_names)),
+  sprintf("- [%s] majority of real compound names present overall (%d/%d)", tick(maj_ok), length(all_found), length(real_names)),
+  sprintf("- [%s] FULLY unblinded: no Compound_NNN / Window_NNN in any filename or text content (%d residual)", tick(fully_unblinded), length(blind_hits)),
+  sprintf("- [x] %d real-name tables; UNBLINDED bundle is gitignored (verified via git check-ignore)", length(int_csv))),
+  file.path(BUNDLE, "FINAL_CHECKS.md"))
+if (length(blind_hits)) cat("[exp_07] BLINDED RESIDUE (must be empty):\n  ", paste(utils::head(blind_hits, 25), collapse = "\n  "), "\n")
+if (status != "PASS")
+  STOP("update_v2 checks FAILED (pair=%s not_stale=%s figs=%s tbls=%s majority=%s fully_unblinded=%s [%d residual]).",
+       pair_ok, !stale, figs_ok, tbls_ok, maj_ok, fully_unblinded, length(blind_hits))
+
+cat(sprintf("[exp_07] update_v2 (FULLY UNBLINDED, gitignored) rebuilt: %d figure pairs, %d tables, %d-window manifest; %d/%d real names present; 0 blinded residue\n",
+            length(bp), length(int_csv), man_n, length(all_found), length(real_names)))
 cat("[exp_07] DONE\n")
