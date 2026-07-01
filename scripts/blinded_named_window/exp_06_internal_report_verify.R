@@ -343,9 +343,13 @@ exp_write_pub(prov, "EXPANDED_ANALYSIS_PROVENANCE.md")
 # ---------------------------------------------------------------------------
 # 4. Verification of expanded PUBLIC outputs (leak / entropy-rule / wording).
 # ---------------------------------------------------------------------------
-allf <- list.files(EXP_OUT, recursive = TRUE, full.names = TRUE)
-# exclude this verifier's own report (it quotes token names in its check labels and would self-flag)
-pubf <- allf[grepl("\\.(csv|md|txt|svg)$", allf) & basename(allf) != "EXPANDED_FINAL_CHECKS.md"]
+# Exclude this verifier's own report (EXPANDED_FINAL_CHECKS.md) from the scan set: it is written LAST,
+# so on a CLEAN run it does not exist yet here, but on a rerun it lingers from the prior run. Dropping it
+# from allf makes every count derived from allf (and thus FINAL_CHECKS.md's own content) clean-run
+# deterministic. (It also quotes token names in its labels and would self-flag.)
+allf <- setdiff(list.files(EXP_OUT, recursive = TRUE, full.names = TRUE),
+                file.path(EXP_OUT, "EXPANDED_FINAL_CHECKS.md"))
+pubf <- allf[grepl("\\.(csv|md|txt|svg)$", allf)]
 # Two-track leak scan:
 #  CONTENT tokens: specific fixed substrings on RAW lowercased content. Uses plate ids dst1/dst2/dst3
 #    (NOT bare 'dst', which false-positives in SVG path data and on legitimate `Position Name`/`Barcode`

@@ -1,6 +1,6 @@
 # Expanded Analysis Final Checks - PASS
 
-- [x] real-compound/plate token scan across 42 expanded public files (filenames incl PNG + content; DMSO vehicle allowed)
+- [x] real-compound/plate token scan across 41 expanded public files (filenames incl PNG + content; DMSO vehicle allowed)
 - [x] no raw-identifier columns in public CSVs
 - [x] no entropy median/MAD in expanded public artifacts
 - [x] no ATP-production/depletion or 'mediation established' wording
