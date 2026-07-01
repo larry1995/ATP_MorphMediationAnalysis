@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='864.00pt' height='504.00pt' viewBox='0 0 864.00 504.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw4NjQuMDB8MC4wMHw1MDQuMDA='>
+    <rect x='0.00' y='0.00' width='864.00' height='504.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw4NjQuMDB8MC4wMHw1MDQuMDA=)'>
+<rect x='0.00' y='0.00' width='864.00' height='504.00' style='stroke-width: 1.26; stroke: none; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpNjAuODd8NzYxLjU0fDU5LjE0fDQzMy40OA=='>
+    <rect x='60.87' y='59.14' width='700.67' height='374.35' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNjAuODd8NzYxLjU0fDU5LjE0fDQzMy40OA==)'>
+<rect x='60.87' y='59.14' width='700.67' height='374.35' style='stroke-width: 1.26; stroke: none; fill: #F5F5F5;' />
+<polyline points='60.87,381.39 761.54,381.39 ' style='stroke-width: 1.26; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='60.87,248.54 761.54,248.54 ' style='stroke-width: 1.26; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='60.87,115.69 761.54,115.69 ' style='stroke-width: 1.26; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='160.96,433.48 160.96,59.14 ' style='stroke-width: 1.26; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='327.79,433.48 327.79,59.14 ' style='stroke-width: 1.26; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='494.62,433.48 494.62,59.14 ' style='stroke-width: 1.26; stroke: #EBEBEB; stroke-linecap: butt;' />
+<polyline points='661.44,433.48 661.44,59.14 ' style='stroke-width: 1.26; stroke: #EBEBEB; stroke-linecap: butt;' />
+<line x1='60.87' y1='115.69' x2='761.54' y2='115.69' style='stroke-width: 0.85; stroke: #B3B3B3; stroke-dasharray: 1.14,3.41; stroke-linecap: butt;' />
+<polygon points='115.09,100.77 115.09,100.77 206.84,100.77 206.84,100.77 115.09,100.77 ' style='stroke-width: 1.07; stroke: #404040; stroke-linecap: butt; stroke-linejoin: miter;' />
+<polygon points='281.91,106.87 281.91,106.87 373.67,106.87 373.67,106.87 281.91,106.87 ' style='stroke-width: 1.07; stroke: #404040; stroke-linecap: butt; stroke-linejoin: miter;' />
+<polygon points='448.74,110.47 448.74,110.47 540.49,110.47 540.49,110.47 448.74,110.47 ' style='stroke-width: 1.07; stroke: #404040; stroke-linecap: butt; stroke-linejoin: miter;' />
+<polygon points='615.57,325.04 615.57,325.04 707.32,325.04 707.32,325.04 615.57,325.04 ' style='stroke-width: 1.07; stroke: #404040; stroke-linecap: butt; stroke-linejoin: miter;' />
+<line x1='115.09' y1='100.77' x2='206.84' y2='100.77' style='stroke-width: 2.67; stroke: #404040; stroke-linecap: butt; stroke-linejoin: miter;' />
+<line x1='281.91' y1='106.87' x2='373.67' y2='106.87' style='stroke-width: 2.67; stroke: #404040; stroke-linecap: butt; stroke-linejoin: miter;' />
+<line x1='448.74' y1='110.47' x2='540.49' y2='110.47' style='stroke-width: 2.67; stroke: #404040; stroke-linecap: butt; stroke-linejoin: miter;' />
+<line x1='615.57' y1='325.04' x2='707.32' y2='325.04' style='stroke-width: 2.67; stroke: #404040; stroke-linecap: butt; stroke-linejoin: miter;' />
+<circle cx='143.03' cy='170.29' r='4.43' style='stroke-width: 0.84; stroke: #E69F00; stroke-opacity: 0.85; fill: #E69F00; fill-opacity: 0.85;' />
+<circle cx='173.24' cy='105.15' r='2.55' style='stroke-width: 0.84; stroke: #E69F00; stroke-opacity: 0.85; fill: #E69F00; fill-opacity: 0.85;' />
+<circle cx='156.36' cy='106.29' r='4.55' style='stroke-width: 0.84; stroke: #E69F00; stroke-opacity: 0.85; fill: #E69F00; fill-opacity: 0.85;' />
+<circle cx='144.12' cy='100.77' r='3.62' style='stroke-width: 0.84; stroke: #E69F00; stroke-opacity: 0.85; fill: #E69F00; fill-opacity: 0.85;' />
+<circle cx='164.82' cy='85.43' r='3.00' style='stroke-width: 0.84; stroke: #E69F00; stroke-opacity: 0.85; fill: #E69F00; fill-opacity: 0.85;' />
+<circle cx='151.29' cy='91.69' r='3.94' style='stroke-width: 0.84; stroke: #E69F00; stroke-opacity: 0.85; fill: #E69F00; fill-opacity: 0.85;' />
+<circle cx='179.45' cy='80.62' r='3.66' style='stroke-width: 0.84; stroke: #E69F00; stroke-opacity: 0.85; fill: #E69F00; fill-opacity: 0.85;' />
+<circle cx='336.27' cy='163.00' r='5.49' style='stroke-width: 0.84; stroke: #56B4E9; stroke-opacity: 0.85; fill: #56B4E9; fill-opacity: 0.85;' />
+<circle cx='327.07' cy='106.87' r='5.34' style='stroke-width: 0.84; stroke: #56B4E9; stroke-opacity: 0.85; fill: #56B4E9; fill-opacity: 0.85;' />
+<circle cx='315.04' cy='104.86' r='5.75' style='stroke-width: 0.84; stroke: #56B4E9; stroke-opacity: 0.85; fill: #56B4E9; fill-opacity: 0.85;' />
+<circle cx='514.21' cy='222.58' r='3.34' style='stroke-width: 0.84; stroke: #009E73; stroke-opacity: 0.85; fill: #009E73; fill-opacity: 0.85;' />
+<circle cx='487.42' cy='139.96' r='3.60' style='stroke-width: 0.84; stroke: #009E73; stroke-opacity: 0.85; fill: #009E73; fill-opacity: 0.85;' />
+<circle cx='489.50' cy='117.69' r='4.59' style='stroke-width: 0.84; stroke: #009E73; stroke-opacity: 0.85; fill: #009E73; fill-opacity: 0.85;' />
+<circle cx='513.29' cy='110.47' r='3.79' style='stroke-width: 0.84; stroke: #009E73; stroke-opacity: 0.85; fill: #009E73; fill-opacity: 0.85;' />
+<circle cx='484.85' cy='76.15' r='3.25' style='stroke-width: 0.84; stroke: #009E73; stroke-opacity: 0.85; fill: #009E73; fill-opacity: 0.85;' />
+<circle cx='504.49' cy='81.93' r='3.84' style='stroke-width: 0.84; stroke: #009E73; stroke-opacity: 0.85; fill: #009E73; fill-opacity: 0.85;' />
+<circle cx='494.44' cy='76.94' r='3.35' style='stroke-width: 0.84; stroke: #009E73; stroke-opacity: 0.85; fill: #009E73; fill-opacity: 0.85;' />
+<circle cx='642.55' cy='192.43' r='4.99' style='stroke-width: 0.84; stroke: #D55E00; stroke-opacity: 0.85; fill: #D55E00; fill-opacity: 0.85;' />
+<circle cx='648.08' cy='279.40' r='5.58' style='stroke-width: 0.84; stroke: #D55E00; stroke-opacity: 0.85; fill: #D55E00; fill-opacity: 0.85;' />
+<circle cx='663.10' cy='362.74' r='5.16' style='stroke-width: 0.84; stroke: #D55E00; stroke-opacity: 0.85; fill: #D55E00; fill-opacity: 0.85;' />
+<circle cx='680.44' cy='354.94' r='5.55' style='stroke-width: 0.84; stroke: #D55E00; stroke-opacity: 0.85; fill: #D55E00; fill-opacity: 0.85;' />
+<circle cx='647.46' cy='305.44' r='5.10' style='stroke-width: 0.84; stroke: #D55E00; stroke-opacity: 0.85; fill: #D55E00; fill-opacity: 0.85;' />
+<circle cx='657.16' cy='416.47' r='4.97' style='stroke-width: 0.84; stroke: #D55E00; stroke-opacity: 0.85; fill: #D55E00; fill-opacity: 0.85;' />
+<rect x='60.87' y='59.14' width='700.67' height='374.35' style='stroke-width: 0.85; stroke: #CCCCCC;' />
+</g>
+<g clip-path='url(#cpMC4wMHw4NjQuMDB8MC4wMHw1MDQuMDA=)'>
+<text x='55.04' y='385.77' text-anchor='end' style='font-size: 12.00px;fill: #262626; font-family: "DejaVu Sans";' textLength='26.73px' lengthAdjust='spacingAndGlyphs'>0.01</text>
+<text x='55.04' y='252.92' text-anchor='end' style='font-size: 12.00px;fill: #262626; font-family: "DejaVu Sans";' textLength='26.73px' lengthAdjust='spacingAndGlyphs'>0.10</text>
+<text x='55.04' y='120.06' text-anchor='end' style='font-size: 12.00px;fill: #262626; font-family: "DejaVu Sans";' textLength='26.73px' lengthAdjust='spacingAndGlyphs'>1.00</text>
+<text x='160.96' y='448.06' text-anchor='middle' style='font-size: 12.00px;fill: #262626; font-family: "DejaVu Sans";' textLength='80.25px' lengthAdjust='spacingAndGlyphs'>Instrument_A</text>
+<text x='327.79' y='448.06' text-anchor='middle' style='font-size: 12.00px;fill: #262626; font-family: "DejaVu Sans";' textLength='80.28px' lengthAdjust='spacingAndGlyphs'>Instrument_B</text>
+<text x='494.62' y='448.06' text-anchor='middle' style='font-size: 12.00px;fill: #262626; font-family: "DejaVu Sans";' textLength='80.42px' lengthAdjust='spacingAndGlyphs'>Instrument_C</text>
+<text x='661.44' y='448.06' text-anchor='middle' style='font-size: 12.00px;fill: #262626; font-family: "DejaVu Sans";' textLength='81.28px' lengthAdjust='spacingAndGlyphs'>Instrument_D</text>
+<text x='411.20' y='464.00' text-anchor='middle' style='font-size: 14.00px; font-family: "DejaVu Sans";' textLength='122.81px' lengthAdjust='spacingAndGlyphs'>drug / instrument</text>
+<text transform='translate(22.16,246.31) rotate(-90)' text-anchor='middle' style='font-size: 14.00px; font-family: "DejaVu Sans";' textLength='367.53px' lengthAdjust='spacingAndGlyphs'>descriptive morphology / ATeam reporter effect ratio</text>
+<text x='780.97' y='223.69' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='62.61px' lengthAdjust='spacingAndGlyphs'>retention /</text>
+<text x='780.97' y='236.65' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='47.03px' lengthAdjust='spacingAndGlyphs'>survival</text>
+<circle cx='789.61' cy='253.01' r='4.41' style='stroke-width: 0.84; stroke: #000000; stroke-opacity: 0.85; fill: #000000; fill-opacity: 0.85;' />
+<circle cx='789.61' cy='270.29' r='5.40' style='stroke-width: 0.84; stroke: #000000; stroke-opacity: 0.85; fill: #000000; fill-opacity: 0.85;' />
+<text x='804.72' y='257.02' style='font-size: 11.00px; font-family: "DejaVu Sans";' textLength='17.50px' lengthAdjust='spacingAndGlyphs'>0.8</text>
+<text x='804.72' y='274.30' style='font-size: 11.00px; font-family: "DejaVu Sans";' textLength='17.50px' lengthAdjust='spacingAndGlyphs'>1.0</text>
+<text x='60.87' y='39.78' style='font-size: 10.00px;fill: #404040; font-family: "DejaVu Sans";' textLength='608.89px' lengthAdjust='spacingAndGlyphs'>|morphology effect| / |ATeam reporter effect| at each dose with a safe denominator (|a_sd| &gt;= 0.10). Grey bar = per-drug</text>
+<text x='60.87' y='50.58' style='font-size: 10.00px;fill: #404040; font-family: "DejaVu Sans";' textLength='317.98px' lengthAdjust='spacingAndGlyphs'>median. Descriptive q90/q10 spread across drugs/doses = 91x.</text>
+<text x='60.87' y='22.89' style='font-size: 15.00px; font-weight: bold; font-family: "DejaVu Sans";' textLength='662.61px' lengthAdjust='spacingAndGlyphs'>Cross-drug exclusion-restriction: descriptive morphology / ATeam ratio spread</text>
+<text x='60.87' y='481.80' style='font-size: 9.50px;fill: #404040; font-family: "DejaVu Sans";' textLength='559.17px' lengthAdjust='spacingAndGlyphs'>Ratio values are descriptive only and are not treated as reportable proportional coupling unless strict gates pass. Log</text>
+<text x='60.87' y='492.06' style='font-size: 9.50px;fill: #404040; font-family: "DejaVu Sans";' textLength='336.38px' lengthAdjust='spacingAndGlyphs'>scale. This diagnostic does not establish causal direction or mediation.</text>
+</g>
+</g>
+</svg>
