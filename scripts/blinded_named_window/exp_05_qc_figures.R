@@ -42,6 +42,12 @@ ladder <- rbindlist(lapply(seq_len(nrow(gates)), function(i) {
                   list(first_level_reaching_L4 = if (length(first_L4) && !is.na(first_L4)) first_L4 else "never")))
 }), fill = TRUE)
 exp_fwrite_pub(ladder, "expanded_QC_relaxation_ladder.csv")
+# machine-readable relaxation-level DEFINITIONS (single source of truth = RELAX above), so the docs can
+# render exactly what each level relaxes without hardcoding it. Blinded/name-free by construction.
+relax_def <- rbindlist(lapply(names(RELAX), function(L) { r <- RELAX[[L]]
+  data.table(relaxation_level = L, retention_min = r$ret, ateam_denom_abs_t_min = r$denomT,
+             required_adequacy_checks = paste(r$need, collapse = "; "), allow_multi_regime = r$allow_multi) }))
+exp_fwrite_pub(relax_def, "expanded_QC_relaxation_definitions.csv")
 
 HAC_SHORT <- c("0" = "L0 none", "1" = "L1 single", "2" = "L2 assoc", "3" = "L3 co-response", "4" = "L4 proportional")
 
@@ -83,8 +89,11 @@ make_qc_figs <- function(mode, figdir) {
       geom_text(aes(label = HAC_SHORT[as.character(lvl)]), size = 2.5) +
       geom_point(data = m[star == TRUE], shape = 8, size = 3, colour = "black") +
       scale_fill_manual(values = c("0" = "grey90", "1" = "#fee08b", "3" = "#66c2a5", "4" = "#3288bd"), name = "highest conclusion") +
-      labs(title = "figS08 — expanded QC relaxation ladder", x = "gate relaxation level", y = "compound [window]",
-           subtitle = "Tile = highest supported conclusion; star = first level reaching Level 4 (proportional coupling)", caption = CAP) + BASE
+      labs(title = "figS08 — expanded QC relaxation ladder", x = "gate relaxation level (strict = reported)", y = "compound [window]",
+           subtitle = paste0("Tile = highest supported conclusion; star = first level reaching Level 4 (proportional coupling).\n",
+                             "ROBUSTNESS PROBE: reaching L4 only under moderate/unsafe relaxation means the coupling is NOT\n",
+                             "supported at strict QC - it is a sensitivity artifact, not a basis for a stronger claim.\n",
+                             "(Level definitions: expanded_QC_relaxation_definitions.csv.)"), caption = CAP) + BASE
     sf(p, "figS08_expanded_QC_relaxation_ladder", 10, 6.5)
   }, error = function(e) bad <<- c(bad, paste("figS08:", conditionMessage(e))))
   list(ok = ok, bad = bad)

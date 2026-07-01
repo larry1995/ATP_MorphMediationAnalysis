@@ -42,6 +42,7 @@ avail  <- fread(file.path(EXP_OUT, "expanded_compound_dose_availability.csv"))
 models <- fread(file.path(EXP_OUT, "expanded_effect_space_model_summary.csv"))
 gates  <- fread(file.path(EXP_OUT, "expanded_window_local_slopes_and_gates.csv"))
 ladder <- fread(file.path(EXP_OUT, "expanded_QC_relaxation_ladder.csv"))
+relax_def <- fread(file.path(EXP_OUT, "expanded_QC_relaxation_definitions.csv"))
 lvl    <- fread(file.path(EXP_OUT, "expanded_effect_space_level_vs_DMSO_standardized.csv"))
 common <- models[dataset == "all_consolidated_full", through_origin_slope]
 mic_full <- models[dataset == "Compound_017_full", through_origin_slope]
@@ -257,6 +258,29 @@ report_doc <- function(mode) c(
   sprintf("- Windows reaching **Level 4 under STRICT gates: %d** {%s}.", length(L4_strict), if (length(L4_strict)) paste(L4_strict, collapse = ", ") else "none"),
   sprintf("- Windows reaching Level 4 **only under sensitivity relaxation: %d** {%s}.", length(L4_relax_only), if (length(L4_relax_only)) paste(L4_relax_only, collapse = ", ") else "none"),
   sprintf("- %s (full and high): never reaches Level 4, even under unsafe relaxation (see `expanded_QC_relaxation_ladder.csv`).", clab("Compound_017", mode)),
+  "",
+  "## QC relaxation ladder - what it is and how to read it",
+  "The relaxation ladder (figS08 / `expanded_QC_relaxation_ladder.csv`) is a ROBUSTNESS PROBE, not a basis for a",
+  "stronger claim. It re-scores each window's highest evidence level under progressively WEAKER QC gates to show",
+  "how much QC one would have to give up before a window reaches Level 4 (proportional local coupling). A window",
+  "that reaches L4 ONLY under moderate/unsafe relaxation is evidence the coupling is NOT supported at strict QC -",
+  "reaching it there requires accepting low-retention wells, weaker ATeam slope-ratio denominators, and DROPPING",
+  "the adequacy tests (one-slope, plate-consistency, leave-one-plate-out) that separate real proportional coupling",
+  "from single-plate artifacts and curved responses. The REPORTED conclusion uses the STRICT gates only; using a",
+  "relaxed level to assert Level 4 would be QC-gaming and is explicitly avoided.",
+  "",
+  "Level definitions (single source of truth = `expanded_QC_relaxation_definitions.csv`):",
+  "",
+  "| relaxation | retention_min | ATeam denom \\|t\\| min | required adequacy checks | multi-regime allowed |",
+  "|---|---|---|---|---|",
+  vapply(seq_len(nrow(relax_def)), function(i) sprintf("| %s%s | %.2f | %.1f | %s | %s |",
+    relax_def$relaxation_level[i], if (relax_def$relaxation_level[i] == "strict") " (reported)" else "",
+    relax_def$retention_min[i], relax_def$ateam_denom_abs_t_min[i], relax_def$required_adequacy_checks[i],
+    as.character(relax_def$allow_multi_regime[i])), character(1)),
+  "",
+  sprintf("- Under STRICT gates: **%d** window(s) reach Level 4. Only under relaxation: **%d** {%s}.",
+          length(L4_strict), length(L4_relax_only), if (length(L4_relax_only)) paste(L4_relax_only, collapse = ", ") else "none"),
+  "- Takeaway: a window lighting up only at moderate/unsafe is a sensitivity artifact - it does NOT upgrade the conclusion.",
   "",
   "## Warnings",
   sprintf("- %s is an 8-dose compound (0.09 uM absent); full-range window effectively spans 0.15-10 uM (reported, not silently dropped).", clab("Compound_017", mode)),

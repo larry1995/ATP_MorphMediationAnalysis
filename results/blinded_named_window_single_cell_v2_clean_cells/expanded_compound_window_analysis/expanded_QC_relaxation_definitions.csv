@@ -1,0 +1,6 @@
+relaxation_level,retention_min,ateam_denom_abs_t_min,required_adequacy_checks,allow_multi_regime
+strict,0.6,3.2,one_slope; plate; lopo; fieller; sat,FALSE
+mild,0.5,2.5,one_slope; plate; fieller; sat,FALSE
+moderate,0.4,2,fieller; sat,TRUE
+large,0.3,2,fieller,TRUE
+unsafe,0,1.5,fieller,TRUE

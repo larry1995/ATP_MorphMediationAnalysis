@@ -17,8 +17,8 @@ reproduce/verify: check out the code whose script hashes match, run `exp_run_all
 - scripts/blinded_named_window/exp_02_effect_space.R: `8b5a7cf0a17dc612acf33bdda26570fd`
 - scripts/blinded_named_window/exp_03_models.R: `57106332fa4da5367a8386620e522040`
 - scripts/blinded_named_window/exp_04_figures.R: `d9f7baeb881a82d4cea6bf9a33d50399`
-- scripts/blinded_named_window/exp_05_qc_figures.R: `e403a111752772f4fc6d9faaf9a6c298`
-- scripts/blinded_named_window/exp_06_internal_report_verify.R: `c558c8440508eb4e9c081df27215fc23`
+- scripts/blinded_named_window/exp_05_qc_figures.R: `afa27f6495892d8f503d48363927499e`
+- scripts/blinded_named_window/exp_06_internal_report_verify.R: `9bc306214d31725ebdb927e4f5daacdc`
 - scripts/blinded_named_window/exp_07_build_update_v2.R: `a9f3c7a723000a6fca0195226fb7e334`
 - scripts/blinded_named_window/exp_run_all.R: `014a220efa8610dffb9b2f219852bb6e`
 
@@ -34,6 +34,7 @@ reproduce/verify: check out the code whose script hashes match, run `exp_run_all
 - expanded_effect_space_model_summary.csv
 - expanded_effect_space_ratio_summary.csv
 - expanded_effect_space_window_slope_summary.csv
+- expanded_QC_relaxation_definitions.csv
 - expanded_QC_relaxation_ladder.csv
 - expanded_window_local_slopes_and_gates.csv
 - expanded_window_manifest.csv

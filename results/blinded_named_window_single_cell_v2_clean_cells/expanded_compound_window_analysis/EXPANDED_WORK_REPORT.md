@@ -29,6 +29,29 @@ ATeam = reporter signal (never given an ATP up/down interpretation); no causal m
 - Windows reaching Level 4 **only under sensitivity relaxation: 6** {Compound_011_full, Compound_011_high, Compound_015_full, Compound_015_low, Compound_018_full, Compound_018_high}.
 - Compound_017 (full and high): never reaches Level 4, even under unsafe relaxation (see `expanded_QC_relaxation_ladder.csv`).
 
+## QC relaxation ladder - what it is and how to read it
+The relaxation ladder (figS08 / `expanded_QC_relaxation_ladder.csv`) is a ROBUSTNESS PROBE, not a basis for a
+stronger claim. It re-scores each window's highest evidence level under progressively WEAKER QC gates to show
+how much QC one would have to give up before a window reaches Level 4 (proportional local coupling). A window
+that reaches L4 ONLY under moderate/unsafe relaxation is evidence the coupling is NOT supported at strict QC -
+reaching it there requires accepting low-retention wells, weaker ATeam slope-ratio denominators, and DROPPING
+the adequacy tests (one-slope, plate-consistency, leave-one-plate-out) that separate real proportional coupling
+from single-plate artifacts and curved responses. The REPORTED conclusion uses the STRICT gates only; using a
+relaxed level to assert Level 4 would be QC-gaming and is explicitly avoided.
+
+Level definitions (single source of truth = `expanded_QC_relaxation_definitions.csv`):
+
+| relaxation | retention_min | ATeam denom \|t\| min | required adequacy checks | multi-regime allowed |
+|---|---|---|---|---|
+| strict (reported) | 0.60 | 3.2 | one_slope; plate; lopo; fieller; sat | FALSE |
+| mild | 0.50 | 2.5 | one_slope; plate; fieller; sat | FALSE |
+| moderate | 0.40 | 2.0 | fieller; sat | TRUE |
+| large | 0.30 | 2.0 | fieller | TRUE |
+| unsafe | 0.00 | 1.5 | fieller | TRUE |
+
+- Under STRICT gates: **0** window(s) reach Level 4. Only under relaxation: **6** {Compound_011_full, Compound_011_high, Compound_015_full, Compound_015_low, Compound_018_full, Compound_018_high}.
+- Takeaway: a window lighting up only at moderate/unsafe is a sensitivity artifact - it does NOT upgrade the conclusion.
+
 ## Warnings
 - Compound_017 is an 8-dose compound (0.09 uM absent); full-range window effectively spans 0.15-10 uM (reported, not silently dropped).
 - Low retention at top doses in several windows caps the strict ladder (see QC gate matrix figS07).
