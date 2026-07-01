@@ -36,19 +36,26 @@ SEG_FULL <- copy(DA_FULL)
 SEG_FULL[, `:=`(xend = shift(a_sd, type = "lead"), yend = shift(ecc_sd, type = "lead"),
                 dose_from = dose_uM_num, dose_to = shift(dose_uM_num, type = "lead")), by = line_group_id]
 SEG_FULL <- SEG_FULL[is.finite(xend) & is.finite(yend)]
-# Audit the ACTUAL drawn segments (not the construction): within each compound-window they must form a
-# strictly-ASCENDING, CONTIGUOUS dose chain, and each segment's endpoint (xend,yend) must equal the data
-# point at dose_to. This catches non-ascending order, a skipped/duplicated dose, and mis-joined endpoints.
+# Audit the ACTUAL drawn segments against the set of consecutive-dose pairs computed INDEPENDENTLY from
+# the point set: the drawn (dose_from -> dose_to) pairs must EXACTLY equal the consecutive pairs of the
+# sorted per-group doses. This catches non-ascending order, mis-joined endpoints, AND a segment that
+# skips a dose point (e.g. 1 -> 10 bypassing 5), which a mere segment-to-segment chain check misses.
 gate_line_order <- function(seg, pts) {
-  s <- copy(seg); setorder(s, line_group_id, dose_from)
-  s[, next_from := shift(dose_from, type = "lead"), by = line_group_id]
-  pt <- pts[, .(line_group_id, dose_to = dose_uM_num, px = a_sd, py = ecc_sd)]   # independent point lookup
-  s <- merge(s, pt, by = c("line_group_id", "dose_to"), all.x = TRUE)
-  bad_asc   <- s[!(dose_to > dose_from)]                                          # not strictly increasing
-  bad_chain <- s[!is.na(next_from) & dose_to != next_from]                        # gap / reversal in the chain
-  bad_xy    <- s[is.na(px) | abs(xend - px) > 1e-9 | abs(yend - py) > 1e-9]       # endpoint != next-dose point
-  list(n = nrow(bad_asc) + nrow(bad_chain) + nrow(bad_xy),
-       msg = sprintf("%d non-ascending, %d non-contiguous, %d mis-joined endpoint(s)", nrow(bad_asc), nrow(bad_chain), nrow(bad_xy)))
+  p <- pts[is.finite(a_sd) & is.finite(ecc_sd) & is.finite(dose_uM_num)]
+  setorder(p, line_group_id, dose_uM_num)
+  p[, `:=`(exp_to = shift(dose_uM_num, type = "lead"), exp_xend = shift(a_sd, type = "lead"),
+           exp_yend = shift(ecc_sd, type = "lead")), by = line_group_id]
+  exp_pairs <- p[is.finite(exp_to), .(g = as.character(line_group_id), dose_from = dose_uM_num, dose_to = exp_to, exp_xend, exp_yend)]
+  drawn <- unique(seg[, .(g = as.character(line_group_id), dose_from, dose_to)])
+  key <- c("g", "dose_from", "dose_to")
+  miss  <- fsetdiff(exp_pairs[, ..key], drawn)                                    # consecutive pair NOT drawn -> a dose was skipped
+  extra <- fsetdiff(drawn, exp_pairs[, ..key])                                    # drawn pair that is NOT consecutive (skip/reversal/dup)
+  bad_asc <- seg[!(dose_to > dose_from)]                                          # not strictly increasing
+  m <- merge(unique(seg[, .(g = as.character(line_group_id), dose_from, dose_to, xend, yend)]), exp_pairs, by = key, all.x = TRUE)
+  bad_xy <- m[is.na(exp_xend) | abs(xend - exp_xend) > 1e-9 | abs(yend - exp_yend) > 1e-9]  # endpoint != next-dose point
+  list(n = nrow(miss) + nrow(extra) + nrow(bad_asc) + nrow(bad_xy),
+       msg = sprintf("%d skipped/missing consecutive pair(s), %d non-consecutive drawn, %d non-ascending, %d mis-joined endpoint(s)",
+                     nrow(miss), nrow(extra), nrow(bad_asc), nrow(bad_xy)))
 }
 .gate <- gate_line_order(SEG_FULL, DA_FULL)
 if (.gate$n) stop(sprintf("figS01 LINE-ORDER GATE FAILED (%s) - refusing to emit figS01.", .gate$msg), call. = FALSE)
