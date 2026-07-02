@@ -41,10 +41,11 @@ results/blinded_named_window_single_cell_v2_clean_cells/*.rds
 # consolidated tracked package update_figures_blinded/.
 /update_figures/
 /update_figures_unblinded/
-# update_v2/ is the UNBLINDED (real compound name) v2 expanded-analysis publication bundle -> internal
-# only, never tracked / never pushed. The blinded, shareable equivalents remain tracked under
-# results/blinded_named_window_single_cell_v2_clean_cells/expanded_compound_window_analysis/.
+# update_v2*/ are the UNBLINDED (real compound name) publication bundles -> internal only, never tracked /
+# never pushed. update_v2_3rdVer/ is the current 3rd-version bundle. The blinded, shareable equivalents
+# remain tracked under results/blinded_named_window_single_cell_v2_clean_cells/expanded_compound_window_analysis/.
 /update_v2/
+/update_v2_3rdVer/
 
 # Morphology-anchor proof-of-principle: predeclared panel + private decode map carry
 # real compound identities (post-unblinded trusted-mapping inputs) -> keep out of public artifacts.

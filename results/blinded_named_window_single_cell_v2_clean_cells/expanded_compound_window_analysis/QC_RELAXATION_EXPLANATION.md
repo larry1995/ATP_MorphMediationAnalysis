@@ -49,5 +49,5 @@ per-gate rules. Summary of what MODERATE changes vs strict:
 
 ## Evidence levels are gate-based, not a probability cutoff
 Evidence Level 4 is NOT determined by a single probability cutoff; it is a gate-based classification requiring
-endpoint response, denominator strength, one-slope adequacy, plate consistency, bounded ratio uncertainty,
-retention, and absence of saturation/floor problems.
+endpoint response, denominator strength, one-slope adequacy, plate consistency, leave-one-plate stability,
+single-regime (monotone) dose response, bounded ratio uncertainty, retention, and absence of saturation/floor problems.

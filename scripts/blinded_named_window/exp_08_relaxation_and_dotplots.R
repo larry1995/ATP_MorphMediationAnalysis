@@ -113,8 +113,8 @@ qc_expl <- function() c(
   "",
   "## Evidence levels are gate-based, not a probability cutoff",
   "Evidence Level 4 is NOT determined by a single probability cutoff; it is a gate-based classification requiring",
-  "endpoint response, denominator strength, one-slope adequacy, plate consistency, bounded ratio uncertainty,",
-  "retention, and absence of saturation/floor problems.")
+  "endpoint response, denominator strength, one-slope adequacy, plate consistency, leave-one-plate stability,",
+  "single-regime (monotone) dose response, bounded ratio uncertainty, retention, and absence of saturation/floor problems.")
 exp_write_pub(qc_expl(), "QC_RELAXATION_EXPLANATION.md")
 writeLines(qc_expl(), file.path(EXP_INTERNAL, "QC_RELAXATION_EXPLANATION.md"))
 
@@ -123,8 +123,10 @@ writeLines(qc_expl(), file.path(EXP_INTERNAL, "QC_RELAXATION_EXPLANATION.md"))
 # ===========================================================================
 lev <- merge(ladder[, .(window_label, blind_compound_id, window_type, strict, mild, moderate, large, unsafe, first_level_reaching_L4)],
              gates, by = c("window_label", "blind_compound_id", "window_type"), all.x = TRUE)
-POSGATES <- c("A_response", "M_response", "denominator_gate", "one_slope_adequacy", "plate_consistency",
-              "leave_one_plate_ok", "saturation_qc", "retention_qc", "fieller_bounded", "single_regime")
+# ordered to MATCH the exp_05 eval_level evaluation sequence (responses -> retention -> denominator ->
+# adequacy gates -> single-regime), so "first gate blocking strict L4" reflects the real evaluation order.
+POSGATES <- c("A_response", "M_response", "retention_qc", "denominator_gate", "one_slope_adequacy",
+              "plate_consistency", "leave_one_plate_ok", "fieller_bounded", "saturation_qc", "single_regime")
 RELAXED_BY_MOD <- c("denominator_gate", "one_slope_adequacy", "plate_consistency", "leave_one_plate_ok", "retention_qc", "single_regime")
 gate_fail_list <- function(r) { f <- POSGATES[vapply(POSGATES, function(g) isFALSE(as.logical(r[[g]])), logical(1))]; if (length(f)) paste(f, collapse = "; ") else "" }
 defclass <- function(s, mod, first) {
@@ -231,12 +233,15 @@ make_dotplots <- function(mode, figdir, disp) {
       `A response` = abs(tA), `morphology response` = abs(tM), `denominator strength` = abs(tA),
       `one-slope adequacy` = as.numeric(one_slope_adequacy), `plate consistency` = as.numeric(plate_consistency),
       `leave-one-plate` = as.numeric(leave_one_plate_ok), `Fieller bounded` = as.numeric(fieller_bounded),
-      retention = min_retention, `saturation/floor` = as.numeric(saturation_qc), `ratio reportable` = as.numeric(ratio_reportable))]
+      retention = min_retention, `saturation/floor` = as.numeric(saturation_qc),
+      `single-regime` = as.numeric(single_regime), `ratio reportable` = as.numeric(ratio_reportable))]
     gm <- melt(gl, id.vars = c("window_label", "blind_compound_id", "window_type"), variable.name = "gate", value.name = "val")
-    isstat <- c("A response", "morphology response", "denominator strength")
+    isstat <- c("A response", "morphology response", "denominator strength")   # sized by |t|
     gm[, kind := fifelse(gate %in% isstat, "statistical (|t|)", fifelse(gate == "retention", "QC (retention frac)", "non-probability gate"))]
-    gm[, pass := fifelse(gate %in% isstat, abs(as.numeric(val)) >= 2,
-                  fifelse(gate == "retention", as.numeric(val) >= 0.60, as.logical(val)))]
+    # pass thresholds match the STRICT gates exactly: responses |t|>=2; denominator |t|>=3.2; retention>=0.60.
+    gm[, pass := fifelse(gate == "denominator strength", abs(as.numeric(val)) >= RELAX$strict$denomT,
+                  fifelse(gate %in% c("A response", "morphology response"), abs(as.numeric(val)) >= 2,
+                  fifelse(gate == "retention", as.numeric(val) >= RELAX$strict$ret, as.logical(val))))]
     gm[, dotsize := fifelse(gate %in% isstat, pmin(abs(as.numeric(val)), 12),
                      fifelse(gate == "retention", as.numeric(val) * 6, 3))]   # t capped at 12; retention scaled; fixed for gates
     gm[, wl := paste0(vapply(blind_compound_id, lab, character(1)), " [", window_type, "]")]
@@ -260,7 +265,7 @@ make_dotplots <- function(mode, figdir, disp) {
       geom_point(aes(colour = limiting_gate_category, shape = moderate_changes_outcome), size = 4, alpha = 0.9) +
       scale_shape_manual(values = c(`TRUE` = 17, `FALSE` = 16), name = "moderate changes outcome") +
       labs(title = "figS11 - first gate blocking strict Level 4", x = "limiting gate", y = "compound [window]", colour = "gate category",
-           subtitle = wrapL("The first gate that stops each window from reaching strict Level 4. Triangle = moderate relaxation flips the outcome."),
+           subtitle = wrapL("First = earliest FAILING gate in the evaluation order (response -> retention -> denominator -> adequacy -> single-regime). Triangle = moderate relaxation flips the outcome."),
            caption = CAPND) + BASE + theme(axis.text.x = element_text(angle = 40, hjust = 1, size = 8))
     sf(p, "figS11_limiting_gate_dotplot", 11, 7)
   }, error = function(e) bad <<- c(bad, paste("figS11:", conditionMessage(e))))
