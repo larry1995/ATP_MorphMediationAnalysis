@@ -4,8 +4,8 @@ One row per compound/window; see `expanded_moderate_relaxation_defensibility.csv
 `moderate_relaxation_defensibility_UNBLINDED.csv`. Direction-neutral, descriptive; ATeam = reporter signal.
 
 ## What moderate relaxation does to each gate (prerequisite for the defensibility claim)
-**Verdict: Moderate relaxation DROPS one or more core gates (one-slope adequacy, plate consistency, leave-one-plate stability, single-regime (monotone)) and should therefore be treated as FRAGILE sensitivity only.**
-- Gates DROPPED entirely at moderate: one-slope adequacy, plate consistency, leave-one-plate stability, single-regime (monotone). Gates threshold-relaxed: retention and denominator strength.
+**Verdict: Moderate relaxation DROPS one or more core gates (one-slope adequacy, plate consistency, leave-one-plate stability, single-regime (single solvent/baseline regime)) and should therefore be treated as FRAGILE sensitivity only.**
+- Gates DROPPED entirely at moderate: one-slope adequacy, plate consistency, leave-one-plate stability, single-regime (single solvent/baseline regime). Gates threshold-relaxed: retention and denominator strength.
 - Full per-gate classification: `QC_RELAXATION_EXPLANATION.md`.
 
 ## Conclusion

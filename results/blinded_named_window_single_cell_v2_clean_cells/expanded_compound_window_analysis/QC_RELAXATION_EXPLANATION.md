@@ -13,10 +13,10 @@
 | leave-one-plate stability | DROPPED entirely | YES |
 | Fieller bounded (ratio uncertainty) | structural - always retained | no |
 | saturation/floor | structural - always retained | no |
-| single-regime (monotone) | DROPPED entirely (multi-regime allowed) | YES |
+| single-regime (single solvent/baseline regime) | DROPPED entirely (multi-regime allowed) | YES |
 | ratio reportable | composite (depends on the gates above) | - |
 
-**Verdict: Moderate relaxation DROPS one or more core gates (one-slope adequacy, plate consistency, leave-one-plate stability, single-regime (monotone)) and should therefore be treated as FRAGILE sensitivity only.**
+**Verdict: Moderate relaxation DROPS one or more core gates (one-slope adequacy, plate consistency, leave-one-plate stability, single-regime (single solvent/baseline regime)) and should therefore be treated as FRAGILE sensitivity only.**
 
 The QC relaxation ladder is a SENSITIVITY layer, not an analysis redesign. The STRICT gates are the primary,
 conservative, authoritative result; mild/moderate/large/unsafe are sensitivity only. Relaxation re-scores each
@@ -50,4 +50,4 @@ per-gate rules. Summary of what MODERATE changes vs strict:
 ## Evidence levels are gate-based, not a probability cutoff
 Evidence Level 4 is NOT determined by a single probability cutoff; it is a gate-based classification requiring
 endpoint response, denominator strength, one-slope adequacy, plate consistency, leave-one-plate stability,
-single-regime (monotone) dose response, bounded ratio uncertainty, retention, and absence of saturation/floor problems.
+single-regime (single solvent/baseline regime) dose response, bounded ratio uncertainty, retention, and absence of saturation/floor problems.

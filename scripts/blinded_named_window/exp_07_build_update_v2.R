@@ -107,7 +107,7 @@ readme <- c(sprintf("# %s - v2 expanded compound/window bundle (UNBLINDED - real
   "Blinded, shareable twins of everything live under",
   "`results/blinded_named_window_single_cell_v2_clean_cells/expanded_compound_window_analysis/`.",
   "", "## Contents",
-  sprintf("- `figures/` : figS00-figS08 (PNG 300dpi + SVG), real-name labels (%d pairs).", length(int_figs) %/% 2L),
+  sprintf("- `figures/` : figS00-figS19 (PNG 300dpi + SVG), real-name labels (%d pairs).", length(int_figs) %/% 2L),
   sprintf("- `tables/`  : %d real-name analysis CSVs (manifest, dose availability, effect-space, models, gates, ladder).", length(int_csv)),
   "- `*.md`     : work report, provenance, glossary, figure guide.",
   "- `docs/EXPANDED_ALL_COMPOUND_INTERPRETATIONS.md` : per-compound effect-space interpretation for every compound shown.",

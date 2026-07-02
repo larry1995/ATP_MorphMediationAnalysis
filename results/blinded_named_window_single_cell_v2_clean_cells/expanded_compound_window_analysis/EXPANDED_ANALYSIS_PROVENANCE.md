@@ -19,8 +19,8 @@ reproduce/verify: check out the code whose script hashes match, run `exp_run_all
 - scripts/blinded_named_window/exp_04_figures.R: `d9f7baeb881a82d4cea6bf9a33d50399`
 - scripts/blinded_named_window/exp_05_qc_figures.R: `849d20a21c0affdd947bdaff1461e01c`
 - scripts/blinded_named_window/exp_06_internal_report_verify.R: `929f0139dbfe3d996a24183ee58a1ab9`
-- scripts/blinded_named_window/exp_07_build_update_v2.R: `89515c50a3ee51aa6a7d9248e85c2150`
-- scripts/blinded_named_window/exp_08_relaxation_and_dotplots.R: `41cbd3cc792105b135d3add16957121d`
+- scripts/blinded_named_window/exp_07_build_update_v2.R: `d901297c24ddcc0a4339a7002ad6ff4e`
+- scripts/blinded_named_window/exp_08_relaxation_and_dotplots.R: `a9889b60bf723e870bd5aa8dd477fe06`
 - scripts/blinded_named_window/exp_09_endpoint_families.R: `2129fcf1da5187b26f7b7007f859ddd2`
 - scripts/blinded_named_window/exp_run_all.R: `1b66aa643440c54e33e19c0a8ea29c82`
 

@@ -46,7 +46,7 @@ GATES1 <- list(
   list(g = "leave_one_plate_ok",  cat = "QC",               f = function(l) rule_req(l, "lopo"),    src = "_exp_common.R:RELAX$need",        relm = TRUE,  pl = "The conclusion survives dropping any single plate (leave-one-plate-out stability)."),
   list(g = "fieller_bounded",     cat = "ratio-uncertainty",f = function(l) rule_req(l, "fieller"), src = "_exp_common.R:RELAX$need",        relm = FALSE, pl = "The slope-ratio confidence interval (Fieller) is bounded (finite)."),
   list(g = "saturation_floor",    cat = "structural",       f = function(l) rule_req(l, "sat"),     src = "_exp_common.R:RELAX$need",        relm = FALSE, pl = "No saturation/floor artifact distorting the endpoint at the extremes."),
-  list(g = "single_regime",       cat = "structural",       f = rule_regime,                        src = "_exp_common.R:RELAX$allow_multi", relm = TRUE,  pl = "Dose response is monotone/single-regime (not multi-phasic)."),
+  list(g = "single_regime",       cat = "structural",       f = rule_regime,                        src = "_exp_common.R:RELAX$allow_multi", relm = TRUE,  pl = "Window stays within one solvent/baseline regime (single analysis regime; not the full-range selector)."),
   list(g = "ratio_reportable",    cat = "composite",        f = function(l) "all gates above pass", src = "exp_03_models.R / exp_05 eval_level",   relm = TRUE,  pl = "The proportional-coupling slope-ratio is reportable (all component gates pass)."))
 thr <- rbindlist(lapply(GATES1, function(G) data.table(
   gate_name = G$g, gate_category = G$cat,
@@ -71,7 +71,7 @@ MGC <- list(
   c("leave-one-plate stability",       if ("lopo" %in% .m$need) "retained" else "DROPPED entirely",                      if ("lopo" %in% .m$need) "no" else "YES"),
   c("Fieller bounded (ratio uncertainty)", if ("fieller" %in% .m$need) "structural - always retained" else "dropped",    if ("fieller" %in% .m$need) "no" else "YES"),
   c("saturation/floor",                if ("sat" %in% .m$need) "structural - always retained" else "dropped",            if ("sat" %in% .m$need) "no" else "YES"),
-  c("single-regime (monotone)",        if (isTRUE(.m$allow_multi)) "DROPPED entirely (multi-regime allowed)" else "retained", if (isTRUE(.m$allow_multi)) "YES" else "no"),
+  c("single-regime (single solvent/baseline regime)",        if (isTRUE(.m$allow_multi)) "DROPPED entirely (multi-regime allowed)" else "retained", if (isTRUE(.m$allow_multi)) "YES" else "no"),
   c("ratio reportable",                "composite (depends on the gates above)",                       "-"))
 CORE_DROPPED <- Filter(function(r) r[3] == "YES" && grepl("one-slope|plate|leave-one-plate|single-regime|saturation", r[1]), MGC)
 MOD_VERDICT <- if (length(CORE_DROPPED)) sprintf("**Verdict: Moderate relaxation DROPS one or more core gates (%s) and should therefore be treated as FRAGILE sensitivity only.**", paste(vapply(CORE_DROPPED, `[`, character(1), 1), collapse = ", ")) else "**Verdict: Moderate relaxation is mostly threshold/tolerance relaxation.**"
@@ -114,7 +114,7 @@ qc_expl <- function() c(
   "## Evidence levels are gate-based, not a probability cutoff",
   "Evidence Level 4 is NOT determined by a single probability cutoff; it is a gate-based classification requiring",
   "endpoint response, denominator strength, one-slope adequacy, plate consistency, leave-one-plate stability,",
-  "single-regime (monotone) dose response, bounded ratio uncertainty, retention, and absence of saturation/floor problems.")
+  "single-regime (single solvent/baseline regime) dose response, bounded ratio uncertainty, retention, and absence of saturation/floor problems.")
 exp_write_pub(qc_expl(), "QC_RELAXATION_EXPLANATION.md")
 writeLines(qc_expl(), file.path(EXP_INTERNAL, "QC_RELAXATION_EXPLANATION.md"))
 
