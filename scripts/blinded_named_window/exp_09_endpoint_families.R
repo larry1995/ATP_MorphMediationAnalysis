@@ -269,7 +269,11 @@ exp_fwrite_int(cmp_int, "endpoint_family_comparison_summary_UNBLINDED.csv")
 
 sl4 <- function(fam) cmp[endpoint_family == fam & strict_evidence_level >= 4, unique(window_label)]
 mod4 <- function(fam) cmp[endpoint_family == fam & strict_evidence_level < 4 & moderate_evidence_level >= 4, unique(window_label)]
-mic_dom <- function(fam) { r <- cmp[endpoint_family == fam & blind_compound_id == "Compound_017"]; all(r$endpoint_response == FALSE) || all(r$strict_evidence_level <= 1) }
+# "A-dominant under STRICT gates" = MIC-100 stays at strict Level 1 for that family (NOT the same as "no
+# endpoint response" - it can still show an endpoint response / moderate-L4 under relaxation).
+mic_strict_dom <- function(fam) all(cmp[endpoint_family == fam & blind_compound_id == "Compound_017", strict_evidence_level] <= 1)
+mic_relax_hits <- cmp[blind_compound_id == "Compound_017" & (endpoint_response == TRUE | moderate_evidence_level >= 4),
+                      unique(sprintf("%s/%s(mod L%d)", endpoint_family, window_label, moderate_evidence_level))]
 cmp_doc <- function() c(
   "# Endpoint-family comparison - eccentricity vs fiber length vs intramitochondrial thickness entropy",
   "",
@@ -290,11 +294,12 @@ cmp_doc <- function() c(
           if (length(sl4("thickness_entropy")) > length(sl4("eccentricity"))) "YES (endpoint-specific)" else "No", length(sl4("thickness_entropy")), paste(sl4("thickness_entropy"), collapse = ", "), length(sl4("eccentricity"))),
   sprintf("- Do any endpoint families reach strict Level 4? eccentricity: %d; fiber length: %d; thickness entropy: %d {%s}.",
           length(sl4("eccentricity")), length(sl4("fiber_length")), length(sl4("thickness_entropy")), paste(sl4("thickness_entropy"), collapse = ", ")),
-  sprintf("- Are moderate-only Level 4 candidates consistent across endpoint families? Moderate-only windows - eccentricity: {%s}; fiber length: {%s}; thickness entropy: {%s}. Overlap indicates a robust near-threshold candidate.",
+  sprintf("- Are moderate-only Level 4 candidates consistent across endpoint families? Moderate-only windows - eccentricity: {%s}; fiber length: {%s}; thickness entropy: {%s}. Overlap of STRICT-Level-3 (near-threshold) candidates is a robust signal; overlap of strict-Level-1 candidates (e.g. Compound_011) is FRAGILE sensitivity only.",
           paste(mod4("eccentricity"), collapse = ", "), paste(mod4("fiber_length"), collapse = ", "), paste(mod4("thickness_entropy"), collapse = ", ")),
-  sprintf("- Is Compound_017 still ATeam-reporter-dominant across endpoint families? **%s** - Compound_017 shows no morphology/endpoint response and stays at Level 1 for eccentricity=%s, fiber length=%s, thickness entropy=%s.",
-          if (all(vapply(c("eccentricity", "fiber_length", "thickness_entropy"), mic_dom, logical(1)))) "YES" else "Not uniformly",
-          mic_dom("eccentricity"), mic_dom("fiber_length"), mic_dom("thickness_entropy")),
+  sprintf("- Is Compound_017 ATeam-reporter-dominant under STRICT gates across endpoint families? **%s** - it stays at strict Level 1 (A-dominant under strict gates) for eccentricity=%s, fiber length=%s, thickness entropy=%s.",
+          if (all(vapply(c("eccentricity", "fiber_length", "thickness_entropy"), mic_strict_dom, logical(1)))) "YES" else "Not uniformly",
+          mic_strict_dom("eccentricity"), mic_strict_dom("fiber_length"), mic_strict_dom("thickness_entropy")),
+  if (length(mic_relax_hits)) sprintf("  Note: under RELAXATION Compound_017 does show an endpoint response for {%s} - a fragile, sensitivity-only signal from a strict Level 1 base, NOT a strict result.", paste(mic_relax_hits, collapse = ", ")) else "  Compound_017 shows no endpoint response even under moderate relaxation.",
   "",
   "## Important - endpoint-specific separation",
   sprintf("- The thickness-entropy strict Level 4 at {%s} is an ENDPOINT-EXTENSION-SPECIFIC result for the ATeam-vs-thickness-entropy family.",
